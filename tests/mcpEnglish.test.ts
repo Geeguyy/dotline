@@ -29,6 +29,14 @@ test('every engineering answer about an English project is English', async () =>
   await keep('no tool', 'workflow_apply', { project: p });
   assert.deepEqual(Object.entries(said).map(([k, x]) => [k, thaiIn(x)]).filter(([, x]) => x!.length), []);
 });
+test('a tool of the app that could not do its part says why in English', async () => {
+  const made = async (name: string, step: object, given: string) => { const r = await ai.call('workflow_create', { name, goal: 'x', request_id: rid(), workflow: { summary: 'x', steps: [{ name: 'Look', kind: 'tool', put: 'facts', fails: 'stop', ...step }], fields: [{ name: 'Text', kind: 'long', must: true }], outputs: [{ id: 'text', name: 'Text', kind: 'text', from: 'field:Text' }], cases: [{ name: 'One', given: [given], must: [given], want: 'pass' }] } }); assert.ok(r.project, JSON.stringify(r).slice(0, 700));
+    const { run } = await ai.call('test_start', { project: r.project, request_id: rid(), max_calls: 0 }); let end: any; for (let i = 0; i < 200; i += 1) { end = await ai.call('test_result', { project: r.project, run }); if (end.status !== 'running') break; await new Promise((y) => { setTimeout(y, 20); }); } assert.deepEqual(thaiIn(await ai.call('test_result', { project: r.project, run, case: end.cases[0].id })), []); return end.cases.map((c: any) => c.why).join(); };
+  assert.match(await made('Compare', { tool: 'compare-numbers', settings: { how: '<=' }, with: [{ input: 'left', from: 'field:Text' }, { input: 'right', from: 'text:10' }] }, '50'), /50 is not at most 10/);
+  assert.match(await made('Table', { tool: 'table-lookup', settings: { table: 'Code,Price\nA1,500', key: 'Code' }, with: [{ input: 'value', from: 'field:Text' }] }, 'B2'), /Not in the table/);
+  const no = await ai.call('workflow_create', { name: 'Gone', goal: 'x', request_id: rid(), workflow: { summary: 'x', steps: [{ name: 'Look', kind: 'tool', tool: 'extract', with: [{ input: 'text', from: 'field:Text' }] }], fields: [{ name: 'Text', kind: 'long' }], outputs: [{ id: 'text', name: 'Text', kind: 'text', from: 'field:Text' }], cases: [] } });
+  assert.equal(no.bad, true); assert.deepEqual(thaiIn(no), []); assert.match(JSON.stringify(no), /names a tool that is not here/);
+});
 test('a refusal keeps the name a person gave, in any language; a Thai refusal of the app is said in English', () => {
   assert.equal(new McpRefusal('app_closed', '“ตอบลูกค้า” takes no new jobs now.').message, '“ตอบลูกค้า” takes no new jobs now.'); assert.equal(new McpRefusal('not_found', 'ไม่พบโปรเจกต์นี้').message, 'There is no such project here.'); assert.equal(new McpRefusal('app_closed', 'คำที่ไม่มีใครรู้จัก').message.match(THAI), null);
 });

@@ -20,7 +20,7 @@ import { nowIso, Refusal } from '../util.ts';
 import { changeFix, fixOf, givesOf, withSilent } from './fixes.ts';
 import { McpRefusal, type RuleId } from './refuse.ts';
 import type { Caller } from './run.ts';
-import { changeWhy, checked, inEnglish } from './english.ts';
+import { changeWhy, checked, given, inEnglish } from './english.ts';
 import { lackWords, portName, rowWords, toolName } from '../../studio/live/english.js';
 
 type Item = Record<string, any>;
@@ -124,14 +124,15 @@ function firstBuild({ context, user, args, via }: Pick<At, 'context' | 'user' | 
   const shape = wholeOf(args.workflow, 'nothing was kept'), goal = str(args.goal), id = context.project.id, wait = touched(context, written(context)), summary = str(args.summary).slice(0, 600);
   const made = createFrom(context, user, { shape: { ...shape, name: context.project.name, summary: [summary || shape.summary, wait && goal ? `Goal: ${goal}` : ''].filter(Boolean).join('\n') }, words: str(args.request).slice(0, 4000) || goal || summary || context.project.name, via, goal, wait });
   if (made.applied) return { project: id, status: 'created', ...checkUp(context), next: 'The first draft is saved in this project. Every later change waits for a person to press Apply.', link: link(context, id) };
-  return { project: id, status: 'waits_for_apply', proposal: made.run, base_revision: written(context).print, ...(made.why ? { why: made.why } : {}), ...shown(context, made.run), next: 'Something was applied or saved in this project before, so a person reads this and presses Apply in dotline. You cannot.', link: link(context, id) };
+  return { project: id, status: 'waits_for_apply', proposal: made.run, base_revision: written(context).print, ...(made.why ? { why: inEnglish(String(made.why), 'Something in it does not hold together yet.') } : {}), ...shown(context, made.run), next: 'Something was applied or saved in this project before, so a person reads this and presses Apply in dotline. You cannot.', link: link(context, id) };
 }
+const NOT_SAVED = 'The workflow could not be saved, so no project was kept.';
 async function create(app: AppContext, who: Caller, args: Item) {
   if (!companyActionsIn(app, who.user.role).includes('project.createOwn')) throw no('SCOPE_DENIED', 'The person of this key may not make projects.');
   const name = str(args.name).slice(0, 60), graph = args.workflow; if (!name || !plain(graph)) throw no('BAD_INPUT', 'Say a name and the workflow.');
   const shape = wholeOf(graph, 'no project was made');
   const { id } = await createOwn(app, who.user, { name, about: str(args.about).slice(0, 160), from: 'draft', goal: str(args.goal) || shape.requirements?.goal || '' }) as { id: string }, project = app.projects().find((p) => p.id === id)!, context = { ...app, project } as Context;
-  const made = createFrom(context, who.user, { shape: { ...shape, name }, words: str(args.request).slice(0, 4000) || str(args.goal) || name, via: who.client }); if (!made.applied) { takeAway(context, who.user); throw no('INVALID_GRAPH', String(made.why ?? 'The workflow could not be saved, so no project was kept.')); }
+  const made = createFrom(context, who.user, { shape: { ...shape, name }, words: str(args.request).slice(0, 4000) || str(args.goal) || name, via: who.client }); if (!made.applied) { takeAway(context, who.user); throw no('INVALID_GRAPH', inEnglish(String(made.why ?? ''), NOT_SAVED) || NOT_SAVED, { errors: list(shape.blockers).map(issueIn(shape as unknown as Draft, BUILT_TOOLS)) }); }
   // a key for chosen projects opens the one it made, and no other that was not chosen
   if (!who.scopes.includes(EVERY_PROJECT)) app.db.prepare('UPDATE mcp_keys SET scopes = ? WHERE id = ?').run(JSON.stringify([...who.scopes, buildScope(id)]), who.keyId);
   return { project: id, status: 'created', ...checkUp(context), next: 'The first draft is saved. Every later change waits for a person to press Apply.', link: link(app, id) };
@@ -147,7 +148,7 @@ async function start({ context, user, args, via }: At) {
 }
 function result({ context, args }: At) {
   const e = evaluationOf(context, str(args.run)), id = str(args.case), full = Boolean(id), cases = e.cases.filter((c) => !id || c.id === id); if (id && !cases.length) throw no('NOT_FOUND', 'This run has no such case.');
-  return { project: context.project.id, run: e.id, status: e.state, verdict: e.verdict, passed: e.right, of: e.of, ran: e.version ? `V${e.version}` : `Draft ${e.revision}`, revision: e.revision, calls: e.calls, ...(e.state === 'waiting' ? { next: 'A person has to read and decide this step in dotline. You cannot.' } : {}), cases: cases.map((c) => ({ id: c.id, name: c.name, result: c.state, failed_at: c.step, why: checked(c.why), criteria: c.criteria.filter((x) => full || x.result !== 'pass').map(({ name, expected, actual, result: r, judge }) => ({ name, expected: checked(expected), actual: checked(actual)!.slice(0, 300), result: r, judge })), ...(full ? { input: c.input, output: checked(c.output), output_is: c.output_is } : {}) })) };
+  return { project: context.project.id, run: e.id, status: e.state, verdict: e.verdict, passed: e.right, of: e.of, ran: e.version ? `V${e.version}` : `Draft ${e.revision}`, revision: e.revision, calls: e.calls, ...(e.state === 'waiting' ? { next: 'A person has to read and decide this step in dotline. You cannot.' } : {}), cases: cases.map((c) => ({ id: c.id, name: c.name, result: c.state, failed_at: c.step, why: checked(c.why), criteria: c.criteria.filter((x) => full || x.result !== 'pass').map(({ name, expected, actual, result: r, judge }) => ({ name, expected: checked(expected), actual: checked(actual)!.slice(0, 300), result: r, judge })), ...(full ? { input: c.input, output: given(c.output, c.output_is === 'last_step'), output_is: c.output_is } : {}) })) };
 }
 
 // ---------- the tools ----------

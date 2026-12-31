@@ -8,7 +8,7 @@ import { w } from '../words.js';
 import { ago, dayTime, dur } from '../ui/format.js';
 import { graphOf } from '../model.js';
 import { open, redraw, sub, canEditTest } from '../testing/parts.js';
-import { factWords, failLine, say, sentWords, testWords, whyWords } from './english.js';
+import { factWords, failLine, givenWords, say, sentWords, testWords, whyWords } from './english.js';
 import { api } from './api.js';
 import { versionHeld, versionPicker } from './versions.js';
 import { askFor, ranAs, refusedTest, yourAi } from './evaluation.js';
@@ -129,7 +129,7 @@ function oneCase(ctx, list, c, now) {
     h('section', { id: 'tc-actual', class: 'tc-s' }, h('h3', null, w('tc.actual')), now ? h('p', { class: 'tc-now', role: 'status' }, actualMark(now), now.old ? h('span', { class: 'small muted' }, w('tc.old')) : null, now.state === 'running' && now.now ? h('span', { class: 'small ink2' }, w('tc.atStep', { step: now.now })) : null) : h('p', { class: 'muted', role: 'status' }, 'Reading the runs…'),
       now?.state === 'sham' ? h('p', { class: 'small ink2' }, w('tc.shamWhy')) : null, now?.why && ['fail', 'blocked'].includes(now.state) ? h('p', null, now.step && !/^(?:หยุดที่ขั้น|Sent back at)/.test(now.why) ? `${w('tc.atStep', { step: stepName(now.step) })}: ` : '', testWords(out ? now.why.replace(/ · ได้คำตอบ: [\s\S]*$/, '') : now.why)) : null, now?.state === 'blocked' && r?.state === 'held' ? h('p', null, say(r.why)) : null, now?.old ? h('p', { class: 'small ink2' }, w('tc.oldWhy')) : null,
       out?.last && !waits ? h('p', { class: 'small muted', id: 'tc-last' }, w('tc.lastStep')) : null,
-      out && !waits ? h('div', { class: 'live-io tc-md', id: 'tc-out', tabindex: '0', 'aria-label': w('tc.actual') }, mdOf(ctx, testWords(out.output), { level: 4 })) : ['pass', 'sham'].includes(now?.state) && r ? h('p', { class: 'small ink2' }, w(typeof rc?.gave === 'string' ? 'tc.gaveNone' : 'tc.notKept')) : null,
+      out && !waits ? h('div', { class: 'live-io tc-md', id: 'tc-out', tabindex: '0', 'aria-label': w('tc.actual') }, mdOf(ctx, givenWords(out.output, out.last), { level: 4 })) : ['pass', 'sham'].includes(now?.state) && r ? h('p', { class: 'small ink2' }, w(typeof rc?.gave === 'string' ? 'tc.gaveNone' : 'tc.notKept')) : null,
       now?.run ? h('a', { id: 'tc-run', href: sub(route, p, `run/${now.run}`) }, w('tc.openRun', { id: now.run })) : null),
     h('section', { class: 'tc-s' }, h('h3', null, w('tc.expected')), h('p', { id: 'cs-expected' }, expectedOf(c, p.live.outputs)), c.important ? h('p', { class: 'small ink2' }, w('cs.critYes')) : null),
     h('section', { class: 'tc-s' }, h('h3', null, w('tc.input')), c.edge ? h('p', null, w('tc.edgeIn', { n: c.edge.n, step: stepName(c.edge.step) })) : [c.reply ? h('p', null, w('tc.replyIn', { reply: c.reply })) : null, h('dl', { class: 'tc-in', id: 'tc-in' }, fields.length ? fields.map((f) => kv(f.name || f.id, valueOf(c, f, fields))) : kv(w('tc.input'), c.given || h('span', { class: 'muted' }, w('tc.empty'))))]),
