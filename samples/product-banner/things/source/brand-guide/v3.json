@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "kind": "source",
+  "id": "brand-guide",
+  "version": 3,
+  "order": 17,
+  "name": "คู่มือแบรนด์",
+  "what": "สี ตัวอักษร และที่ว่างของร้าน",
+  "keeper": "การตลาด",
+  "at": "2026-12-22T09:00:00+07:00",
+  "why": "เพิ่มโทนดินเผา",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "from": "ไฟล์ brand-guide.pdf",
+    "readers": [
+      "mkt"
+    ],
+    "fetchedAt": "2026-12-22T09:00:00+07:00",
+    "state": "read",
+    "passages": [],
+    "search": {
+      "passages": 3,
+      "least": 0.3,
+      "language": "ไทย"
+    }
+  }
+}

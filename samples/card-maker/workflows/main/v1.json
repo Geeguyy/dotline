@@ -1,0 +1,90 @@
+{
+  "id": "v1",
+  "createdAt": "2026-12-28T02:00:00.000Z",
+  "createdBy": "Pimmada Thongsuk",
+  "basedOn": null,
+  "why": "รุ่นแรก",
+  "formatVersion": 2,
+  "schemaVersion": 1,
+  "config": {
+    "prompt": "",
+    "banned": [],
+    "maxLength": 2000,
+    "aiCheck": false,
+    "aiRule": "",
+    "model": "claude-sonnet-5-6",
+    "effort": "low"
+  },
+  "notes": {},
+  "flow": {
+    "name": "การ์ดสินค้า",
+    "about": "ใส่รูป ชื่อ ราคา และจุดเด่น ได้ภาพการ์ดสี่เหลี่ยมจัตุรัสพร้อมลง",
+    "steps": [
+      {
+        "id": "draw",
+        "name": "วาดการ์ด",
+        "kind": "drawn",
+        "template": "card",
+        "tone": "อุ่น",
+        "with": {
+          "photo": "field:photo",
+          "name": "field:name",
+          "price": "field:price",
+          "points": "field:points"
+        }
+      },
+      {
+        "id": "look",
+        "name": "ดูทุกภาพ",
+        "kind": "gate",
+        "orders": "ชื่อ ราคา และจุดเด่นตรงกับสินค้าไหม",
+        "to": {
+          "who": "sender"
+        }
+      }
+    ]
+  },
+  "form": {
+    "schema": 1,
+    "fields": [
+      {
+        "id": "name",
+        "name": "ชื่อสินค้า",
+        "kind": "text",
+        "must": true,
+        "max": 60
+      },
+      {
+        "id": "price",
+        "name": "ราคา (บาท)",
+        "kind": "number",
+        "must": true,
+        "min": 1
+      },
+      {
+        "id": "points",
+        "name": "จุดเด่นไม่เกิน 3 ข้อ",
+        "kind": "long",
+        "must": false,
+        "help": "หนึ่งบรรทัดต่อหนึ่งข้อ",
+        "max": 200
+      },
+      {
+        "id": "photo",
+        "name": "รูปสินค้า",
+        "kind": "file",
+        "must": false,
+        "accept": "image"
+      },
+      {
+        "id": "drawn-card",
+        "name": "การ์ดสินค้า",
+        "kind": "file",
+        "accept": "image",
+        "must": false,
+        "drawn": true
+      }
+    ]
+  },
+  "print": "490ef996355bdc06"
+}

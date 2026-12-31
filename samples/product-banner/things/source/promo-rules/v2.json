@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "kind": "source",
+  "id": "promo-rules",
+  "version": 2,
+  "order": 18,
+  "name": "กติกาโปรโมชัน",
+  "what": "คำและเงื่อนไขที่ใช้ได้บนแบนเนอร์",
+  "keeper": "การตลาด",
+  "at": "2026-12-22T09:00:00+07:00",
+  "why": "อ่านเข้ามา",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "from": "โน้ตใน Brain",
+    "readers": [
+      "mkt"
+    ],
+    "fetchedAt": "2026-12-22T09:00:00+07:00",
+    "state": "conflict",
+    "passages": [],
+    "search": {
+      "passages": 3,
+      "least": 0.3,
+      "language": "ไทย"
+    },
+    "conflictsWith": "source:brand-guide@3",
+    "conflict": "ขนาดของตัวเลขส่วนลดบอกไม่ตรงกับคู่มือแบรนด์"
+  }
+}

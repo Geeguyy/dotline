@@ -1,0 +1,26 @@
+// Words of testing, of what a draft lacks to run, and of a page that could not be shown (P0). New keys only: what stands in words.js and live/words.js is not said over.
+import { relabel } from './words.js';
+relabel({
+  'er.title': '{page} could not be shown', 'er.panel': 'This panel could not be shown', 'er.body': 'Something in this page went wrong while it was drawn. Your project is kept on the server and nothing in it was changed.', 'er.retry': 'Retry', 'er.overview': 'Open Overview', 'er.projects': 'All projects', 'er.details': 'Details', 'er.page': 'This page',
+  // what stands between a draft and a run
+  'st.draft': 'Draft', 'st.empty': 'Draft · no step yet', 'st.fill': '{n} to fill', 'st.cannot': 'cannot run yet: {n}', 'st.canTest': 'can be tested', 'st.tip': 'What this draft lacks, and what keeps it from running. Press for the list.',
+  'st.tool': 'It needs a tool named “{tool}”, which is not registered here.', 'st.toolNoName': 'It needs a tool that is not registered here.', 'st.branch': 'It is a Condition. Running a Condition is not connected yet.', 'st.loop': 'It is a For each. Running a For each is not connected yet.',
+  'st.node': 'Cannot run yet', 'st.nodeTool': 'Needs a tool that is not registered here',
+  'st.designOk': 'The design holds', 'st.designOkWhy': 'Every step is described and joined. Checked by code.', 'st.designNo': 'The design is not whole yet', 'st.cannotT': 'Cannot run yet', 'st.canT': 'Nothing keeps it from running', 'st.canWhy': 'This is no test: run a case to see what it does.', 'st.laterT': 'Also open', 'st.toTests': 'Open Testing',
+  'st.passed': 'Checks passed: {n}',
+  'st.fix': 'Fix with Agent', 'st.fixBusy': 'The agent is at work', 'st.fixTip': 'The agent looks at this step and proposes a change. Nothing changes until you press Apply.', 'st.open': 'Open the step',
+  // the cases
+  'tc.title': 'Testing', 'tc.h': 'Test cases', 'tc.lead': 'Each case sends one set of inputs through the draft and holds the result against what you expect.', 'tc.case': 'Case', 'tc.expected': 'Expected', 'tc.actual': 'Actual', 'tc.input': 'Input', 'tc.why': 'Why', 'tc.details': 'Details: every step, with what went in and came out',
+  'tc.runOne': 'Run this case', 'tc.runAll': 'Run all cases', 'tc.back': 'All cases', 'tc.most': 'All cases: at most {n} AI calls.', 'tc.mostOne': 'At most {n} AI calls.', 'tc.mostOne1': 'At most 1 AI call.', 'tc.oneNone': 'No AI is asked.', 'tc.mostUnknown': 'It asks an AI; how many calls is not known.', 'tc.mostNone': 'All cases: no AI is asked.', 'tc.left': 'Left: {left}.', 'tc.enough': 'That may not be enough: the run would then stand still and keep what was done.',
+  'tc.why.ask': 'Shows that it asks when something is missing, and makes nothing up.', 'tc.why.reject': 'Shows that an input it must not work with gives no result.', 'tc.why.not': 'Shows that a normal input gives a right result, without the words that must not be there.', 'tc.why.pass': 'Shows that a normal input gives a right result.', 'tc.why.edge': 'Shows that the length limit holds at its edge.',
+  'tc.ex.ask': 'It asks for what is missing. No result is given.', 'tc.ex.reject': 'It refuses. No result is given.', 'tc.ex.edgeNo': 'The length check refuses a text of {n} characters.', 'tc.ex.edgeYes': 'The length check lets a text of {n} characters through.', 'tc.ex.has': 'The result has {words}.', 'tc.ex.gives': 'It gives a result.', 'tc.ex.not': 'It does not have {words}.',
+  'tc.s.none': 'Not run yet', 'tc.s.queued': 'Next in line', 'tc.s.running': 'Running', 'tc.s.waiting': 'Waiting for you', 'tc.s.pass': 'Passed', 'tc.s.sham': 'Right, but simulated', 'tc.s.fail': 'Failed', 'tc.s.blocked': 'Blocked', 'tc.s.stopped': 'Stopped', 'tc.old': 'from an older draft',
+  'tc.shamWhy': 'It came out as expected, but a pretend program answered. That is no pass.', 'tc.oldWhy': 'The draft has changed since. Run the case again to know how it does now.', 'tc.atStep': 'At “{step}”', 'tc.openRun': 'Open run {id}', 'tc.edgeIn': 'A text of {n} characters, held against the length limit of “{step}”.', 'tc.replyIn': 'A ready answer, held against the checks: {reply}', 'tc.empty': 'Left empty',
+  'tc.gaveNone': 'It ended as expected and gives no text of its own.', 'tc.notKept': 'This older run did not keep its result.', 'tc.lastStep': 'What the last step gave:', 'tc.approval': 'This is the result so far. Approve lets this test go on. It changes nothing in the draft.',
+  'tc.going': 'Run {id} is not finished. Finish it or stop it first.', 'tc.goingWaits': 'Run {id} waits for your decision.', 'tc.openIt': 'Open it',
+  'tc.r.title': 'Run {id}', 'tc.r.sham': '{n} right, but simulated', 'tc.r.passed': '{n} passed', 'tc.r.failed': '{n} failed', 'tc.r.blocked': '{n} blocked', 'tc.r.left': '{n} not finished', 'tc.r.first': 'First failure', 'tc.r.all': 'All runs',
+  'st.answerOf': 'Answer of “{step}”',
+  'ct.byCode': 'dotline checks this by code. To change it, ask the agent.',
+  // one history
+  'runs.live.agent': 'Agent', 'runs.live.test': 'Workflow test', 'runs.live.session': 'Test in a client', 'runs.live.note': 'What the agent did, and every test of the workflow.', 'runs.live.all': 'Everything ({n})', 'runs.live.none': 'No runs yet. An answer of the agent or a test of the workflow stands here.',
+});

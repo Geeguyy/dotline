@@ -1,0 +1,25 @@
+{
+  "formatVersion": 2,
+  "name": "คลิปสั้น",
+  "about": "เล่าเรื่องหนึ่งประโยค ได้คลิปสั้นพร้อมคำบนภาพ ไม่มีเสียง",
+  "steps": [
+    {
+      "id": "draw",
+      "name": "ทำคลิป",
+      "kind": "drawn",
+      "template": "clip",
+      "with": {
+        "script": "field:script"
+      }
+    },
+    {
+      "id": "look",
+      "name": "ดูทุกภาพ",
+      "kind": "gate",
+      "orders": "ดูให้จบ คำบนภาพถูกทุกช็อตไหม",
+      "to": {
+        "who": "sender"
+      }
+    }
+  ]
+}

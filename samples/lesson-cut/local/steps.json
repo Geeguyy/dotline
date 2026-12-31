@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "steps": [
+    {
+      "id": "cut", "name": "ตัดและตรวจเสียง",
+      "about": "ตัดเฉพาะแถวที่คนตอบว่าใช่หรือแก้ แล้วเทียบกับต้นฉบับทุกจุดเสียง: ส่วนที่เก็บไว้ต้องเหมือนเดิม และรอยต่อต้องไม่กระโดด ถ้าไม่ผ่านจะไม่ออกไฟล์ อ่านไฟล์เสียงที่ส่งมากับคำตอบของคน",
+      "file": "cut.py", "runner": "python3",
+      "args": ["{file.lesson}", "{work}/choose/all/list.csv", "{out}"],
+      "in": { "lesson": "sound" },
+      "out": { "file": "lesson-cut.wav", "kind": "sound" }, "units": "ไฟล์", "timeoutMin": 20, "resumable": true
+    }
+  ]
+}

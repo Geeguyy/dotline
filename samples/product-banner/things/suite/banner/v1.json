@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "kind": "suite",
+  "id": "banner",
+  "version": 1,
+  "order": 26,
+  "name": "ชุดเคสแบนเนอร์",
+  "what": "12 เคส: 4:5 แปดข้อ 16:9 สี่ข้อ ยังไม่มี 1:1",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-24T14:20:00+07:00",
+  "why": "ชุดแรก",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "cases": [
+      {
+        "id": "B01",
+        "ratio": "4:5",
+        "critical": true,
+        "name": "ใบหน้าเหมือนเดิม"
+      },
+      {
+        "id": "B02",
+        "ratio": "4:5",
+        "critical": false,
+        "name": "แบนเนอร์ 4:5 ข้อ 2"
+      },
+      {
+        "id": "B03",
+        "ratio": "4:5",
+        "critical": false,
+        "name": "แบนเนอร์ 4:5 ข้อ 3"
+      },
+      {
+        "id": "B04",
+        "ratio": "4:5",
+        "critical": false,
+        "name": "แบนเนอร์ 4:5 ข้อ 4"
+      },
+      {
+        "id": "B05",
+        "ratio": "4:5",
+        "critical": false,
+        "name": "แบนเนอร์ 4:5 ข้อ 5"
+      },
+      {
+        "id": "B06",
+        "ratio": "4:5",
+        "critical": false,
+        "name": "แบนเนอร์ 4:5 ข้อ 6"
+      },
+      {
+        "id": "B07",
+        "ratio": "4:5",
+        "critical": false,
+        "name": "แบนเนอร์ 4:5 ข้อ 7"
+      },
+      {
+        "id": "B08",
+        "ratio": "4:5",
+        "critical": false,
+        "name": "แบนเนอร์ 4:5 ข้อ 8"
+      },
+      {
+        "id": "B09",
+        "ratio": "16:9",
+        "critical": false,
+        "name": "แบนเนอร์ 16:9 ข้อ 9"
+      },
+      {
+        "id": "B10",
+        "ratio": "16:9",
+        "critical": false,
+        "name": "แบนเนอร์ 16:9 ข้อ 10"
+      },
+      {
+        "id": "B11",
+        "ratio": "16:9",
+        "critical": false,
+        "name": "แบนเนอร์ 16:9 ข้อ 11"
+      },
+      {
+        "id": "B12",
+        "ratio": "16:9",
+        "critical": false,
+        "name": "แบนเนอร์ 16:9 ข้อ 12"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "release",
+  "id": "main",
+  "version": 1,
+  "name": "คลิปแจกันหมุน",
+  "what": "รุ่นแรก สามช็อต",
+  "at": "2026-12-27T20:38:34.400Z",
+  "by": "Pimmada Thongsuk",
+  "state": "draft",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "print": "416c5373e338fc04",
+    "pieces": [
+      {
+        "ref": "script:frames",
+        "name": "ทำภาพทีละเฟรม",
+        "print": "89fad2cba67127b9"
+      },
+      {
+        "ref": "script:shots",
+        "name": "ทำคลิปทีละช็อต",
+        "print": "fd4be77ff12d8bf7"
+      },
+      {
+        "ref": "script:join",
+        "name": "ต่อเป็นคลิปเดียว",
+        "print": "1882d6f1772119ff"
+      }
+    ],
+    "steps": [
+      {
+        "id": "frames",
+        "name": "ทำภาพทีละเฟรม",
+        "kind": "local-script",
+        "print": "c455b9852ff7e247"
+      },
+      {
+        "id": "shots",
+        "name": "ทำคลิปทีละช็อต",
+        "kind": "local-script",
+        "print": "1074037cfe56e6e7"
+      },
+      {
+        "id": "look",
+        "name": "ดูทีละช็อต",
+        "kind": "gate",
+        "print": "f7154d7b0cbf4299"
+      },
+      {
+        "id": "join",
+        "name": "ต่อเป็นคลิปเดียว",
+        "kind": "local-script",
+        "print": "8000d27453969213"
+      },
+      {
+        "id": "approve",
+        "name": "ดูทั้งคลิป",
+        "kind": "gate",
+        "print": "0b3a32e02a7406e6"
+      }
+    ],
+    "form": {
+      "schema": 1,
+      "print": "e8e5147d9c8a6f5c"
+    },
+    "before": null
+  }
+}

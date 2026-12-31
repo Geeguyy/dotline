@@ -1,0 +1,1752 @@
+{
+  "formatVersion": 1,
+  "changed": 1500,
+  "first": 43200,
+  "jobs": [
+    {
+      "id": 501,
+      "ago": 41700,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "โคมไฟ สีดินเผา",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "blue",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3094,
+        "backdrop": 10504
+      },
+      "tokens": {
+        "words": [
+          658,
+          76
+        ],
+        "backdrop": [
+          1522,
+          2775
+        ]
+      },
+      "usd": {
+        "words": 0.0034,
+        "backdrop": 0.0564
+      }
+    },
+    {
+      "id": 502,
+      "ago": 40159,
+      "release": 1,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "โคมไฟ สีดินเผา",
+        "promo": "สีใหม่ มีจำนวนจำกัด",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3734,
+        "backdrop": 9382
+      },
+      "tokens": {
+        "words": [
+          647,
+          87
+        ],
+        "backdrop": [
+          1861,
+          2822
+        ]
+      },
+      "usd": {
+        "words": 0.0032,
+        "backdrop": 0.0602
+      }
+    },
+    {
+      "id": 503,
+      "ago": 39974,
+      "release": 1,
+      "by": "Pui Charoenphon",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "clay",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3100,
+        "backdrop": 11613
+      },
+      "tokens": {
+        "words": [
+          722,
+          77
+        ],
+        "backdrop": [
+          1563,
+          3310
+        ]
+      },
+      "usd": {
+        "words": 0.0049,
+        "backdrop": 0.0709
+      }
+    },
+    {
+      "id": 504,
+      "ago": 38704,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "โคมไฟ สีดินเผา",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "refused": "สีฉากกลืนกับสินค้า",
+      "ms": {
+        "words": 3578,
+        "backdrop": 10526
+      },
+      "tokens": {
+        "words": [
+          641,
+          74
+        ],
+        "backdrop": [
+          1861,
+          2986
+        ]
+      },
+      "usd": {
+        "words": 0.0048,
+        "backdrop": 0.0705
+      }
+    },
+    {
+      "id": 505,
+      "ago": 37223,
+      "release": 1,
+      "by": "Pui Charoenphon",
+      "given": {
+        "product": "เก้าอี้ สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "clay",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3333,
+        "backdrop": 10753
+      },
+      "tokens": {
+        "words": [
+          730,
+          75
+        ],
+        "backdrop": [
+          1840,
+          2746
+        ]
+      },
+      "usd": {
+        "words": 0.0038,
+        "backdrop": 0.0602
+      }
+    },
+    {
+      "id": 506,
+      "ago": 37008,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "เก้าอี้ สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "sand",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 2748,
+        "backdrop": 8678
+      },
+      "tokens": {
+        "words": [
+          744,
+          95
+        ],
+        "backdrop": [
+          1761,
+          2889
+        ]
+      },
+      "usd": {
+        "words": 0.0034,
+        "backdrop": 0.0662
+      }
+    },
+    {
+      "id": 507,
+      "ago": 34210,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "เชิงเทียน สีดินเผา",
+        "promo": "ลด 20% ทุกชิ้นในชุดเชิงเทียนดินเผา เฉพาะสมาชิกร้านที่สั่งภายในสิ้นเดือนนี้เท่านั้น",
+        "scene": "clay",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3562,
+        "backdrop": 12144
+      },
+      "tokens": {
+        "words": [
+          658,
+          102
+        ],
+        "backdrop": [
+          1593,
+          3399
+        ]
+      },
+      "usd": {
+        "words": 0.0045,
+        "backdrop": 0.0643
+      }
+    },
+    {
+      "id": 508,
+      "ago": 34123,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "clay",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3128,
+        "backdrop": 10379
+      },
+      "tokens": {
+        "words": [
+          621,
+          63
+        ],
+        "backdrop": [
+          1528,
+          3170
+        ]
+      },
+      "usd": {
+        "words": 0.0037,
+        "backdrop": 0.0564
+      }
+    },
+    {
+      "id": 509,
+      "ago": 34097,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "สีใหม่ มีจำนวนจำกัด",
+        "scene": "blue",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 2655,
+        "backdrop": 10350
+      },
+      "tokens": {
+        "words": [
+          743,
+          82
+        ],
+        "backdrop": [
+          1800,
+          3155
+        ]
+      },
+      "usd": {
+        "words": 0.0033,
+        "backdrop": 0.0609
+      }
+    },
+    {
+      "id": 510,
+      "ago": 32962,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "โคมไฟ สีดินเผา",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "blue",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 2482,
+        "backdrop": 11879
+      },
+      "tokens": {
+        "words": [
+          662,
+          78
+        ],
+        "backdrop": [
+          1857,
+          3279
+        ]
+      },
+      "usd": {
+        "words": 0.0047,
+        "backdrop": 0.0697
+      }
+    },
+    {
+      "id": 511,
+      "ago": 32759,
+      "release": 1,
+      "by": "Pui Charoenphon",
+      "given": {
+        "product": "พรม สีฟ้าหม่น",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "blue",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 2865,
+        "backdrop": 8171
+      },
+      "tokens": {
+        "words": [
+          651,
+          108
+        ],
+        "backdrop": [
+          1838,
+          3022
+        ]
+      },
+      "usd": {
+        "words": 0.0033,
+        "backdrop": 0.0657
+      }
+    },
+    {
+      "id": 512,
+      "ago": 31177,
+      "release": 1,
+      "by": "Pui Charoenphon",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3709,
+        "backdrop": 9759
+      },
+      "tokens": {
+        "words": [
+          687,
+          94
+        ],
+        "backdrop": [
+          1834,
+          3454
+        ]
+      },
+      "usd": {
+        "words": 0.0033,
+        "backdrop": 0.0666
+      }
+    },
+    {
+      "id": 513,
+      "ago": 30144,
+      "release": 1,
+      "by": "Pui Charoenphon",
+      "given": {
+        "product": "พรม สีฟ้าหม่น",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "sand",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 2823,
+        "backdrop": 9249
+      },
+      "tokens": {
+        "words": [
+          678,
+          93
+        ],
+        "backdrop": [
+          1602,
+          3219
+        ]
+      },
+      "usd": {
+        "words": 0.0046,
+        "backdrop": 0.0579
+      }
+    },
+    {
+      "id": 514,
+      "ago": 29860,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "sand",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 2731,
+        "backdrop": 9167
+      },
+      "tokens": {
+        "words": [
+          712,
+          98
+        ],
+        "backdrop": [
+          1804,
+          2852
+        ]
+      },
+      "usd": {
+        "words": 0.0044,
+        "backdrop": 0.0607
+      }
+    },
+    {
+      "id": 515,
+      "ago": 28671,
+      "release": 1,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "พรม สีฟ้าหม่น",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "sand",
+        "ratio": "16:9"
+      },
+      "refused": "สีฉากกลืนกับสินค้า",
+      "ms": {
+        "words": 2463,
+        "backdrop": 12350
+      },
+      "tokens": {
+        "words": [
+          668,
+          94
+        ],
+        "backdrop": [
+          1644,
+          3213
+        ]
+      },
+      "usd": {
+        "words": 0.0032,
+        "backdrop": 0.0568
+      }
+    },
+    {
+      "id": 516,
+      "ago": 27235,
+      "release": 1,
+      "by": "Pui Charoenphon",
+      "given": {
+        "product": "โคมไฟ สีดินเผา",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "clay",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 3837,
+        "backdrop": 8220
+      },
+      "tokens": {
+        "words": [
+          745,
+          79
+        ],
+        "backdrop": [
+          1873,
+          2951
+        ]
+      },
+      "usd": {
+        "words": 0.004,
+        "backdrop": 0.0697
+      }
+    },
+    {
+      "id": 517,
+      "ago": 27021,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "clay",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3065,
+        "backdrop": 11146
+      },
+      "tokens": {
+        "words": [
+          637,
+          107
+        ],
+        "backdrop": [
+          1540,
+          3345
+        ]
+      },
+      "usd": {
+        "words": 0.0039,
+        "backdrop": 0.0596
+      }
+    },
+    {
+      "id": 518,
+      "ago": 24380,
+      "release": 1,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "blue",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 2814,
+        "backdrop": 11029
+      },
+      "tokens": {
+        "words": [
+          727,
+          67
+        ],
+        "backdrop": [
+          1899,
+          3194
+        ]
+      },
+      "usd": {
+        "words": 0.003,
+        "backdrop": 0.0649
+      }
+    },
+    {
+      "id": 519,
+      "ago": 24052,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "กรอบรูป สีขาว",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3523,
+        "backdrop": 11502
+      },
+      "tokens": {
+        "words": [
+          706,
+          95
+        ],
+        "backdrop": [
+          1836,
+          3180
+        ]
+      },
+      "usd": {
+        "words": 0.0033,
+        "backdrop": 0.0666
+      }
+    },
+    {
+      "id": 520,
+      "ago": 23957,
+      "release": 1,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "เชิงเทียน สีดินเผา",
+        "promo": "ลด 20% ทุกชิ้นในชุดเชิงเทียนดินเผา เฉพาะสมาชิกร้านที่สั่งภายในสิ้นเดือนนี้เท่านั้น",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3063,
+        "backdrop": 9304
+      },
+      "tokens": {
+        "words": [
+          734,
+          76
+        ],
+        "backdrop": [
+          1702,
+          2728
+        ]
+      },
+      "usd": {
+        "words": 0.0036,
+        "backdrop": 0.0696
+      }
+    },
+    {
+      "id": 521,
+      "ago": 22942,
+      "release": 1,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "สีใหม่ มีจำนวนจำกัด",
+        "scene": "clay",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 2892,
+        "backdrop": 9902
+      },
+      "tokens": {
+        "words": [
+          650,
+          68
+        ],
+        "backdrop": [
+          1633,
+          3245
+        ]
+      },
+      "usd": {
+        "words": 0.0045,
+        "backdrop": 0.0693
+      }
+    },
+    {
+      "id": 522,
+      "ago": 22508,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "sand",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 2571,
+        "backdrop": 10773
+      },
+      "tokens": {
+        "words": [
+          633,
+          82
+        ],
+        "backdrop": [
+          1603,
+          3330
+        ]
+      },
+      "usd": {
+        "words": 0.0034,
+        "backdrop": 0.0648
+      }
+    },
+    {
+      "id": 523,
+      "ago": 21398,
+      "release": 1,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 2776,
+        "backdrop": 11237
+      },
+      "tokens": {
+        "words": [
+          622,
+          68
+        ],
+        "backdrop": [
+          1764,
+          2954
+        ]
+      },
+      "usd": {
+        "words": 0.004,
+        "backdrop": 0.0581
+      }
+    },
+    {
+      "id": 524,
+      "ago": 19951,
+      "release": 1,
+      "by": "Pui Charoenphon",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 2775,
+        "backdrop": 10246
+      },
+      "tokens": {
+        "words": [
+          757,
+          107
+        ],
+        "backdrop": [
+          1651,
+          3263
+        ]
+      },
+      "usd": {
+        "words": 0.0042,
+        "backdrop": 0.0673
+      }
+    },
+    {
+      "id": 525,
+      "ago": 19826,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "blue",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3538,
+        "backdrop": 9322
+      },
+      "tokens": {
+        "words": [
+          687,
+          89
+        ],
+        "backdrop": [
+          1768,
+          3347
+        ]
+      },
+      "usd": {
+        "words": 0.0039,
+        "backdrop": 0.0665
+      }
+    },
+    {
+      "id": 526,
+      "ago": 18309,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "พรม สีฟ้าหม่น",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "clay",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3454,
+        "backdrop": 11307
+      },
+      "tokens": {
+        "words": [
+          719,
+          100
+        ],
+        "backdrop": [
+          1540,
+          2650
+        ]
+      },
+      "usd": {
+        "words": 0.0034,
+        "backdrop": 0.0718
+      }
+    },
+    {
+      "id": 527,
+      "ago": 17217,
+      "release": 1,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "blue",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 2956,
+        "backdrop": 10584
+      },
+      "tokens": {
+        "words": [
+          674,
+          69
+        ],
+        "backdrop": [
+          1551,
+          3359
+        ]
+      },
+      "usd": {
+        "words": 0.0045,
+        "backdrop": 0.0603
+      }
+    },
+    {
+      "id": 528,
+      "ago": 17147,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "blue",
+        "ratio": "4:5"
+      },
+      "refused": "สินค้าเล็กเกินไป",
+      "ms": {
+        "words": 2567,
+        "backdrop": 8000
+      },
+      "tokens": {
+        "words": [
+          760,
+          106
+        ],
+        "backdrop": [
+          1522,
+          3032
+        ]
+      },
+      "usd": {
+        "words": 0.0044,
+        "backdrop": 0.0558
+      }
+    },
+    {
+      "id": 529,
+      "ago": 14312,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "sand",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3079,
+        "backdrop": 12104
+      },
+      "tokens": {
+        "words": [
+          759,
+          84
+        ],
+        "backdrop": [
+          1687,
+          2807
+        ]
+      },
+      "usd": {
+        "words": 0.0032,
+        "backdrop": 0.0727
+      }
+    },
+    {
+      "id": 530,
+      "ago": 14173,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "กรอบรูป สีขาว",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3384,
+        "backdrop": 10775
+      },
+      "tokens": {
+        "words": [
+          738,
+          104
+        ],
+        "backdrop": [
+          1663,
+          2890
+        ]
+      },
+      "usd": {
+        "words": 0.004,
+        "backdrop": 0.0711
+      }
+    },
+    {
+      "id": 531,
+      "ago": 14074,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "clay",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3367,
+        "backdrop": 11571
+      },
+      "tokens": {
+        "words": [
+          627,
+          91
+        ],
+        "backdrop": [
+          1511,
+          3569
+        ]
+      },
+      "usd": {
+        "words": 0.0047,
+        "backdrop": 0.0592
+      }
+    },
+    {
+      "id": 532,
+      "ago": 12824,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "blue",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 2943,
+        "backdrop": 11478
+      },
+      "tokens": {
+        "words": [
+          623,
+          99
+        ],
+        "backdrop": [
+          1611,
+          3352
+        ]
+      },
+      "usd": {
+        "words": 0.0034,
+        "backdrop": 0.0736
+      }
+    },
+    {
+      "id": 533,
+      "ago": 12467,
+      "release": 1,
+      "by": "Pui Charoenphon",
+      "given": {
+        "product": "พรม สีฟ้าหม่น",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "clay",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3837,
+        "backdrop": 12301
+      },
+      "tokens": {
+        "words": [
+          747,
+          107
+        ],
+        "backdrop": [
+          1805,
+          3157
+        ]
+      },
+      "usd": {
+        "words": 0.0037,
+        "backdrop": 0.065
+      }
+    },
+    {
+      "id": 534,
+      "ago": 11170,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "เชิงเทียน สีดินเผา",
+        "promo": "ลด 20% ทุกชิ้นในชุดเชิงเทียนดินเผา เฉพาะสมาชิกร้านที่สั่งภายในสิ้นเดือนนี้เท่านั้น",
+        "scene": "clay",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3495,
+        "backdrop": 11853
+      },
+      "tokens": {
+        "words": [
+          745,
+          91
+        ],
+        "backdrop": [
+          1562,
+          3156
+        ]
+      },
+      "usd": {
+        "words": 0.0048,
+        "backdrop": 0.0636
+      }
+    },
+    {
+      "id": 535,
+      "ago": 9766,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "พรม สีฟ้าหม่น",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 2657,
+        "backdrop": 9114
+      },
+      "tokens": {
+        "words": [
+          688,
+          90
+        ],
+        "backdrop": [
+          1827,
+          3372
+        ]
+      },
+      "usd": {
+        "words": 0.0032,
+        "backdrop": 0.0611
+      }
+    },
+    {
+      "id": 536,
+      "ago": 9651,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "เก้าอี้ สีทราย",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "sand",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3900,
+        "backdrop": 8116
+      },
+      "tokens": {
+        "words": [
+          667,
+          107
+        ],
+        "backdrop": [
+          1660,
+          2964
+        ]
+      },
+      "usd": {
+        "words": 0.0041,
+        "backdrop": 0.063
+      }
+    },
+    {
+      "id": 537,
+      "ago": 8184,
+      "release": 1,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "เก้าอี้ สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 2830,
+        "backdrop": 9843
+      },
+      "tokens": {
+        "words": [
+          641,
+          72
+        ],
+        "backdrop": [
+          1739,
+          3422
+        ]
+      },
+      "usd": {
+        "words": 0.0033,
+        "backdrop": 0.0583
+      }
+    },
+    {
+      "id": 538,
+      "ago": 7070,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "สีใหม่ มีจำนวนจำกัด",
+        "scene": "clay",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 2956,
+        "backdrop": 11818
+      },
+      "tokens": {
+        "words": [
+          666,
+          101
+        ],
+        "backdrop": [
+          1604,
+          2887
+        ]
+      },
+      "usd": {
+        "words": 0.0031,
+        "backdrop": 0.067
+      }
+    },
+    {
+      "id": 539,
+      "ago": 6751,
+      "release": 1,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "เก้าอี้ สีทราย",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "clay",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3759,
+        "backdrop": 11910
+      },
+      "tokens": {
+        "words": [
+          674,
+          85
+        ],
+        "backdrop": [
+          1509,
+          3123
+        ]
+      },
+      "usd": {
+        "words": 0.0045,
+        "backdrop": 0.0718
+      }
+    },
+    {
+      "id": 540,
+      "ago": 4248,
+      "release": 1,
+      "by": "Pui Charoenphon",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "clay",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 2703,
+        "backdrop": 10760
+      },
+      "tokens": {
+        "words": [
+          626,
+          89
+        ],
+        "backdrop": [
+          1762,
+          2746
+        ]
+      },
+      "usd": {
+        "words": 0.0036,
+        "backdrop": 0.0683
+      }
+    },
+    {
+      "id": 541,
+      "ago": 4132,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "พรม สีฟ้าหม่น",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "blue",
+        "ratio": "16:9"
+      },
+      "refused": "สินค้าเล็กเกินไป",
+      "ms": {
+        "words": 3039,
+        "backdrop": 7991
+      },
+      "tokens": {
+        "words": [
+          673,
+          95
+        ],
+        "backdrop": [
+          1789,
+          3354
+        ]
+      },
+      "usd": {
+        "words": 0.0035,
+        "backdrop": 0.0569
+      }
+    },
+    {
+      "id": 542,
+      "ago": 3945,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "กรอบรูป สีขาว",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "clay",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3573,
+        "backdrop": 11791
+      },
+      "tokens": {
+        "words": [
+          653,
+          83
+        ],
+        "backdrop": [
+          1618,
+          2975
+        ]
+      },
+      "usd": {
+        "words": 0.0036,
+        "backdrop": 0.0577
+      }
+    },
+    {
+      "id": 543,
+      "ago": 2726,
+      "release": 1,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "clay",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3351,
+        "backdrop": 7988
+      },
+      "tokens": {
+        "words": [
+          717,
+          98
+        ],
+        "backdrop": [
+          1798,
+          2938
+        ]
+      },
+      "usd": {
+        "words": 0.0041,
+        "backdrop": 0.0661
+      }
+    },
+    {
+      "id": 544,
+      "ago": 2381,
+      "release": 1,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "กรอบรูป สีขาว",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "blue",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 3514,
+        "backdrop": 9075
+      },
+      "tokens": {
+        "words": [
+          670,
+          78
+        ],
+        "backdrop": [
+          1623,
+          3044
+        ]
+      },
+      "usd": {
+        "words": 0.0046,
+        "backdrop": 0.0615
+      }
+    },
+    {
+      "id": 545,
+      "ago": 1480,
+      "release": 2,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "sand",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3802,
+        "backdrop": 25527
+      },
+      "tokens": {
+        "words": [
+          719,
+          98
+        ],
+        "backdrop": [
+          1568,
+          2625
+        ]
+      },
+      "usd": {
+        "words": 0.005,
+        "backdrop": 0.0976
+      }
+    },
+    {
+      "id": 546,
+      "ago": 1395,
+      "release": 2,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 2953,
+        "backdrop": 28803
+      },
+      "tokens": {
+        "words": [
+          695,
+          68
+        ],
+        "backdrop": [
+          1552,
+          3206
+        ]
+      },
+      "usd": {
+        "words": 0.0046,
+        "backdrop": 0.0964
+      }
+    },
+    {
+      "id": 547,
+      "ago": 1330,
+      "release": 2,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "clay",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3225,
+        "backdrop": 23818
+      },
+      "tokens": {
+        "words": [
+          661,
+          80
+        ],
+        "backdrop": [
+          1505,
+          3583
+        ]
+      },
+      "usd": {
+        "words": 0.0035,
+        "backdrop": 0.0855
+      }
+    },
+    {
+      "id": 548,
+      "ago": 1270,
+      "release": 2,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3431,
+        "backdrop": 30903
+      },
+      "tokens": {
+        "words": [
+          658,
+          103
+        ],
+        "backdrop": [
+          1807,
+          2948
+        ]
+      },
+      "usd": {
+        "words": 0.0046,
+        "backdrop": 0.098
+      }
+    },
+    {
+      "id": 549,
+      "ago": 1215,
+      "release": 2,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "blue",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 3219,
+        "backdrop": 28559
+      },
+      "tokens": {
+        "words": [
+          668,
+          72
+        ],
+        "backdrop": [
+          1607,
+          2857
+        ]
+      },
+      "usd": {
+        "words": 0.0037,
+        "backdrop": 0.0869
+      }
+    },
+    {
+      "id": 550,
+      "ago": 900,
+      "release": 2,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "clay",
+        "ratio": "16:9"
+      },
+      "refused": "สีฉากกลืนกับสินค้า",
+      "ms": {
+        "words": 2633,
+        "backdrop": 21690
+      },
+      "tokens": {
+        "words": [
+          631,
+          66
+        ],
+        "backdrop": [
+          1684,
+          2727
+        ]
+      },
+      "usd": {
+        "words": 0.0035,
+        "backdrop": 0.0891
+      }
+    },
+    {
+      "id": 551,
+      "ago": 700,
+      "release": 2,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "sand",
+        "ratio": "4:5"
+      },
+      "ms": {
+        "words": 2514,
+        "backdrop": 23652
+      },
+      "tokens": {
+        "words": [
+          633,
+          61
+        ],
+        "backdrop": [
+          1818,
+          3163
+        ]
+      },
+      "usd": {
+        "words": 0.0034,
+        "backdrop": 0.1043
+      }
+    },
+    {
+      "id": 552,
+      "ago": 560,
+      "release": 2,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "sand",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 2513,
+        "backdrop": 28638
+      },
+      "tokens": {
+        "words": [
+          627,
+          92
+        ],
+        "backdrop": [
+          1780,
+          2997
+        ]
+      },
+      "usd": {
+        "words": 0.0035,
+        "backdrop": 0.0942
+      }
+    },
+    {
+      "id": 553,
+      "ago": 420,
+      "release": 2,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "clay",
+        "ratio": "1:1"
+      },
+      "ms": {
+        "words": 3358,
+        "backdrop": 27250
+      },
+      "tokens": {
+        "words": [
+          680,
+          77
+        ],
+        "backdrop": [
+          1735,
+          3485
+        ]
+      },
+      "usd": {
+        "words": 0.0041,
+        "backdrop": 0.0877
+      }
+    },
+    {
+      "id": 554,
+      "ago": 330,
+      "release": 2,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "sand",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 2920,
+        "backdrop": 25711
+      },
+      "tokens": {
+        "words": [
+          757,
+          61
+        ],
+        "backdrop": [
+          1852,
+          2655
+        ]
+      },
+      "usd": {
+        "words": 0.0047,
+        "backdrop": 0.0955
+      }
+    },
+    {
+      "id": 555,
+      "ago": 240,
+      "release": 2,
+      "by": "Kongphop Saengthong",
+      "given": {
+        "product": "โคมไฟ สีดินเผา",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "clay",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 3774,
+        "backdrop": 17569
+      },
+      "tokens": {
+        "words": [
+          684,
+          100
+        ],
+        "backdrop": [
+          1676,
+          2686
+        ]
+      },
+      "usd": {
+        "words": 0.0033,
+        "backdrop": 0.092
+      }
+    },
+    {
+      "id": 556,
+      "ago": 160,
+      "release": 2,
+      "by": "Pui Charoenphon",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "promo": "สีใหม่ มีจำนวนจำกัด",
+        "scene": "sand",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 3382,
+        "backdrop": 29055
+      },
+      "tokens": {
+        "words": [
+          623,
+          90
+        ],
+        "backdrop": [
+          1660,
+          2924
+        ]
+      },
+      "usd": {
+        "words": 0.0041,
+        "backdrop": 0.0922
+      }
+    },
+    {
+      "id": 557,
+      "ago": 95,
+      "release": 2,
+      "by": "Baitoey Nakprasert",
+      "given": {
+        "product": "พรม สีฟ้าหม่น",
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "blue",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 2516,
+        "backdrop": 26807
+      },
+      "tokens": {
+        "words": [
+          640,
+          109
+        ],
+        "backdrop": [
+          1605,
+          2942
+        ]
+      },
+      "usd": {
+        "words": 0.0038,
+        "backdrop": 0.0907
+      }
+    },
+    {
+      "id": 558,
+      "ago": 40,
+      "release": 2,
+      "by": "Mali Kaewsai",
+      "given": {
+        "product": "ชั้นวาง สีทราย",
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "blue",
+        "ratio": "16:9"
+      },
+      "ms": {
+        "words": 3771,
+        "backdrop": 25172
+      },
+      "tokens": {
+        "words": [
+          737,
+          78
+        ],
+        "backdrop": [
+          1687,
+          2707
+        ]
+      },
+      "usd": {
+        "words": 0.0045,
+        "backdrop": 0.0976
+      }
+    }
+  ]
+}

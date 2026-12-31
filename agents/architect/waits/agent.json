@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "contract": 3,
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "limits": {
+    "seconds": 180
+  },
+  "changed": "ถามก่อนร่าง เมื่อโจทย์บอกว่างานแยกทางตามค่าคงที่ค่าหนึ่งแต่ยังไม่ได้บอกค่านั้น เดิมทำเป็นช่องให้กรอกทุกครั้ง นอกนั้นเหมือนรุ่น 1",
+  "approval": {
+    "scope": "test",
+    "by": "the owner of dotline, in Agent Lab",
+    "at": "2026-12-28T18:07:51.408Z",
+    "why": "Approved for tests only. It comes with the app and is not in use; it is not approved for release."
+  }
+}

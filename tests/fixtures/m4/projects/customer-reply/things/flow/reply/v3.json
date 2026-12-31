@@ -1,0 +1,38 @@
+{
+  "formatVersion": 1,
+  "kind": "flow",
+  "id": "reply",
+  "version": 3,
+  "order": 5,
+  "name": "ตอบลูกค้าตามนโยบาย",
+  "what": "ร่างคำตอบ ตรวจ แล้วให้คนอ่านก่อนส่ง",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-22T12:33:00+07:00",
+  "why": "ลูกค้าต้องตอบหลายรอบเพราะร่างจากข้อมูลไม่ครบ",
+  "state": "draft",
+  "needs": [
+    "policy@3",
+    "tone@2",
+    "askback@1",
+    "risk@1",
+    "order@1",
+    "banned@2",
+    "length@1",
+    "judge@2",
+    "loop@2"
+  ],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "inputs": [
+      {
+        "name": "message",
+        "kind": "long",
+        "must": true,
+        "words": "ข้อความลูกค้า"
+      }
+    ],
+    "nodes": null,
+    "edges": null
+  }
+}

@@ -1,0 +1,576 @@
+{
+  "formatVersion": 1,
+  "things": [
+    {
+      "formatVersion": 1,
+      "kind": "agent",
+      "id": "banner-helper",
+      "version": 1,
+      "order": 2,
+      "name": "ผู้ช่วยทำแบนเนอร์",
+      "what": "ทำฉากหลังของแบนเนอร์ ไม่แตะใบหน้าและสินค้า",
+      "keeper": "ผู้สร้าง workflow",
+      "at": "2026-12-24T14:20:00+07:00",
+      "why": "รุ่นแรก จากร่างของ Architect",
+      "state": "draft",
+      "needs": [
+        "backdrop@1",
+        "image-size-check@2",
+        "source:brand-guide@3",
+        "env:restricted@1"
+      ],
+      "touches": [],
+      "notes": [],
+      "spec": {
+        "role": "ทำฉากหลังของแบนเนอร์",
+        "model": {
+          "id": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "effort": "medium"
+        },
+        "instructions": "เขียนฉากหลังหนึ่งภาพเป็น SVG ตามโทนและสัดส่วนที่ได้รับ\nเว้นที่ว่างให้คนและสินค้า ห้ามวาดคน ใบหน้า หรือมือ\nส่งคืนเฉพาะฉาก ไม่ใส่ข้อความ",
+        "skills": [
+          "backdrop@1"
+        ],
+        "tools": [
+          {
+            "ref": "image-size-check@2",
+            "permission": "allow"
+          }
+        ],
+        "input": "โทน สัดส่วน และที่ว่างที่ต้องเว้น",
+        "output": "ฉากหลัง (SVG)",
+        "sources": [
+          "source:brand-guide@3"
+        ],
+        "context": {
+          "max_input_tokens": 8000,
+          "past_messages": 4
+        },
+        "harness": {
+          "max_calls": 3,
+          "max_tokens": 30000,
+          "max_seconds": 120,
+          "max_repairs": 1,
+          "delegates_to": []
+        },
+        "environment": "env:restricted@1"
+      },
+      "from": "plan"
+    },
+    {
+      "formatVersion": 1,
+      "kind": "flow",
+      "id": "banner",
+      "version": 2,
+      "order": 6,
+      "name": "แบนเนอร์สินค้า",
+      "what": "โค้ดวางใบหน้าเดิมลงบนฉาก AI ทำแค่ฉากหลังและตรวจคำ",
+      "keeper": "ผู้สร้าง workflow",
+      "at": "2026-12-26T13:10:00+07:00",
+      "why": "ข้อความยาวไม่ตกแถว: ให้ผืนภาพสูงขึ้นตามข้อความ",
+      "state": "draft",
+      "needs": [],
+      "touches": [],
+      "notes": [],
+      "spec": {
+        "inputs": [
+          {
+            "name": "product",
+            "kind": "text",
+            "must": true,
+            "words": "ชื่อสินค้า"
+          },
+          {
+            "name": "photo",
+            "kind": "file",
+            "must": true,
+            "words": "รูปคนกับสินค้า"
+          },
+          {
+            "name": "headline",
+            "kind": "text",
+            "must": true,
+            "words": "ข้อความบนภาพ"
+          },
+          {
+            "name": "scene",
+            "kind": "choice",
+            "must": true,
+            "words": "โทนของฉาก"
+          },
+          {
+            "name": "ratio",
+            "kind": "ratio",
+            "must": true,
+            "words": "สัดส่วนภาพ"
+          },
+          {
+            "name": "variants",
+            "kind": "number",
+            "must": false,
+            "words": "จำนวนแบบ"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "take",
+            "name": "รับฟอร์ม",
+            "kind": "form",
+            "uses": [],
+            "takes": [],
+            "gives": [
+              "product",
+              "photo",
+              "headline",
+              "scene",
+              "ratio",
+              "variants"
+            ]
+          },
+          {
+            "id": "size-in",
+            "name": "ตรวจขนาดรูปที่ใส่",
+            "kind": "code",
+            "uses": [
+              "image-size-check"
+            ],
+            "takes": [
+              "photo"
+            ],
+            "gives": [
+              "size_ok"
+            ]
+          },
+          {
+            "id": "mask",
+            "name": "ทำ mask จากพื้นหลังใส",
+            "kind": "code",
+            "uses": [
+              "alpha-mask"
+            ],
+            "takes": [
+              "photo"
+            ],
+            "gives": [
+              "mask"
+            ]
+          },
+          {
+            "id": "words",
+            "name": "ตรวจคำโปรโมชัน",
+            "kind": "ai",
+            "uses": [
+              "agent:banner-checker",
+              "promo-check"
+            ],
+            "takes": [
+              "headline"
+            ],
+            "gives": [
+              "words_ok"
+            ]
+          },
+          {
+            "id": "backdrop",
+            "name": "ทำฉากหลัง",
+            "kind": "ai",
+            "uses": [
+              "agent:banner-helper",
+              "backdrop"
+            ],
+            "takes": [
+              "scene",
+              "ratio",
+              "words_ok"
+            ],
+            "gives": [
+              "backdrop"
+            ]
+          },
+          {
+            "id": "paste",
+            "name": "วางใบหน้าเดิมลงบนฉาก",
+            "kind": "code",
+            "uses": [
+              "mask-composite"
+            ],
+            "takes": [
+              "photo",
+              "mask",
+              "backdrop"
+            ],
+            "gives": [
+              "picture"
+            ]
+          },
+          {
+            "id": "text",
+            "name": "วางข้อความ ผืนภาพสูงขึ้นได้",
+            "kind": "code",
+            "uses": [
+              "text-fit"
+            ],
+            "takes": [
+              "picture",
+              "headline",
+              "ratio"
+            ],
+            "gives": [
+              "picture"
+            ]
+          },
+          {
+            "id": "check",
+            "name": "ตรวจภาพที่ได้",
+            "kind": "code",
+            "uses": [
+              "same-pixels",
+              "image-size-check"
+            ],
+            "takes": [
+              "picture",
+              "photo",
+              "mask",
+              "ratio"
+            ],
+            "gives": [
+              "checked"
+            ]
+          },
+          {
+            "id": "read",
+            "name": "คนดูก่อนใช้",
+            "kind": "person",
+            "uses": [],
+            "takes": [
+              "picture",
+              "checked"
+            ],
+            "gives": [
+              "decision"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "take",
+            "size-in"
+          ],
+          [
+            "size-in",
+            "mask"
+          ],
+          [
+            "mask",
+            "words"
+          ],
+          [
+            "words",
+            "backdrop"
+          ],
+          [
+            "backdrop",
+            "paste"
+          ],
+          [
+            "paste",
+            "text"
+          ],
+          [
+            "text",
+            "check"
+          ],
+          [
+            "check",
+            "read"
+          ]
+        ]
+      },
+      "from": "v2"
+    },
+    {
+      "formatVersion": 1,
+      "kind": "tool",
+      "id": "mask-composite",
+      "version": 2,
+      "order": 12,
+      "name": "วางใบหน้าเดิมลงบนฉาก",
+      "what": "คัดลอกจุดในหน้ากากจากรูปเดิม ที่เหลือใช้ฉากหลัง",
+      "keeper": "Python Tool Builder เสนอ",
+      "at": "2026-12-25T09:40:00+07:00",
+      "why": "ผสมขอบครั้งเดียว จุดที่หน้ากากเต็มคัดลอกตรง ๆ",
+      "state": "proposed",
+      "reason": "ยังไม่ได้ขออนุมัติ",
+      "needs": [
+        "image-size-check@2",
+        "env:restricted@1"
+      ],
+      "touches": [
+        "photo",
+        "files"
+      ],
+      "notes": [],
+      "spec": {
+        "method": "code",
+        "params": [],
+        "modules": [],
+        "environment": "env:restricted@1",
+        "limits": {
+          "cpu_seconds": 5,
+          "memory_mb": 256,
+          "wall_seconds": 10,
+          "output_mb": 20
+        },
+        "fixtures": [
+          {
+            "id": "f1",
+            "name": "ใบหน้าอยู่กลางภาพ",
+            "kind": "positive",
+            "given": "รูปคน mask และฉาก ขนาดเท่ากัน",
+            "expected": "ในหน้ากากเหมือนรูปเดิมทุกจุด",
+            "ok": {
+              "1": true,
+              "2": true
+            }
+          },
+          {
+            "id": "f2",
+            "name": "ใบหน้าชิดขอบภาพ",
+            "kind": "boundary",
+            "given": "หน้ากากแตะขอบซ้าย",
+            "expected": "ในหน้ากากเหมือนรูปเดิมทุกจุด",
+            "ok": {
+              "1": true,
+              "2": true
+            }
+          },
+          {
+            "id": "f3",
+            "name": "ขอบนุ่มของเส้นผม",
+            "kind": "boundary",
+            "given": "หน้ากากที่ขอบเป็นสีเทา",
+            "expected": "จุดที่หน้ากากเต็มต้องเหมือนรูปเดิมทุกจุด",
+            "ok": {
+              "1": false,
+              "2": true
+            }
+          },
+          {
+            "id": "f4",
+            "name": "หน้ากากคนละขนาดกับรูป",
+            "kind": "negative",
+            "given": "หน้ากากเล็กกว่ารูป",
+            "expected": "ไม่ทำ และบอกว่าขนาดไม่ตรง",
+            "ok": {
+              "1": true,
+              "2": true
+            }
+          },
+          {
+            "id": "f5",
+            "name": "หน้ากากว่าง",
+            "kind": "negative",
+            "given": "หน้ากากที่ไม่มีส่วนที่ต้องเก็บ",
+            "expected": "ไม่ทำ และบอกว่าไม่มีส่วนที่ต้องเก็บ",
+            "ok": {
+              "1": true,
+              "2": true
+            }
+          }
+        ],
+        "source": null,
+        "purpose": "ใบหน้าในแบนเนอร์ต้องเป็นใบหน้าเดิม ให้ AI วาดใหม่ทั้งภาพรับประกันไม่ได้ โค้ดคัดลอกจุดเดิมรับประกันได้",
+        "inputs": [
+          {
+            "name": "photo",
+            "type": "รูป",
+            "about": "รูปเดิม",
+            "must": true
+          },
+          {
+            "name": "mask",
+            "type": "mask",
+            "about": "ขาว = ต้องเก็บไว้เหมือนเดิม",
+            "must": true
+          },
+          {
+            "name": "backdrop",
+            "type": "รูป",
+            "about": "ฉากหลัง",
+            "must": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "picture",
+            "type": "รูป",
+            "about": "ภาพที่วางแล้ว",
+            "must": true
+          }
+        ]
+      },
+      "from": "tool2"
+    },
+    {
+      "formatVersion": 1,
+      "kind": "tool",
+      "id": "text-fit",
+      "version": 2,
+      "order": 14,
+      "name": "วางข้อความให้พอดี",
+      "what": "ตัดบรรทัด ถ้ายังล้นให้ผืนภาพสูงขึ้น",
+      "keeper": "ทีมสร้าง",
+      "at": "2026-12-26T13:10:00+07:00",
+      "why": "ข้อความยาวไม่ต้องหยุดงาน",
+      "state": "registered",
+      "needs": [],
+      "touches": [],
+      "notes": [],
+      "spec": {
+        "method": "code",
+        "params": [],
+        "modules": [],
+        "environment": "env:restricted@1",
+        "limits": {
+          "cpu_seconds": 5,
+          "memory_mb": 256,
+          "wall_seconds": 10,
+          "output_mb": 20
+        },
+        "fixtures": [],
+        "source": null,
+        "purpose": "ข้อความต้องไม่ล้นหรือทับใบหน้า",
+        "inputs": [
+          {
+            "name": "picture",
+            "type": "รูป",
+            "about": "ภาพ",
+            "must": true
+          },
+          {
+            "name": "headline",
+            "type": "ข้อความ",
+            "about": "ข้อความ",
+            "must": true
+          },
+          {
+            "name": "ratio",
+            "type": "ข้อความ",
+            "about": "สัดส่วน",
+            "must": false
+          }
+        ],
+        "outputs": [
+          {
+            "name": "picture",
+            "type": "รูป",
+            "about": "ภาพที่มีข้อความ อาจสูงกว่าเดิม",
+            "must": true
+          }
+        ]
+      },
+      "from": "v2"
+    },
+    {
+      "formatVersion": 1,
+      "kind": "release",
+      "id": "banner",
+      "version": 2,
+      "order": 28,
+      "name": "แบนเนอร์สินค้า",
+      "what": "ข้อความยาวไม่หยุดงาน ผืนภาพสูงขึ้นได้",
+      "keeper": "ผู้สร้าง workflow",
+      "at": "2026-12-26T13:10:00+07:00",
+      "why": "แถวที่ข้อความยาวต้องแก้เอง",
+      "state": "draft",
+      "needs": [],
+      "touches": [],
+      "notes": [],
+      "spec": {
+        "ability": "product-banner",
+        "model": "Claude Opus 5.6 · effort กลาง",
+        "form": 1,
+        "before": "release:banner@1",
+        "channels": {
+          "app": true,
+          "claude": false,
+          "skill": false
+        },
+        "pins": {
+          "flow": "flow:banner@2",
+          "team": "team:banner-team@1",
+          "agents": [
+            "agent:banner-helper@1",
+            "agent:banner-checker@1"
+          ],
+          "skills": [
+            "backdrop@1",
+            "promo-check@1"
+          ],
+          "tools": [
+            "image-size-check@2",
+            "alpha-mask@1",
+            "mask-composite@2",
+            "text-fit@2",
+            "same-pixels@1"
+          ],
+          "harness": "loop@2",
+          "sources": [
+            "source:brand-guide@3",
+            "source:promo-rules@2",
+            "source:photo-consent@1"
+          ],
+          "app": "app:banner-app@1",
+          "env": "env:restricted@1",
+          "suite": "suite:banner@1"
+        },
+        "risk": {
+          "level": "normal",
+          "why": [
+            "ไม่มี tool ใหม่ที่แตะรูปหรือข้อมูลส่วนตัว"
+          ]
+        },
+        "evidence": {
+          "suite": "suite:banner@1",
+          "by": "mock",
+          "dev": {
+            "passed": 12,
+            "of": 12
+          },
+          "held": {
+            "passed": null,
+            "of": 0
+          },
+          "critical": [
+            {
+              "id": "B01",
+              "name": "ใบหน้าเหมือนเดิม",
+              "ok": true
+            }
+          ],
+          "byRatio": {
+            "1:1": [
+              0,
+              0
+            ],
+            "4:5": [
+              8,
+              8
+            ],
+            "16:9": [
+              4,
+              4
+            ]
+          },
+          "missing": [
+            "ยังไม่มีเคสของสัดส่วน 1:1",
+            "ยังไม่มีชุด holdout",
+            "ยังไม่ได้ลองกับ AI จริง"
+          ]
+        }
+      },
+      "from": "v2"
+    }
+  ]
+}

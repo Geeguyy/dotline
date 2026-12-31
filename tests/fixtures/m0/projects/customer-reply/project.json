@@ -1,0 +1,10 @@
+{
+  "id": "customer-reply",
+  "name": "ตอบลูกค้าตามนโยบาย",
+  "about": "ร่างคำตอบให้ลูกค้าตามนโยบายของร้าน แล้วให้คนอ่านก่อนใช้",
+  "workflow": "draft",
+  "order": 1,
+  "owner": "builder",
+  "members": { "builder": "builder", "staff": "user" },
+  "sample": { "id": "customer-reply", "version": 2 }
+}

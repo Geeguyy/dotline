@@ -1,0 +1,53 @@
+{
+ "formatVersion": 1,
+ "steps": [
+  {
+   "id": "make",
+   "name": "วาดภาพชุด",
+   "who": "machine",
+   "does": "",
+   "agent": null,
+   "skills": [],
+   "tools": [],
+   "notes": [],
+   "script": "make"
+  },
+  {
+   "id": "look",
+   "name": "ทำภาพไว้ดู",
+   "who": "machine",
+   "does": "",
+   "agent": null,
+   "skills": [],
+   "tools": [],
+   "notes": [],
+   "script": "look"
+  },
+  {
+   "id": "check",
+   "name": "ตรวจกฎทุกภาพ",
+   "who": "machine",
+   "does": "",
+   "agent": null,
+   "skills": [],
+   "tools": [],
+   "notes": [],
+   "script": "check"
+  },
+  {
+   "id": "approve",
+   "name": "ดูทั้งชุด",
+   "who": "person",
+   "kind": "gate",
+   "does": "ดูทีละภาพว่าใช้ได้ไหม ภาพไหนไม่ผ่าน ทำใหม่เฉพาะภาพนั้นได้",
+   "agent": null,
+   "skills": [],
+   "tools": [],
+   "notes": [],
+   "look": "แจกันใบเดิมทุกภาพ",
+   "to": {
+    "who": "sender"
+   }
+  }
+ ]
+}

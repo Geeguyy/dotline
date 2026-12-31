@@ -1,0 +1,50 @@
+{
+  "formatVersion": 1,
+  "kind": "agent",
+  "id": "banner-checker",
+  "version": 1,
+  "order": 3,
+  "name": "ผู้ช่วยตรวจคำบนแบนเนอร์",
+  "what": "อ่านข้อความโปรโมชันเทียบกับกติกา",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-24T14:20:00+07:00",
+  "why": "รุ่นแรก จากร่างของ Architect",
+  "state": "draft",
+  "needs": [
+    "promo-check@1",
+    "source:promo-rules@2",
+    "env:restricted@1"
+  ],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "role": "ตรวจคำโปรโมชัน",
+    "model": {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "effort": "medium"
+    },
+    "instructions": "อ่านข้อความโปรโมชันเทียบกับกติกา แล้วบอกว่าผ่านหรือไม่ผ่าน พร้อมข้อที่ใช้\nห้ามแก้ข้อความให้เอง",
+    "skills": [
+      "promo-check@1"
+    ],
+    "tools": [],
+    "input": "ข้อความโปรโมชัน",
+    "output": "ผ่านหรือไม่ผ่าน พร้อมเหตุผล",
+    "sources": [
+      "source:promo-rules@2"
+    ],
+    "context": {
+      "max_input_tokens": 8000,
+      "past_messages": 4
+    },
+    "harness": {
+      "max_calls": 3,
+      "max_tokens": 30000,
+      "max_seconds": 120,
+      "max_repairs": 1,
+      "delegates_to": []
+    },
+    "environment": "env:restricted@1"
+  }
+}

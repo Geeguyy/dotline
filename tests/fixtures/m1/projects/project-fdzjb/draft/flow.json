@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "steps": [
+    {
+      "id": "s1",
+      "name": "ตอบจากโน้ต",
+      "who": "ai",
+      "does": "Answer the question from the notes.",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [
+        "*"
+      ],
+      "onFail": {
+        "do": "answer",
+        "text": "ไม่รู้ ถามฝ่ายบุคคล"
+      }
+    },
+    {
+      "id": "s2",
+      "name": "คนที่สองอ่าน",
+      "who": "person",
+      "does": "",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [],
+      "to": {
+        "who": "sender"
+      }
+    },
+    {
+      "id": "s3",
+      "name": "คนถามอ่าน",
+      "who": "person",
+      "does": "",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [],
+      "to": {
+        "who": "sender"
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "ร่างคำตอบ",
+  "about": "ดูว่าข้อมูลครบไหม คัดความเสี่ยง ร่างคำตอบลูกค้า 1 ข้อความตามนโยบายร้าน แล้วตรวจก่อนให้คนอ่าน",
+  "steps": [
+    {
+      "id": "info",
+      "name": "ข้อมูลครบไหม",
+      "kind": "info-check",
+      "mapStep": "S2"
+    },
+    {
+      "id": "risk",
+      "name": "คัดความเสี่ยง",
+      "kind": "risk-sort",
+      "mapStep": "S3"
+    },
+    {
+      "id": "draft",
+      "name": "AI ร่าง",
+      "kind": "llm-draft",
+      "strictMapStep": "S4/strict"
+    },
+    {
+      "id": "cite",
+      "name": "ที่มาของแต่ละประโยค",
+      "kind": "check-cite",
+      "onlyWhen": "cite"
+    },
+    {
+      "id": "banned",
+      "name": "ไม่มีคำต้องห้าม",
+      "kind": "check-banned"
+    },
+    {
+      "id": "length",
+      "name": "ความยาว",
+      "kind": "check-length"
+    },
+    {
+      "id": "ai-check",
+      "name": "AI ตรวจความหมาย",
+      "kind": "llm-judge",
+      "onlyWhen": "aiCheck"
+    },
+    {
+      "id": "approve",
+      "name": "คนอ่านก่อนส่ง",
+      "kind": "gate"
+    }
+  ]
+}

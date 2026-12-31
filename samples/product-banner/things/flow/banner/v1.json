@@ -1,0 +1,230 @@
+{
+  "formatVersion": 1,
+  "kind": "flow",
+  "id": "banner",
+  "version": 1,
+  "order": 6,
+  "name": "แบนเนอร์สินค้า",
+  "what": "โค้ดวางใบหน้าเดิมลงบนฉาก AI ทำแค่ฉากหลังและตรวจคำ",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-24T14:20:00+07:00",
+  "why": "รุ่นแรก จากร่างของ Architect",
+  "state": "draft",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "inputs": [
+      {
+        "name": "product",
+        "kind": "text",
+        "must": true,
+        "words": "ชื่อสินค้า"
+      },
+      {
+        "name": "photo",
+        "kind": "file",
+        "must": true,
+        "words": "รูปคนกับสินค้า"
+      },
+      {
+        "name": "headline",
+        "kind": "text",
+        "must": true,
+        "words": "ข้อความบนภาพ"
+      },
+      {
+        "name": "scene",
+        "kind": "choice",
+        "must": true,
+        "words": "โทนของฉาก"
+      },
+      {
+        "name": "ratio",
+        "kind": "ratio",
+        "must": true,
+        "words": "สัดส่วนภาพ"
+      },
+      {
+        "name": "variants",
+        "kind": "number",
+        "must": false,
+        "words": "จำนวนแบบ"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "take",
+        "name": "รับฟอร์ม",
+        "kind": "form",
+        "uses": [],
+        "takes": [],
+        "gives": [
+          "product",
+          "photo",
+          "headline",
+          "scene",
+          "ratio",
+          "variants"
+        ]
+      },
+      {
+        "id": "size-in",
+        "name": "ตรวจขนาดรูปที่ใส่",
+        "kind": "code",
+        "uses": [
+          "image-size-check"
+        ],
+        "takes": [
+          "photo"
+        ],
+        "gives": [
+          "size_ok"
+        ]
+      },
+      {
+        "id": "mask",
+        "name": "ทำ mask จากพื้นหลังใส",
+        "kind": "code",
+        "uses": [
+          "alpha-mask"
+        ],
+        "takes": [
+          "photo"
+        ],
+        "gives": [
+          "mask"
+        ]
+      },
+      {
+        "id": "words",
+        "name": "ตรวจคำโปรโมชัน",
+        "kind": "ai",
+        "uses": [
+          "agent:banner-checker",
+          "promo-check"
+        ],
+        "takes": [
+          "headline"
+        ],
+        "gives": [
+          "words_ok"
+        ]
+      },
+      {
+        "id": "backdrop",
+        "name": "ทำฉากหลัง",
+        "kind": "ai",
+        "uses": [
+          "agent:banner-helper",
+          "backdrop"
+        ],
+        "takes": [
+          "scene",
+          "ratio",
+          "words_ok"
+        ],
+        "gives": [
+          "backdrop"
+        ]
+      },
+      {
+        "id": "paste",
+        "name": "วางใบหน้าเดิมลงบนฉาก",
+        "kind": "code",
+        "uses": [
+          "mask-composite"
+        ],
+        "takes": [
+          "photo",
+          "mask",
+          "backdrop"
+        ],
+        "gives": [
+          "picture"
+        ]
+      },
+      {
+        "id": "text",
+        "name": "วางข้อความให้พอดี",
+        "kind": "code",
+        "uses": [
+          "text-fit"
+        ],
+        "takes": [
+          "picture",
+          "headline",
+          "ratio"
+        ],
+        "gives": [
+          "picture"
+        ]
+      },
+      {
+        "id": "check",
+        "name": "ตรวจภาพที่ได้",
+        "kind": "code",
+        "uses": [
+          "same-pixels",
+          "image-size-check"
+        ],
+        "takes": [
+          "picture",
+          "photo",
+          "mask",
+          "ratio"
+        ],
+        "gives": [
+          "checked"
+        ]
+      },
+      {
+        "id": "read",
+        "name": "คนดูก่อนใช้",
+        "kind": "person",
+        "uses": [],
+        "takes": [
+          "picture",
+          "checked"
+        ],
+        "gives": [
+          "decision"
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "take",
+        "size-in"
+      ],
+      [
+        "size-in",
+        "mask"
+      ],
+      [
+        "mask",
+        "words"
+      ],
+      [
+        "words",
+        "backdrop"
+      ],
+      [
+        "backdrop",
+        "paste"
+      ],
+      [
+        "paste",
+        "text"
+      ],
+      [
+        "text",
+        "check"
+      ],
+      [
+        "check",
+        "read"
+      ]
+    ]
+  }
+}

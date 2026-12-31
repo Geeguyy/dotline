@@ -1,0 +1,9 @@
+{
+  "name": "dotline",
+  "version": "0.1.0",
+  "node": "26.3.0",
+  "migration": "094-studio-test-gave",
+  "harness": "378b1e517da119b279de8d3c09d4d52057af5668f2b9cb0c8abaf6e48421c377",
+  "files": 1986,
+  "sha256": "f42924a8928b72dc684bde85d1e75f14ba09f8155f2a19bebfe0bb261869f7b6"
+}

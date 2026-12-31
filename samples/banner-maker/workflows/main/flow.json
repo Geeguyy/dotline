@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "name": "แบนเนอร์สามขนาด",
+  "about": "ใส่ข้อความครั้งเดียว ได้แบนเนอร์จัตุรัส แนวตั้ง และแนวนอน",
+  "steps": [
+    {
+      "id": "draw",
+      "name": "วาดแบนเนอร์",
+      "kind": "drawn",
+      "template": "banners",
+      "tone": "อุ่น",
+      "with": {
+        "photo": "field:photo",
+        "name": "field:name",
+        "line": "field:line",
+        "price": "field:price"
+      }
+    },
+    {
+      "id": "look",
+      "name": "ดูทุกภาพ",
+      "kind": "gate",
+      "orders": "ข้อความครบและอ่านออกทุกภาพไหม ภาพไหนไม่ผ่าน ทำใหม่เฉพาะภาพนั้นได้",
+      "to": {
+        "who": "sender"
+      }
+    }
+  ]
+}

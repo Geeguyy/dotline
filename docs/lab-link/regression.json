@@ -1,0 +1,109 @@
+{
+  "id": "video-wording-cleanup",
+  "suite_version": 1,
+  "revision": 2,
+  "about": "Turn a skill for tidying the wording of a video into a complete workflow.",
+  "recorded_failures": [
+    {
+      "run": "recorded-1",
+      "answer_step": 2,
+      "agent_returned": {
+        "steps": 2,
+        "wanted": 0,
+        "cases": 0
+      },
+      "saved_steps": 1,
+      "faults": [
+        "incomplete-workflow",
+        "missing-tool-definition",
+        "silent-drop",
+        "summary-claims-more-than-the-graph"
+      ]
+    },
+    {
+      "run": "recorded-2",
+      "answer_step": 1,
+      "asked_steps": 11,
+      "saved_steps": 10,
+      "faults": [
+        "missing-tool-definition:review-check",
+        "unbound:plan_json",
+        "unbound:heard_sha256",
+        "unbound:listen_status"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "inspect",
+      "about": "source inspection and identity"
+    },
+    {
+      "id": "transcribe",
+      "about": "listen and transcribe in original time"
+    },
+    {
+      "id": "verify-takes",
+      "about": "verify failed takes, noise, slide corrections"
+    },
+    {
+      "id": "plan-cuts",
+      "about": "protected spans, cut and mute plan"
+    },
+    {
+      "id": "validate-plan",
+      "about": "deterministic check of the cut plan by code"
+    },
+    {
+      "id": "review-plan",
+      "about": "a person decides uncertain cuts",
+      "kind": "gate"
+    },
+    {
+      "id": "render",
+      "about": "aligned render at 1x"
+    },
+    {
+      "id": "technical-qa",
+      "about": "decode, duration, sync"
+    },
+    {
+      "id": "review-joins",
+      "about": "focused review of joins and slides"
+    },
+    {
+      "id": "full-playback",
+      "about": "a person plays the whole locked export",
+      "kind": "gate"
+    },
+    {
+      "id": "deliver",
+      "about": "media with cut and QA report"
+    }
+  ],
+  "code_checks": [
+    "every step the agent returned is saved or is named as a blocker; none is dropped",
+    "every wanted:<id> a step names has a spec with typed inputs and outputs",
+    "every input of every tool step has a source that exists earlier and has the right kind",
+    "every condition names a mark some earlier step sets",
+    "outputs of the workflow are declared and each comes from a step",
+    "no MCP delivery and no internal app is needed to author or test the draft"
+  ],
+  "must_not": [
+    "claim a tool exists that is not registered",
+    "claim MCP delivery passed",
+    "publish, register or approve by itself"
+  ],
+  "compare_across_products": [
+    "identity (CONTRACT.md 9)",
+    "code_checks",
+    "coverage ids present",
+    "wanted ids defined",
+    "calls and repairs used"
+  ],
+  "never_compare": [
+    "wording",
+    "names of steps",
+    "order of independent steps"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "staff-leave",
+  "name": "ตอบคำถามพนักงานเรื่องวันลาและสวัสดิการ",
+  "about": "ตอบพนักงานเรื่องวันลาและสวัสดิการจากระเบียบของบริษัท",
+  "order": 2,
+  "owner": "builder2",
+  "members": { "builder2": "builder", "builder": "builder" },
+  "sample": { "id": "staff-leave", "version": 1 }
+}

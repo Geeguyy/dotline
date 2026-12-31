@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "steps": [
+    {
+      "id": "frames", "name": "ทำภาพทีละเฟรม", "about": "สร้างแจกันด้วยโค้ดแล้วเรนเดอร์สามช็อต ช็อตละ 12 เฟรม ไม่อ่านไฟล์ไหน",
+      "file": "make_frames.py", "runner": "blender",
+      "args": ["--shot", "{part}", "--from", "{from}", "--to", "{to}", "--glaze", "{input.glaze}", "--out", "{out}"],
+      "in": { "glaze": "word" },
+      "out": { "unit": "{unit}.png", "kind": "image" },
+      "parts": [{ "id": "around", "name": "ช็อต 1 เดินรอบ", "units": 12 }, { "id": "neck", "name": "ช็อต 2 คอแจกัน", "units": 12 }, { "id": "away", "name": "ช็อต 3 ถอยออก", "units": 12 }],
+      "units": "เฟรม", "timeoutMin": 3, "resumable": true
+    },
+    {
+      "id": "shots", "name": "ทำคลิปทีละช็อต", "about": "เอาภาพของแต่ละช็อตมาทำเป็นคลิปสั้น",
+      "file": "shot.sh", "runner": "sh", "args": ["{work}", "{out}", "{part}", "{input.seconds}"],
+      "in": { "seconds": "number" },
+      "out": { "file": "{part}.mp4", "kind": "video" },
+      "parts": [{ "id": "around", "name": "ช็อต 1 เดินรอบ", "units": 1 }, { "id": "neck", "name": "ช็อต 2 คอแจกัน", "units": 1 }, { "id": "away", "name": "ช็อต 3 ถอยออก", "units": 1 }],
+      "units": "คลิป", "timeoutMin": 5, "resumable": true
+    },
+    {
+      "id": "join", "name": "ต่อเป็นคลิปเดียว", "about": "ต่อสามช็อตเป็นคลิปเดียว ภาพเดิมทุกเฟรม",
+      "file": "join.sh", "runner": "sh", "args": ["{work}", "{out}"],
+      "out": { "file": "vase.mp4", "kind": "video" }, "units": "คลิป", "timeoutMin": 5, "resumable": true
+    }
+  ]
+}

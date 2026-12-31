@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "release",
+  "id": "main",
+  "version": 1,
+  "name": "ชุดภาพประกอบ",
+  "what": "รุ่นแรก",
+  "at": "2026-12-28T02:00:00.000Z",
+  "by": "Pimmada Thongsuk",
+  "state": "draft",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "print": "914ffdd27b945776",
+    "pieces": [
+      {
+        "ref": "script:make",
+        "name": "วาดภาพชุด",
+        "print": "c3b27a8f4aa7f07c"
+      },
+      {
+        "ref": "script:look",
+        "name": "ทำภาพไว้ดู",
+        "print": "4205ba408178ca61"
+      },
+      {
+        "ref": "script:check",
+        "name": "ตรวจกฎทุกภาพ",
+        "print": "b3f990115cfb67f2"
+      }
+    ],
+    "steps": [
+      {
+        "id": "make",
+        "name": "วาดภาพชุด",
+        "kind": "local-script",
+        "print": "2193216add00a603"
+      },
+      {
+        "id": "look",
+        "name": "ทำภาพไว้ดู",
+        "kind": "local-script",
+        "print": "a708c7f15ac40ac7"
+      },
+      {
+        "id": "check",
+        "name": "ตรวจกฎทุกภาพ",
+        "kind": "local-script",
+        "print": "efb55873c99afa8e"
+      },
+      {
+        "id": "approve",
+        "name": "ดูทั้งชุด",
+        "kind": "gate",
+        "print": "98c7c81fc3a0c63c"
+      }
+    ],
+    "form": {
+      "schema": 1,
+      "print": "8c616cfac3030f6b"
+    },
+    "before": null
+  }
+}

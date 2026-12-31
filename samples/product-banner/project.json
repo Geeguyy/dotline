@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "name": "แบนเนอร์สินค้า",
+  "about": "ใส่รูปคนกับสินค้า ได้แบนเนอร์ที่ใบหน้าเหมือนเดิม",
+  "order": 4,
+  "company": "home",
+  "owner": "builder2",
+  "members": { "builder2": "builder", "builder": "builder", "marketing": "user", "staff": "user" },
+  "sample": { "id": "product-banner", "version": 1 }
+}

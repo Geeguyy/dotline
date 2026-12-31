@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "kind": "tool",
+  "id": "alpha-mask",
+  "version": 1,
+  "order": 11,
+  "name": "ทำ mask จากพื้นหลังใส",
+  "what": "ส่วนที่ทึบคือส่วนที่ต้องเก็บ",
+  "keeper": "ทีมสร้าง",
+  "at": "2026-12-18T10:00:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "method": "code",
+    "params": [],
+    "modules": [],
+    "environment": "env:restricted@1",
+    "limits": {
+      "cpu_seconds": 5,
+      "memory_mb": 256,
+      "wall_seconds": 10,
+      "output_mb": 20
+    },
+    "fixtures": [],
+    "source": null,
+    "purpose": "รู้ว่าตรงไหนคือคนและสินค้า โดยไม่ต้องให้ AI เดา",
+    "inputs": [
+      {
+        "name": "photo",
+        "type": "รูป",
+        "about": "PNG พื้นหลังใส",
+        "must": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "mask",
+        "type": "mask",
+        "about": "ขาว = ต้องเก็บ",
+        "must": true
+      }
+    ]
+  }
+}

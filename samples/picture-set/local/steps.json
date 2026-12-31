@@ -1,0 +1,152 @@
+{
+ "formatVersion": 1,
+ "steps": [
+  {
+   "id": "make",
+   "name": "วาดภาพชุด",
+   "about": "วาดแจกันในห้องห้าภาพด้วยรูปทรงของ ffmpeg ไม่อ่านไฟล์ไหน ไม่ใช้ AI ภาพริมหน้าต่างครั้งแรกตั้งใจให้กิ่งไม้ล้ำที่ว่าง เพื่อให้เห็นว่าตัวตรวจจับได้",
+   "file": "make.sh",
+   "runner": "sh",
+   "args": [
+    "{out}",
+    "{part}",
+    "{input.glaze}",
+    "{input.side}"
+   ],
+   "in": {
+    "glaze": "word",
+    "side": "word"
+   },
+   "out": {
+    "file": "{part}.png",
+    "kind": "image"
+   },
+   "parts": [
+    {
+     "id": "table",
+     "name": "บนโต๊ะ",
+     "units": 1
+    },
+    {
+     "id": "window",
+     "name": "ริมหน้าต่าง",
+     "units": 1
+    },
+    {
+     "id": "shelf",
+     "name": "บนชั้น",
+     "units": 1
+    },
+    {
+     "id": "corner",
+     "name": "มุมห้อง",
+     "units": 1
+    },
+    {
+     "id": "floor",
+     "name": "ข้างประตู",
+     "units": 1
+    }
+   ],
+   "units": "ภาพ",
+   "timeoutMin": 2,
+   "resumable": true
+  },
+  {
+   "id": "look",
+   "name": "ทำภาพไว้ดู",
+   "about": "ย่อภาพให้เล็กและคาดแถบ ไว้ให้คนดูในหน้าเว็บก่อนผ่าน",
+   "file": "look.sh",
+   "runner": "sh",
+   "args": [
+    "{work}",
+    "{out}",
+    "{part}"
+   ],
+   "out": {
+    "file": "{part}-look.png",
+    "kind": "look"
+   },
+   "parts": [
+    {
+     "id": "table",
+     "name": "บนโต๊ะ",
+     "units": 1
+    },
+    {
+     "id": "window",
+     "name": "ริมหน้าต่าง",
+     "units": 1
+    },
+    {
+     "id": "shelf",
+     "name": "บนชั้น",
+     "units": 1
+    },
+    {
+     "id": "corner",
+     "name": "มุมห้อง",
+     "units": 1
+    },
+    {
+     "id": "floor",
+     "name": "ข้างประตู",
+     "units": 1
+    }
+   ],
+   "units": "ภาพ",
+   "timeoutMin": 2,
+   "resumable": true
+  },
+  {
+   "id": "check",
+   "name": "ตรวจกฎทุกภาพ",
+   "about": "อ่านขนาดด้วย ffprobe และดูด้วย ffmpeg ว่าที่ว่างสำหรับข้อความว่างจริง",
+   "file": "check.sh",
+   "runner": "sh",
+   "args": [
+    "{work}",
+    "{out}",
+    "{part}",
+    "{input.side}"
+   ],
+   "in": {
+    "side": "word"
+   },
+   "out": {
+    "file": "{part}.json",
+    "kind": "check"
+   },
+   "parts": [
+    {
+     "id": "table",
+     "name": "บนโต๊ะ",
+     "units": 1
+    },
+    {
+     "id": "window",
+     "name": "ริมหน้าต่าง",
+     "units": 1
+    },
+    {
+     "id": "shelf",
+     "name": "บนชั้น",
+     "units": 1
+    },
+    {
+     "id": "corner",
+     "name": "มุมห้อง",
+     "units": 1
+    },
+    {
+     "id": "floor",
+     "name": "ข้างประตู",
+     "units": 1
+    }
+   ],
+   "units": "ภาพ",
+   "timeoutMin": 2,
+   "resumable": true
+  }
+ ]
+}

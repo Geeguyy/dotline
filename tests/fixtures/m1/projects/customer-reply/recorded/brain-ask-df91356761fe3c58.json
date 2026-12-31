@@ -1,0 +1,16 @@
+{
+  "purpose": "brain-ask",
+  "key": "df91356761fe3c58",
+  "keyText": "customer-reply|จ่ายเงินช่องทางไหนได้บ้าง",
+  "answer": {
+    "answer": "จ่ายเงินได้ 3 ช่องทาง: โอนผ่านธนาคาร บัตรเครดิต และเก็บเงินปลายทาง",
+    "usedNotes": [
+      "การชำระเงิน"
+    ],
+    "found": true
+  },
+  "tokensIn": 1781,
+  "tokensOut": 165,
+  "model": "claude-sonnet-5-5",
+  "recordedAt": "2026-12-22T09:48:27.415Z"
+}

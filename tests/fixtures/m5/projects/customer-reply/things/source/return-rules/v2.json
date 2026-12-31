@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "kind": "source",
+  "id": "return-rules",
+  "version": 2,
+  "order": 20,
+  "name": "ระเบียบคืนสินค้า",
+  "what": "คืนและเปลี่ยนสินค้าได้เมื่อไร",
+  "keeper": "บริการลูกค้า",
+  "at": "2026-09-02T09:00:00+07:00",
+  "why": "อ่านเข้ามา",
+  "state": "registered",
+  "reason": "ต้นฉบับเปลี่ยนหลังวันที่อ่าน",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "from": "ไฟล์ return-rules.docx",
+    "readers": [
+      "cs",
+      "wh"
+    ],
+    "fetchedAt": "2026-09-02T09:00:00+07:00",
+    "state": "stale",
+    "passages": [],
+    "search": {
+      "passages": 3,
+      "least": 0.3,
+      "language": "ไทย"
+    }
+  }
+}

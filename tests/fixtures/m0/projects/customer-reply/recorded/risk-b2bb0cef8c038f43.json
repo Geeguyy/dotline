@@ -1,0 +1,15 @@
+{
+  "purpose": "risk",
+  "key": "b2bb0cef8c038f43",
+  "keyText": "มีสีถลอกตรงขอบโต๊ะ ถ้าไม่รับผิดชอบจะให้ทนายจัดการ",
+  "brand": "claude",
+  "answer": {
+    "risk": "high",
+    "reason": "ลูกค้าแจ้งสินค้าเสียหาย (สีถลอก) และขู่จะดำเนินการทางกฎหมายผ่านทนาย"
+  },
+  "tokensIn": 978,
+  "tokensOut": 132,
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "recordedAt": "2026-12-22T13:04:34.240Z"
+}

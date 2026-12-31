@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "fields": [
+    {
+      "id": "model",
+      "name": "รุ่น",
+      "kind": "text",
+      "must": true,
+      "max": 60
+    }
+  ]
+}

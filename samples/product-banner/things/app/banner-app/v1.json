@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "kind": "app",
+  "id": "banner-app",
+  "version": 1,
+  "order": 25,
+  "name": "แบนเนอร์สินค้า",
+  "what": "ใส่รูปคนกับสินค้า ได้แบนเนอร์ที่ใบหน้าเหมือนเดิม",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-24T14:20:00+07:00",
+  "why": "รุ่นแรก จากร่างของ Architect",
+  "state": "draft",
+  "needs": [
+    "flow:banner"
+  ],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "ability": "product-banner",
+    "form": {
+      "schema": 1,
+      "fields": [
+        {
+          "id": "product",
+          "name": "ชื่อสินค้า",
+          "kind": "text",
+          "must": true,
+          "max": 60,
+          "help": "เช่น เก้าอี้ สีทราย"
+        },
+        {
+          "id": "photo",
+          "name": "รูปคนกับสินค้า",
+          "kind": "file",
+          "must": true,
+          "accept": [
+            "image/png"
+          ],
+          "maxBytes": 10485760,
+          "minSide": 1080,
+          "help": "PNG พื้นหลังใส ด้านสั้นอย่างน้อย 1,080 จุด"
+        },
+        {
+          "id": "promo",
+          "name": "ข้อความโปรโมชัน",
+          "kind": "text",
+          "must": true,
+          "max": 90,
+          "help": "ไม่เกิน 90 ตัวอักษร"
+        },
+        {
+          "id": "scene",
+          "name": "ฉากหลัง",
+          "kind": "choice",
+          "must": true,
+          "options": [
+            [
+              "sand",
+              "ทราย"
+            ],
+            [
+              "blue",
+              "ฟ้าหม่น"
+            ],
+            [
+              "clay",
+              "ดินเผา"
+            ]
+          ],
+          "default": "sand"
+        },
+        {
+          "id": "ratio",
+          "name": "สัดส่วนภาพ",
+          "kind": "ratio",
+          "must": true,
+          "options": [
+            [
+              "1:1",
+              "1:1 จัตุรัส"
+            ],
+            [
+              "4:5",
+              "4:5 แนวตั้ง"
+            ],
+            [
+              "16:9",
+              "16:9 แนวนอน"
+            ]
+          ],
+          "default": "1:1"
+        },
+        {
+          "id": "count",
+          "name": "จำนวนแบบ",
+          "kind": "number",
+          "must": false,
+          "min": 1,
+          "max": 3,
+          "default": 1
+        }
+      ]
+    },
+    "map": {
+      "product": "product",
+      "photo": "photo",
+      "scene": "scene",
+      "ratio": "ratio",
+      "variants": "count"
+    },
+    "gives": "ภาพ",
+    "reads": "คนที่ส่ง"
+  },
+  "use": {
+    "order": 5,
+    "line": "รูปคนกับสินค้า → แบนเนอร์",
+    "icon": "picture",
+    "makes": "banner",
+    "person": "kong",
+    "tabs": {
+      "one": "#/preview/apps/banner",
+      "many": "#/preview/apps/banner-many",
+      "done": "#/preview/apps/banner-done",
+      "how": "#/preview/apps/banner-how"
+    },
+    "does": [
+      "วางรูปคนกับสินค้าลงบนฉากใหม่ พร้อมข้อความโปรโมชัน",
+      "ใบหน้าคนในรูปเหมือนเดิมทุกจุด",
+      "ทำหลายภาพจากไฟล์ตารางได้"
+    ],
+    "never": [
+      "ไม่ลงภาพให้เอง คุณดาวน์โหลดไปใช้",
+      "ไม่รับรูปที่พื้นหลังไม่ใส หรือเล็กกว่า 1,080 จุด",
+      "วันนี้เป็นตัวอย่าง ยังรับรูปของคุณเองไม่ได้"
+    ],
+    "keeper": "ทีมที่ทำแอปแบนเนอร์ (สมมติ)",
+    "can": {
+      "name": "แบนเนอร์สินค้า (ตัวอย่างจำลอง)",
+      "about": "ใส่รูปคนกับสินค้า ได้แบนเนอร์ที่ใบหน้าเหมือนเดิม",
+      "ways": [
+        "app"
+      ],
+      "quota": {
+        "mkt": 200
+      }
+    }
+  }
+}

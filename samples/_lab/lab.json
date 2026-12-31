@@ -1,0 +1,25 @@
+{
+  "formatVersion": 1,
+  "id": "lab",
+  "name": "บริษัททดลอง",
+  "about": "บริษัทของเจ้าของแอป ไว้เทสทุกหน้า ไม่ใช่ลูกค้า",
+  "like": "home",
+  "accounts": [
+    { "username": "lab-staff", "person": "mali", "name": "Ploy Thotlong", "role": "user", "as": "ผู้ใช้", "does": "ส่งงาน อ่าน และใช้คำตอบ" },
+    { "username": "lab-builder", "name": "Tor Thotlong", "role": "builder", "as": "ผู้สร้าง", "does": "สร้างและดูแล workflow" },
+    { "username": "lab-second", "name": "Jib Thotlong", "role": "builder", "as": "คนอนุมัติ", "does": "ตรวจรุ่นที่คนอื่นทำ ก่อนเปิดใช้" },
+    { "username": "lab-admin", "name": "Somying Thotlong", "role": "admin", "as": "ผู้ดูแล", "does": "คน สิทธิ์ เงิน และกฎของบริษัท" },
+    { "username": "lab-warehouse", "person": "khem", "name": "Nam Thotlong", "role": "user", "as": "ผู้ใช้แผนกอื่น", "does": "ดูว่าคนที่ไม่มีสิทธิ์เห็นอะไร" }
+  ],
+  "projects": [
+    { "from": "customer-reply", "owner": "lab-builder", "members": { "lab-builder": "builder", "lab-second": "builder", "lab-staff": "user" } },
+    { "from": "staff-leave", "owner": "lab-builder", "members": { "lab-builder": "builder", "lab-second": "builder" } },
+    { "from": "card-maker", "owner": "lab-builder", "members": { "lab-builder": "builder", "lab-second": "builder", "lab-staff": "user" } },
+    { "from": "banner-maker", "owner": "lab-builder", "members": { "lab-builder": "builder", "lab-second": "builder", "lab-staff": "user" } },
+    { "from": "clip-maker", "owner": "lab-builder", "members": { "lab-builder": "builder", "lab-second": "builder", "lab-staff": "user" } },
+    { "from": "picture-set", "owner": "lab-builder", "members": { "lab-builder": "builder", "lab-second": "builder", "lab-staff": "user" } },
+    { "from": "vase-clip", "owner": "lab-builder", "members": { "lab-builder": "builder", "lab-second": "builder", "lab-staff": "user" } },
+    { "from": "lesson-cut", "owner": "lab-builder", "members": { "lab-builder": "builder", "lab-second": "builder", "lab-staff": "user" } },
+    { "from": "product-banner", "owner": "lab-second", "members": {} }
+  ]
+}

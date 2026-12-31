@@ -1,0 +1,72 @@
+{
+  "id": "v1",
+  "createdAt": "2026-12-28T03:00:29.783Z",
+  "createdBy": "Pimmada Thongsuk",
+  "basedOn": null,
+  "why": "รุ่นแรก",
+  "formatVersion": 2,
+  "schemaVersion": 1,
+  "config": {
+    "prompt": "",
+    "banned": [],
+    "maxLength": 2000,
+    "aiCheck": false,
+    "aiRule": "",
+    "model": "claude-sonnet-5-6",
+    "effort": "low"
+  },
+  "notes": {
+    "ลาพักร้อน": {
+      "hash": "da6e2e3266ebd85f",
+      "text": "- ปีละ 10 วันทำการ เมื่อทำงานครบ 1 ปี\n"
+    }
+  },
+  "flow": {
+    "name": "ถามเรื่องวันลา",
+    "about": "ตอบพนักงานเรื่องวันลา",
+    "steps": [
+      {
+        "id": "s1",
+        "name": "ตอบจากโน้ต",
+        "kind": "ai",
+        "orders": "Answer the question from the notes.",
+        "notes": [
+          "ลาพักร้อน"
+        ],
+        "onFail": {
+          "do": "answer",
+          "text": "ไม่รู้ ถามฝ่ายบุคคล"
+        }
+      },
+      {
+        "id": "s2",
+        "name": "คนที่สองอ่าน",
+        "kind": "gate",
+        "to": {
+          "who": "sender"
+        }
+      },
+      {
+        "id": "s3",
+        "name": "คนถามอ่าน",
+        "kind": "gate",
+        "to": {
+          "who": "sender"
+        }
+      }
+    ]
+  },
+  "form": {
+    "schema": 1,
+    "fields": [
+      {
+        "id": "question",
+        "name": "คำถาม",
+        "kind": "long",
+        "must": true,
+        "max": 500
+      }
+    ]
+  },
+  "print": "58473fbb95f42215"
+}

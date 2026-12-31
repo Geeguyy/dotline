@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "steps": [
+    {
+      "id": "s1",
+      "name": "ขอรุ่นเครื่อง",
+      "who": "code",
+      "does": "",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [],
+      "kind": "ask",
+      "asks": [
+        {
+          "when": [],
+          "has": "model",
+          "ask": "เครื่องรุ่นอะไรคะ"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "อ่านราคา",
+      "who": "code",
+      "does": "",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [],
+      "kind": "tool",
+      "tool": "system:system-1",
+      "put": "answer",
+      "with": {
+        "value": "field:model"
+      }
+    },
+    {
+      "id": "s3",
+      "name": "คนถามอ่าน",
+      "who": "person",
+      "does": "",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [],
+      "kind": "gate",
+      "to": {
+        "who": "sender"
+      }
+    }
+  ]
+}

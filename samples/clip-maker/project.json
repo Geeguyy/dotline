@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "id": "clip-maker",
+  "name": "คลิปสั้น",
+  "about": "เล่าเรื่องหนึ่งประโยค ได้คลิปสั้นพร้อมคำบนภาพ ไม่มีเสียง",
+  "order": 10,
+  "company": "home",
+  "owner": "builder2",
+  "members": {
+    "builder2": "builder",
+    "builder": "builder",
+    "marketing": "user",
+    "staff": "user"
+  },
+  "sample": {
+    "id": "clip-maker",
+    "version": 1
+  },
+  "workflow": "main"
+}

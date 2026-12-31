@@ -1,0 +1,15 @@
+{
+  "name": "ถาม Brain",
+  "kind": "building",
+  "order": 3,
+  "where": "ถาม Brain",
+  "does": "ตอบคำถามจากโน้ต และบอกว่ามาจากโน้ตไหน",
+  "reads": "อ่านคำถาม และโน้ตที่ค้นเจอ ไม่อ่านข้อความลูกค้า",
+  "contract": 1,
+  "parts": [
+    "system",
+    "all-projects",
+    "project-names"
+  ],
+  "icon": "library"
+}

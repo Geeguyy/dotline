@@ -1,0 +1,62 @@
+{
+  "format": "touchstone.agent/1",
+  "agent": "judge",
+  "version": 2,
+  "contract": 1,
+  "base": {
+    "version": 1,
+    "print": "d2e94b"
+  },
+  "model": null,
+  "effort": "low",
+  "limits": {},
+  "changed": "จับตัวเลขที่ไม่ตรงกับโน้ตได้ดีขึ้น",
+  "evidence": {
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "dev": {
+      "passed": 12,
+      "of": 12
+    },
+    "held": {
+      "passed": 8,
+      "done": 8,
+      "of": 8
+    },
+    "byModel": {
+      "claude-haiku-5-5": {
+        "dev": {
+          "passed": 10,
+          "of": 12
+        },
+        "held": {
+          "passed": 7,
+          "done": 8,
+          "of": 8
+        }
+      }
+    },
+    "against": {
+      "version": 1,
+      "dev": {
+        "passed": 10,
+        "of": 12
+      },
+      "held": {
+        "passed": 6,
+        "done": 8,
+        "of": 8
+      }
+    },
+    "cases": "b07154db6324f80b115004ea934c3987e8993a2c859ab21516ca2640af13cc81",
+    "real": true,
+    "by": "Agent Lab (ตัวอย่าง)",
+    "at": "2026-12-28"
+  },
+  "files": [
+    {
+      "path": "orders.md",
+      "sha256": "1e101beea47a66aa206bfbb36070da666252494f2b807dd61dfec6a94c2de86f"
+    }
+  ]
+}

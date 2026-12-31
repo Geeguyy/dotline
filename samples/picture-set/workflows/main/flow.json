@@ -1,0 +1,35 @@
+{
+  "formatVersion": 2,
+  "name": "ชุดภาพประกอบ",
+  "about": "ทำภาพห้าภาพเป็นชุด ขนาดเท่ากัน เว้นที่ว่างไว้วางข้อความ ภาพที่ผิดกฎออกไปไม่ได้",
+  "steps": [
+    {
+      "id": "make",
+      "name": "วาดภาพชุด",
+      "kind": "local-script",
+      "script": "make"
+    },
+    {
+      "id": "look",
+      "name": "ทำภาพไว้ดู",
+      "kind": "local-script",
+      "script": "look"
+    },
+    {
+      "id": "check",
+      "name": "ตรวจกฎทุกภาพ",
+      "kind": "local-script",
+      "script": "check"
+    },
+    {
+      "id": "approve",
+      "name": "ดูทั้งชุด",
+      "kind": "gate",
+      "orders": "ดูทีละภาพว่าใช้ได้ไหม ภาพไหนไม่ผ่าน ทำใหม่เฉพาะภาพนั้นได้",
+      "look": "แจกันใบเดิมทุกภาพ",
+      "to": {
+        "who": "sender"
+      }
+    }
+  ]
+}

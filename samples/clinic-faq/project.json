@@ -1,0 +1,10 @@
+{
+  "id": "clinic-faq",
+  "name": "ตอบคำถามคนไข้เรื่องนัดหมาย",
+  "about": "ตอบคนไข้เรื่องนัด เวลาเปิด และการเตรียมตัวก่อนมา",
+  "company": "clinic",
+  "order": 9,
+  "owner": "clinic-builder",
+  "members": { "clinic-builder": "builder", "clinic-staff": "user", "clinic-appoint": "user" },
+  "sample": { "id": "clinic-faq", "version": 1 }
+}

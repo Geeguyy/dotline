@@ -1,0 +1,51 @@
+{
+  "format": "touchstone.agent/1",
+  "agent": "architect",
+  "version": 2,
+  "contract": 3,
+  "base": {
+    "version": 1,
+    "print": "5463e1"
+  },
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "limits": {
+    "seconds": 240
+  },
+  "changed": "ถามกลับไม่เกินสองข้อ และใส่ขั้นที่คนอ่านเสมอ",
+  "evidence": {
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "dev": {
+      "passed": 9,
+      "of": 10
+    },
+    "held": {
+      "passed": 3,
+      "done": 4,
+      "of": 6
+    },
+    "against": {
+      "version": 1,
+      "dev": {
+        "passed": 8,
+        "of": 10
+      },
+      "held": {
+        "passed": 2,
+        "done": 4,
+        "of": 6
+      }
+    },
+    "cases": "c28432ac1dfea23d07f335725c078c716e9570f4e4e458b71ac931957569f5bb",
+    "real": true,
+    "by": "Agent Lab (ตัวอย่าง)",
+    "at": "2026-12-28"
+  },
+  "files": [
+    {
+      "path": "orders.md",
+      "sha256": "4953ae3ac7e7818152ecb5d96b3eb64a55d8c93d2d93c008d91cb7e4cdf1cab7"
+    }
+  ]
+}

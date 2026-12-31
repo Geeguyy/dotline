@@ -1,0 +1,36 @@
+{
+  "formatVersion": 2,
+  "name": "ถามเรื่องวันลา",
+  "about": "ตอบพนักงานเรื่องวันลา",
+  "steps": [
+    {
+      "id": "s1",
+      "name": "ตอบจากโน้ต",
+      "kind": "ai",
+      "orders": "Answer the question from the notes.",
+      "notes": [
+        "ลาพักร้อน"
+      ],
+      "onFail": {
+        "do": "answer",
+        "text": "ไม่รู้ ถามฝ่ายบุคคล"
+      }
+    },
+    {
+      "id": "s2",
+      "name": "คนที่สองอ่าน",
+      "kind": "gate",
+      "to": {
+        "who": "sender"
+      }
+    },
+    {
+      "id": "s3",
+      "name": "คนถามอ่าน",
+      "kind": "gate",
+      "to": {
+        "who": "sender"
+      }
+    }
+  ]
+}

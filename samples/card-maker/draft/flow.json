@@ -1,0 +1,38 @@
+{
+ "formatVersion": 1,
+ "steps": [
+  {
+   "id": "draw",
+   "name": "วาดการ์ด",
+   "who": "page",
+   "kind": "drawn",
+   "does": "",
+   "agent": null,
+   "skills": [],
+   "tools": [],
+   "notes": [],
+   "template": "card",
+   "tone": "อุ่น",
+   "with": {
+    "photo": "field:photo",
+    "name": "field:name",
+    "price": "field:price",
+    "points": "field:points"
+   }
+  },
+  {
+   "id": "look",
+   "name": "ดูทุกภาพ",
+   "who": "person",
+   "kind": "gate",
+   "does": "ชื่อ ราคา และจุดเด่นตรงกับสินค้าไหม",
+   "agent": null,
+   "skills": [],
+   "tools": [],
+   "notes": [],
+   "to": {
+    "who": "sender"
+   }
+  }
+ ]
+}

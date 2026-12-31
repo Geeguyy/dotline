@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "release",
+  "id": "main",
+  "version": 1,
+  "name": "ตัดเสียงบทเรียน",
+  "what": "รุ่นแรก",
+  "at": "2026-12-27T23:09:25.088Z",
+  "by": "Pimmada Thongsuk",
+  "state": "draft",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "print": "f2eea9a06c5e8228",
+    "pieces": [
+      {
+        "ref": "script:cut",
+        "name": "ตัดและตรวจเสียง",
+        "print": "e4c418577dedc003"
+      }
+    ],
+    "steps": [
+      {
+        "id": "propose",
+        "name": "เสนอช่วงที่น่าตัด",
+        "kind": "ai",
+        "print": "87c22e0750514d48"
+      },
+      {
+        "id": "times",
+        "name": "เวลามีจริงและไม่ทับช่วงห้ามตัด",
+        "kind": "check",
+        "print": "3e26508b152e9227"
+      },
+      {
+        "id": "choose",
+        "name": "ตอบทีละช่วง",
+        "kind": "gate",
+        "print": "fe7908ea686827fc"
+      },
+      {
+        "id": "again",
+        "name": "ดูเวลาอีกครั้งหลังคนตอบ",
+        "kind": "check",
+        "print": "097f58fef3a3749c"
+      },
+      {
+        "id": "cut",
+        "name": "ตัดและตรวจเสียง",
+        "kind": "local-script",
+        "print": "69eff6b6bb59f24d"
+      },
+      {
+        "id": "listen",
+        "name": "ฟังทั้งไฟล์",
+        "kind": "gate",
+        "print": "a5cce686553ce9a2"
+      }
+    ],
+    "form": {
+      "schema": 1,
+      "print": "19b29e0b5b2a3740"
+    },
+    "before": null
+  }
+}

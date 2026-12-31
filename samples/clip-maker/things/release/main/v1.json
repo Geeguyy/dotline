@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "kind": "release",
+  "id": "main",
+  "version": 1,
+  "name": "คลิปสั้น",
+  "what": "รุ่นแรก",
+  "at": "2026-12-28T02:00:00.000Z",
+  "by": "Pimmada Thongsuk",
+  "state": "draft",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "print": "45d2ec95d650fbb9",
+    "pieces": [
+      {
+        "ref": "template:clip",
+        "name": "คลิปสั้นแนวตั้ง",
+        "print": "8d467ab841d99e3a"
+      }
+    ],
+    "steps": [
+      {
+        "id": "draw",
+        "name": "ทำคลิป",
+        "kind": "drawn",
+        "print": "bfe5276db7d9a702"
+      },
+      {
+        "id": "look",
+        "name": "ดูทุกภาพ",
+        "kind": "gate",
+        "print": "e014a090c1b3ac60"
+      }
+    ],
+    "form": {
+      "schema": 1,
+      "print": "9889153a68353b2d"
+    },
+    "before": null
+  }
+}

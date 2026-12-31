@@ -1,0 +1,275 @@
+{
+  "formatVersion": 1,
+  "cases": [
+    {
+      "id": "B01",
+      "name": "ใบหน้าเหมือนเดิม",
+      "critical": true,
+      "given": {
+        "product": "แจกัน สีทราย",
+        "photo": {
+          "name": "case-1.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "sand",
+        "ratio": "4:5",
+        "count": 1
+      },
+      "expect": [
+        "fits",
+        "face"
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "ข้อความสั้นหนึ่งบรรทัด",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "photo": {
+          "name": "case-2.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "ลด 10%",
+        "scene": "clay",
+        "ratio": "4:5",
+        "count": 1
+      },
+      "expect": [
+        "fits"
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "ข้อความสองบรรทัด",
+      "given": {
+        "product": "โคมไฟ สีดินเผา",
+        "photo": {
+          "name": "case-3.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "ลด 10% ถึงสิ้นเดือน ซื้อครบสองชิ้นส่งฟรี",
+        "scene": "blue",
+        "ratio": "4:5",
+        "count": 1
+      },
+      "expect": [
+        "fits"
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "ฉากสีทราย",
+      "given": {
+        "product": "เก้าอี้ สีทราย",
+        "photo": {
+          "name": "case-4.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "สีใหม่ มีจำนวนจำกัด",
+        "scene": "sand",
+        "ratio": "4:5",
+        "count": 1
+      },
+      "expect": [
+        "fits"
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "ฉากสีฟ้าหม่น",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "photo": {
+          "name": "case-5.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "clay",
+        "ratio": "4:5",
+        "count": 1
+      },
+      "expect": [
+        "fits"
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "ฉากสีดินเผา",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "photo": {
+          "name": "case-6.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "ลด 10% ถึงสิ้นเดือน",
+        "scene": "blue",
+        "ratio": "4:5",
+        "count": 1
+      },
+      "expect": [
+        "fits"
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "สินค้าชิ้นเล็ก",
+      "given": {
+        "product": "โคมไฟ สีดินเผา",
+        "photo": {
+          "name": "case-7.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "ของขวัญชิ้นเล็ก",
+        "scene": "sand",
+        "ratio": "4:5",
+        "count": 1
+      },
+      "expect": [
+        "fits"
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "ผมเส้นเล็ก ขอบต้องเนียน",
+      "given": {
+        "product": "เก้าอี้ สีทราย",
+        "photo": {
+          "name": "case-8.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "ของใหม่ ลด 10%",
+        "scene": "clay",
+        "ratio": "4:5",
+        "count": 1
+      },
+      "expect": [
+        "fits",
+        "face"
+      ],
+      "fell": {
+        "1": "ขอบผมมีสีของรูปเดิมติดมา tool วางใบหน้ารุ่น 1 ตัดขอบหยาบไป"
+      }
+    },
+    {
+      "id": "B09",
+      "name": "แนวนอน ข้อความสั้น",
+      "given": {
+        "product": "แจกัน สีทราย",
+        "photo": {
+          "name": "case-9.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "ของใหม่เข้าแล้ว",
+        "scene": "blue",
+        "ratio": "16:9",
+        "count": 1
+      },
+      "expect": [
+        "fits"
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "แนวนอน ข้อความสองบรรทัด",
+      "given": {
+        "product": "หมอนอิง สีขาว",
+        "photo": {
+          "name": "case-10.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "ลด 10% ถึงสิ้นเดือน ซื้อครบสองชิ้นส่งฟรีทั่วประเทศ",
+        "scene": "sand",
+        "ratio": "16:9",
+        "count": 1
+      },
+      "expect": [
+        "fits"
+      ]
+    },
+    {
+      "id": "B11",
+      "name": "แนวนอน ฉากสีฟ้าหม่น",
+      "given": {
+        "product": "โคมไฟ สีดินเผา",
+        "photo": {
+          "name": "case-11.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+        "scene": "clay",
+        "ratio": "16:9",
+        "count": 1
+      },
+      "expect": [
+        "fits"
+      ]
+    },
+    {
+      "id": "B12",
+      "name": "แนวนอน สินค้าชิ้นใหญ่",
+      "given": {
+        "product": "เก้าอี้ สีทราย",
+        "photo": {
+          "name": "case-12.png",
+          "type": "image/png",
+          "bytes": 2516582.4,
+          "width": 1600,
+          "height": 2000,
+          "clear": true
+        },
+        "promo": "สีใหม่ มีจำนวนจำกัด",
+        "scene": "blue",
+        "ratio": "16:9",
+        "count": 1
+      },
+      "expect": [
+        "fits"
+      ]
+    }
+  ]
+}

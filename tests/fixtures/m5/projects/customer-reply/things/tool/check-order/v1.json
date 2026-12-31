@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "tool",
+  "id": "check-order",
+  "version": 1,
+  "order": 9,
+  "name": "ดูว่ามีคำสั่งซื้อนี้ไหม",
+  "what": "หาเลขคำสั่งซื้อในตารางตัวอย่าง",
+  "keeper": "ทีมสร้าง",
+  "at": "2026-12-18T10:00:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "registered",
+  "needs": [
+    "order@1"
+  ],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "method": "code",
+    "params": [],
+    "modules": [],
+    "environment": "env:restricted@1",
+    "limits": {
+      "cpu_seconds": 5,
+      "memory_mb": 256,
+      "wall_seconds": 10,
+      "output_mb": 20
+    },
+    "fixtures": [],
+    "source": null,
+    "purpose": "กันไม่ให้ร่างคำตอบของคำสั่งซื้อที่ไม่มีจริง",
+    "inputs": [
+      {
+        "name": "order_no",
+        "type": "ข้อความ",
+        "about": "เลข 6 หลัก",
+        "must": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "found",
+        "type": "ใช่หรือไม่ใช่",
+        "about": "มีหรือไม่มี",
+        "must": true
+      }
+    ]
+  }
+}

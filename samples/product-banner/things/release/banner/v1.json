@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "kind": "release",
+  "id": "banner",
+  "version": 1,
+  "order": 28,
+  "name": "แบนเนอร์สินค้า",
+  "what": "รุ่นแรก",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-24T14:20:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "draft",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "ability": "product-banner",
+    "model": "Claude Opus 5.6 · effort กลาง",
+    "form": 1,
+    "before": null,
+    "channels": {
+      "app": true,
+      "claude": false,
+      "skill": false
+    },
+    "pins": {
+      "flow": "flow:banner@1",
+      "team": "team:banner-team@1",
+      "agents": [
+        "agent:banner-helper@1",
+        "agent:banner-checker@1"
+      ],
+      "skills": [
+        "backdrop@1",
+        "promo-check@1"
+      ],
+      "tools": [
+        "image-size-check@2",
+        "alpha-mask@1",
+        "mask-composite@1",
+        "text-fit@1",
+        "same-pixels@1"
+      ],
+      "harness": "loop@2",
+      "sources": [
+        "source:brand-guide@3",
+        "source:promo-rules@2",
+        "source:photo-consent@1"
+      ],
+      "app": "app:banner-app@1",
+      "env": "env:restricted@1",
+      "suite": "suite:banner@1"
+    },
+    "risk": {
+      "level": "high",
+      "why": [
+        "มี tool ใหม่ที่แตะรูปพนักงาน"
+      ]
+    },
+    "evidence": {
+      "suite": "suite:banner@1",
+      "by": "mock",
+      "dev": {
+        "passed": 11,
+        "of": 12
+      },
+      "held": {
+        "passed": null,
+        "of": 0
+      },
+      "critical": [
+        {
+          "id": "B01",
+          "name": "ใบหน้าเหมือนเดิม",
+          "ok": true
+        }
+      ],
+      "byRatio": {
+        "1:1": [
+          0,
+          0
+        ],
+        "4:5": [
+          7,
+          8
+        ],
+        "16:9": [
+          4,
+          4
+        ]
+      },
+      "missing": [
+        "ยังไม่มีเคสของสัดส่วน 1:1",
+        "ยังไม่มีชุด holdout",
+        "ยังไม่ได้ลองกับ AI จริง"
+      ]
+    }
+  }
+}

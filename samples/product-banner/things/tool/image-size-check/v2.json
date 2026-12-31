@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "tool",
+  "id": "image-size-check",
+  "version": 2,
+  "order": 10,
+  "name": "ตรวจขนาดรูป",
+  "what": "ดูชนิดของไฟล์ และดูว่าด้านสั้นไม่ต่ำกว่าที่ขอ",
+  "keeper": "ทีมสร้าง",
+  "at": "2026-12-18T10:00:00+07:00",
+  "why": "ดูชนิดของไฟล์ด้วย",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "method": "code",
+    "params": [],
+    "modules": [],
+    "environment": "env:restricted@1",
+    "limits": {
+      "cpu_seconds": 5,
+      "memory_mb": 256,
+      "wall_seconds": 10,
+      "output_mb": 20
+    },
+    "fixtures": [],
+    "source": null,
+    "purpose": "รูปเล็กเกินไปขยายแล้วไม่ชัด",
+    "inputs": [
+      {
+        "name": "photo",
+        "type": "รูป",
+        "about": "รูปที่ตรวจ",
+        "must": true
+      },
+      {
+        "name": "min_side",
+        "type": "ตัวเลข",
+        "about": "ด้านสั้นอย่างน้อยกี่จุด",
+        "must": false
+      }
+    ],
+    "outputs": [
+      {
+        "name": "ok",
+        "type": "ใช่หรือไม่ใช่",
+        "about": "ผ่านหรือไม่",
+        "must": true
+      },
+      {
+        "name": "why",
+        "type": "ข้อความ",
+        "about": "ถ้าไม่ผ่าน เพราะอะไร",
+        "must": true
+      }
+    ]
+  }
+}

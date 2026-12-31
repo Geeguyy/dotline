@@ -1,0 +1,89 @@
+/* What only the live pages of Engineering have; all else is app.css */
+.app.live-out .topbar, .app.live-out .nav { display: none; }
+.live-in { display: grid; place-items: center; min-height: 80vh; }
+.live-in .panel { width: min(400px, 100%); padding: 28px; display: grid; gap: 14px; }
+.live-in form { display: grid; gap: 14px; }
+.live-in .err, .clash { display: flex; gap: 6px; align-items: flex-start; }
+.live-in .err[hidden] { display: none; }
+.live-in .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.live-ticks { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; display: grid; gap: 6px; }
+.live-ticks label { display: flex; gap: 8px; }
+
+/* a decided proposal is quiet: the surface of any other message, and the state with its small mark */
+.agent-drawer .proposal.applied { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
+
+.live-trace { margin: 6px 0 0; overflow-wrap: anywhere; }
+/* on a phone the way out and the other role stay within reach */
+@media (max-width: 760px) { .topbar > #me { display: inline-grid; } }
+
+/* the status "Parts missing" of a project is unfinished, not an error: amber */
+.chip[data-state="blocked"]{ background: var(--wait-soft); color: var(--wait); }
+.attn-row.bad:has([data-state="blocked"]) { background: color-mix(in srgb, var(--wait-soft) 80%, transparent); } .attn-row.bad:has([data-state="blocked"]) .attn-why { color: var(--wait); }
+/* only that status: a finding (what a step lacks, its border, the design's line, the station and the blocker it stands in) keeps the preview's red */
+
+/* nothing here has been tested and no client is connected: these two are said without the green of a pass */
+.wst.ready .i, .wf-probs.ok { color: var(--ink-3); }
+
+/* the word under a station says what its evidence is, and is longer than the preview's */
+/* the agent of the position may say more than a name: on a narrow page it goes on to the next line */
+#mi-agent { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; max-width: 100%; white-space: normal; }
+/* a form on a phone: a status line there is a sentence, and as one line (.st in app.css) it made the whole form wider than the page */
+.tst-form .st { white-space: normal; align-items: flex-start; } .tst-form .st .i { flex: none; margin-top: 2px; }
+
+/* unfinished is grey: what a step lacks is coloured only when a person asked for a check, or when what worked is broken */
+.wst.lack { color: var(--ink-3); background: var(--raised); } .wf-probs.calm { color: var(--ink-2); }
+.vnode.owes .flag { color: var(--ink-3); } .vnode.t-human .ti { color: inherit; } /* yellow is for a decision that waits, not for a kind of step */
+.ins.calm .st.block, .ins.calm .st.wait { color: var(--ink-3); }
+.xt-lacks .st.wait { color: var(--ink-3); }
+
+/* who answers: one quiet line of words beside Send, and what it opens (chooser.js) */
+.btn.who-ai { min-width: 0; max-width: 100%; flex: 0 1 auto; font-weight: 400; color: var(--ink-2); }
+.who-ai-w { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn.who-ai.shut { color: var(--ink-3); }
+.composer-row:has(.who-ai) { flex-wrap: wrap; }
+.who-send { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; max-width: 100%; margin-left: auto; }
+.who-send > .btn { flex-shrink: 0; } .who-send > .who-ai { flex-shrink: 1; }
+.who-pop { width: min(340px, calc(100vw - 16px)); padding: 12px; display: grid; gap: 12px; max-height: calc(100dvh - 16px); overflow-y: auto; }
+.who-g { border: 0; margin: 0; padding: 0; min-width: 0; }
+.who-g legend { padding: 0 0 4px; font-size: 12px; color: var(--ink-3); }
+.who-row { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 8px; border-radius: var(--r-ctl); cursor: pointer; }
+.who-row:hover { background: var(--hover); }
+.who-row.off { color: var(--ink-3); cursor: default; background: none; }
+.who-row input { accent-color: var(--accent); margin: 0; flex: none; }
+.who-row:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.who-list { max-height: 196px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: var(--r-ctl); position: relative; }
+.who-efforts { display: flex; flex-wrap: wrap; }
+.who-why { margin: 0 0 4px 32px; } .who-why .link-btn { display: block; }
+.who-end { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.who-end p { margin: 0; } .who-no { color: var(--bad); }
+@media (max-width: 760px) { .btn.who-ai, .who-row, .who-pop .btn, .who-why .link-btn { min-height: 44px; } }
+
+/* a proposal in its parts */
+.pr-parts { display: grid; gap: 14px; min-width: 0; }
+.pr-part { display: grid; gap: 8px; min-width: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.pr-part h4 { margin: 0; font-size: 14px; } .pr-part h4 .muted { font-weight: 400; }
+.pr-part .ins-lacks { margin: 0; } .pr-left { display: grid; gap: 4px; } .pr-left > p { margin: 0; } .pr-word { display: grid; gap: 4px; }
+.pr-you { display: flex; gap: 8px; align-items: center; min-height: 32px; } .pr-calls { margin: 0; }
+.pr-why { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+/* where a fault came from, in Run info */
+.runinfo { grid-template-columns: minmax(0, 1fr); }
+.whence { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.wh-raw .code { max-width: 100%; }
+.wh-q { border-top: 1px solid var(--line); padding-top: 8px; }
+.wh-q > * + * { margin-top: 8px; }
+.whence summary { cursor: pointer; }
+.whence h5 { margin: 0 0 4px; }
+.whence ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.wh-ids { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; overflow-wrap: anywhere; }
+.live-io { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; padding: 8px 10px; background: var(--raised); border-radius: 6px; max-height: 260px; overflow-y: auto; font: 12.5px/1.55 ui-monospace, "SF Mono", Menlo, monospace; }
+/* a test session in somebody's own client */
+.xs-body { padding: 16px 20px 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 860px; }
+.xs-body section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.xs-body h3, .xs-body h4, .xs-body p { margin: 0; }
+.xs-steps { margin: 0; padding-left: 20px; display: grid; gap: 14px; }
+.xs-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; margin-top: 6px; }
+.xs-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.xs-list li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; overflow-wrap: anywhere; }
+.xs-job { border-top: 1px solid var(--line); padding-top: 16px; }
+.xs-wait { background: var(--raised); border-radius: 8px; padding: 14px; }
+.xs-body .seg { justify-self: start; }

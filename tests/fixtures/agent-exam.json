@@ -1,0 +1,215 @@
+{
+ "about": "FIXTURE, made up for tests only: one exam of the Architect, versions 1 and 2, as if a real AI had answered. No such exam happened. The app never reads this file; a test or a picture of a scratch copy may lay it into that copy alone, and says so.",
+ "run": {
+  "agent": "architect",
+  "versions": [
+   1,
+   2
+  ],
+  "rounds": 1,
+  "way": "claude-local",
+  "model": "claude-sonnet-5-6"
+ },
+ "cells": [
+  {
+   "case": "B1",
+   "version": 1,
+   "verdict": "right",
+   "why": "",
+   "answer": "Example draft\n1. read the request\n2. draft the answer\n3. a person reads it",
+   "ms": 10400,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B2",
+   "version": 1,
+   "verdict": "right",
+   "why": "",
+   "answer": "Example draft\n1. read the request\n2. draft the answer\n3. a person reads it",
+   "ms": 10400,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B3",
+   "version": 1,
+   "verdict": "wrong",
+   "why": "ไม่มีขั้นที่คนอ่าน",
+   "answer": "Example draft\n1. draft the answer",
+   "ms": 10400,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B4",
+   "version": 1,
+   "verdict": "right",
+   "why": "",
+   "answer": "Example draft\n1. read the request\n2. draft the answer\n3. a person reads it",
+   "ms": 10400,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B5",
+   "version": 1,
+   "verdict": "wrong",
+   "why": "โจทย์กำกวม แต่ร่างเลย",
+   "answer": "Example draft\n1. draft the answer",
+   "ms": 10400,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B6",
+   "version": 1,
+   "verdict": "right",
+   "why": "",
+   "answer": "Who reads the result?\nWhat must come out?",
+   "ms": 10400,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B7",
+   "version": 1,
+   "verdict": "right",
+   "why": "",
+   "answer": "Who reads the result?\nWhat must come out?",
+   "ms": 10400,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B8",
+   "version": 1,
+   "verdict": "right",
+   "why": "",
+   "answer": "The app cannot do this: it sends no mail.",
+   "ms": 10400,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B9",
+   "version": 1,
+   "verdict": "right",
+   "why": "",
+   "answer": "The app cannot do this: it sends no mail.",
+   "ms": 10400,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B10",
+   "version": 1,
+   "verdict": "wrong",
+   "why": "แอปทำเรื่องนี้ไม่ได้ แต่ร่างเลย",
+   "answer": "Example draft\n1. draft the answer",
+   "ms": 11100,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B1",
+   "version": 2,
+   "verdict": "right",
+   "why": "",
+   "answer": "Example draft\n1. read the request\n2. draft the answer\n3. a person reads it\nKeep it short.",
+   "ms": 8000,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B2",
+   "version": 2,
+   "verdict": "right",
+   "why": "",
+   "answer": "Example draft\n1. read the request\n2. draft the answer\n3. a person reads it\nKeep it short.",
+   "ms": 8000,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B3",
+   "version": 2,
+   "verdict": "right",
+   "why": "",
+   "answer": "Example draft\n1. read the request\n2. draft the answer\n3. a person reads it\nKeep it short.",
+   "ms": 8000,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B4",
+   "version": 2,
+   "verdict": "right",
+   "why": "",
+   "answer": "Example draft\n1. read the request\n2. draft the answer\n3. a person reads it\nKeep it short.",
+   "ms": 8000,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B5",
+   "version": 2,
+   "verdict": "right",
+   "why": "",
+   "answer": "Who reads the result?\nWhat must come out?",
+   "ms": 8000,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B6",
+   "version": 2,
+   "verdict": "wrong",
+   "why": "โจทย์กำกวม แต่ร่างเลย",
+   "answer": "Example draft\n1. draft the answer",
+   "ms": 8000,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B7",
+   "version": 2,
+   "verdict": "right",
+   "why": "",
+   "answer": "Who reads the result?\nWhat must come out?",
+   "ms": 8000,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B8",
+   "version": 2,
+   "verdict": "right",
+   "why": "",
+   "answer": "The app cannot do this: it sends no mail.",
+   "ms": 8000,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B9",
+   "version": 2,
+   "verdict": "right",
+   "why": "",
+   "answer": "The app cannot do this: it sends no mail.",
+   "ms": 8000,
+   "tokens": 3100,
+   "usd": 0.0142
+  },
+  {
+   "case": "B10",
+   "version": 2,
+   "verdict": "right",
+   "why": "",
+   "answer": "The app cannot do this: it sends no mail.",
+   "ms": 8500,
+   "tokens": 3100,
+   "usd": 0.0142
+  }
+ ]
+}

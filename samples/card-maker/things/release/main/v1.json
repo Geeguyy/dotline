@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "kind": "release",
+  "id": "main",
+  "version": 1,
+  "name": "การ์ดสินค้า",
+  "what": "รุ่นแรก",
+  "at": "2026-12-28T02:00:00.000Z",
+  "by": "Pimmada Thongsuk",
+  "state": "draft",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "print": "490ef996355bdc06",
+    "pieces": [
+      {
+        "ref": "template:card",
+        "name": "การ์ดสินค้า",
+        "print": "90baf4d829a06360"
+      }
+    ],
+    "steps": [
+      {
+        "id": "draw",
+        "name": "วาดการ์ด",
+        "kind": "drawn",
+        "print": "478fd95a588a0df7"
+      },
+      {
+        "id": "look",
+        "name": "ดูทุกภาพ",
+        "kind": "gate",
+        "print": "b6abc77ddb56bced"
+      }
+    ],
+    "form": {
+      "schema": 1,
+      "print": "104683f1c69d1777"
+    },
+    "before": null
+  }
+}

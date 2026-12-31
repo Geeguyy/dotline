@@ -1,0 +1,34 @@
+{
+ "formatVersion": 1,
+ "steps": [
+  {
+   "id": "draw",
+   "name": "ทำคลิป",
+   "who": "page",
+   "kind": "drawn",
+   "does": "",
+   "agent": null,
+   "skills": [],
+   "tools": [],
+   "notes": [],
+   "template": "clip",
+   "with": {
+    "script": "field:script"
+   }
+  },
+  {
+   "id": "look",
+   "name": "ดูทุกภาพ",
+   "who": "person",
+   "kind": "gate",
+   "does": "ดูให้จบ คำบนภาพถูกทุกช็อตไหม",
+   "agent": null,
+   "skills": [],
+   "tools": [],
+   "notes": [],
+   "to": {
+    "who": "sender"
+   }
+  }
+ ]
+}

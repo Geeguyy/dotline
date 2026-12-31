@@ -1,0 +1,38 @@
+{
+  "name": "ร่างคำตอบ",
+  "about": "ร่างคำตอบ 1 ข้อความตามนโยบายใน Brain แล้วตรวจก่อนให้คนอ่าน",
+  "steps": [
+    {
+      "id": "draft",
+      "name": "AI ร่าง",
+      "kind": "llm-draft"
+    },
+    {
+      "id": "cite",
+      "name": "ที่มาของแต่ละประโยค",
+      "kind": "check-cite",
+      "onlyWhen": "cite"
+    },
+    {
+      "id": "banned",
+      "name": "ไม่มีคำต้องห้าม",
+      "kind": "check-banned"
+    },
+    {
+      "id": "length",
+      "name": "ความยาว",
+      "kind": "check-length"
+    },
+    {
+      "id": "ai-check",
+      "name": "AI ตรวจความหมาย",
+      "kind": "llm-judge",
+      "onlyWhen": "aiCheck"
+    },
+    {
+      "id": "approve",
+      "name": "คนอ่านก่อนส่ง",
+      "kind": "gate"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "purpose": "brain-ask",
+  "key": "16205b9b0279ae95",
+  "keyText": "system|รหัสผ่านเก็บยังไง",
+  "answer": {
+    "answer": "เก็บเป็น hash แบบ scrypt พร้อม salt ของแต่ละคน ไม่มีรหัสจริงในฐานข้อมูลหรือในโค้ด และเทียบรหัสด้วยวิธีที่ใช้เวลาเท่ากัน (timing safe) ชื่อที่ไม่มีอยู่ก็ใช้เวลาเท่ากัน",
+    "usedNotes": [
+      "login และรหัสผ่าน"
+    ],
+    "found": true
+  },
+  "tokensIn": 3748,
+  "tokensOut": 251,
+  "model": "claude-sonnet-5-5",
+  "recordedAt": "2026-12-22T09:48:35.654Z"
+}

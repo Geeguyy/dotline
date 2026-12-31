@@ -1,0 +1,46 @@
+# what the app writes while it runs: its database, passwords and settings stay on this machine
+data/
+data-latest/
+data-samples/
+/local/
+*.db
+*.db-wal
+*.db-shm
+*.bak
+*.log
+
+# projects are folders of the person who uses the app, never of this repo (the older app looks for them here)
+/projects/
+
+# sign-ins and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+auth.json
+token
+
+# left in a checkout by the app that was in this repo before: sign-ins, private content, what it made
+/account/
+/private/
+/agent-log/
+/agent-log-cases/
+/demo/
+/jobs/
+/practice/
+/made/
+/cache/
+/results.json
+/trusted.json
+
+# this computer
+node_modules/
+*.tmp
+.DS_Store
+.claude/
+
+# but the folders of tests/fixtures are data on purpose: old data the newest code must open
+!/tests/fixtures/*/data/
+!/tests/fixtures/*/data/touchstone.db
+!/tests/fixtures/*/projects/

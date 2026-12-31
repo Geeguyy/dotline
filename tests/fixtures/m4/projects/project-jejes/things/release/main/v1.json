@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "release",
+  "id": "main",
+  "version": 1,
+  "name": "เช็กราคา",
+  "what": "รุ่นแรก",
+  "at": "2026-12-28T01:45:35.698Z",
+  "by": "Pimmada Thongsuk",
+  "state": "draft",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "print": "87a3417a48a5980c",
+    "pieces": [
+      {
+        "ref": "system:system-1",
+        "name": "ราคาล้าง",
+        "print": "0bc9c73e54da53ae"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "name": "ขอรุ่นเครื่อง",
+        "kind": "ask",
+        "print": "b5c98231cf971c8c"
+      },
+      {
+        "id": "s2",
+        "name": "อ่านราคา",
+        "kind": "tool",
+        "print": "bdf3fc42b17eb4c2"
+      },
+      {
+        "id": "s3",
+        "name": "คนถามอ่าน",
+        "kind": "gate",
+        "print": "f6801e9126ee14b1"
+      }
+    ],
+    "form": {
+      "schema": 1,
+      "print": "949d34d6745ef70d"
+    },
+    "before": null
+  }
+}

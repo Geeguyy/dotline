@@ -1,0 +1,12 @@
+{
+ "formatVersion": 1,
+ "fields": [
+  {
+   "id": "script",
+   "name": "บทของคลิป",
+   "kind": "long",
+   "must": true,
+   "max": 600
+  }
+ ]
+}

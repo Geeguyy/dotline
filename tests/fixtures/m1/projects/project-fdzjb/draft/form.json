@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "fields": [
+    {
+      "id": "question",
+      "name": "คำถาม",
+      "kind": "long",
+      "must": true,
+      "max": 500
+    }
+  ]
+}

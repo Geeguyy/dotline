@@ -1,0 +1,21 @@
+{
+  "contract": "agentlab.link/1",
+  "note": "Files of the dotline repo that decide how an agent or the build team runs. Paths ending in / mean every file below. Digest rule: CONTRACT.md section 2.",
+  "files": [
+    "agents/map.json",
+    "server/architect/ask.ts",
+    "server/architect/bind.ts",
+    "server/architect/brief.ts",
+    "server/architect/change.ts",
+    "server/architect/draft.ts",
+    "server/architect/means.ts",
+    "server/architect/runtime.ts",
+    "server/architect/skill.ts",
+    "server/appAgents/slots.ts",
+    "server/appAgents/team.ts",
+    "server/made/agents.ts",
+    "server/made/spec.ts",
+    "server/steps/bindings.ts"
+  ],
+  "about": "agents/*/about.json"
+}

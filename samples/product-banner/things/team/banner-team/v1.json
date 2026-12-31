@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "team",
+  "id": "banner-team",
+  "version": 1,
+  "order": 4,
+  "name": "ทีมแบนเนอร์",
+  "what": "คนหนึ่งตรวจคำ คนหนึ่งทำฉาก ที่เหลือโค้ดทำ",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-24T14:20:00+07:00",
+  "why": "รุ่นแรก จากร่างของ Architect",
+  "state": "draft",
+  "needs": [
+    "agent:banner-helper",
+    "agent:banner-checker",
+    "loop@2"
+  ],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "lead": "banner-checker",
+    "members": [
+      {
+        "key": "banner-checker",
+        "ref": "agent:banner-checker"
+      },
+      {
+        "key": "banner-helper",
+        "ref": "agent:banner-helper"
+      }
+    ],
+    "gates": {
+      "result": true
+    },
+    "budget": {
+      "max_calls": 6,
+      "max_tokens": 60000,
+      "max_seconds": 300,
+      "max_repairs": 1,
+      "max_delegations": 2
+    },
+    "routes": [
+      {
+        "from": "banner-checker",
+        "when": "คำผ่าน",
+        "to": "banner-helper",
+        "gives": [
+          "โทน",
+          "สัดส่วน",
+          "ที่ว่างที่ต้องเว้น"
+        ],
+        "back": [
+          "ฉากหลัง (SVG)"
+        ],
+        "limit": "1 ครั้ง แก้ได้ 1 รอบ",
+        "fails": "หยุดงานแถวนี้ ให้คนดู"
+      },
+      {
+        "from": "banner-helper",
+        "when": "ได้ฉากแล้ว",
+        "to": "run",
+        "gives": [
+          "ฉากหลัง (SVG)"
+        ],
+        "back": [
+          "ภาพที่วางใบหน้าเดิมแล้ว"
+        ],
+        "limit": "โค้ดทำ ไม่ถาม AI",
+        "fails": "หยุดงานแถวนี้ ให้คนดู"
+      },
+      {
+        "from": "banner-checker",
+        "when": "คำไม่ผ่าน",
+        "to": "person",
+        "gives": [
+          "ข้อความ",
+          "ข้อที่ผิดกติกา"
+        ],
+        "back": [
+          "ข้อความใหม่"
+        ],
+        "limit": "รอจนกว่าคนจะแก้",
+        "fails": "ไม่มีภาพ"
+      }
+    ]
+  }
+}

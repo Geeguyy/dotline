@@ -1,0 +1,49 @@
+/* The shared agent entry and the context picker. Tokens come from app.css. */
+.cchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cchip { display: inline-flex; align-items: center; max-width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--raised); font-size: 13px; line-height: 20px; }
+.cchip .in { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; min-width: 0; color: var(--ink); text-decoration: none; border-radius: 5px; }
+.cchip a.in:hover .n { text-decoration: underline; }
+.cchip .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.cchip .v { color: var(--ink-2); white-space: nowrap; }
+.cchip svg { flex: none; color: var(--ink-2); }
+.cchip .x { border: 0; background: none; padding: 3px 5px; display: inline-flex; cursor: pointer; border-radius: 5px; color: var(--ink-2); }
+.cchip .x:hover { color: var(--ink); background: var(--line); }
+.cchip.off { border-color: var(--bad); background: var(--surface); }
+.cchip.off .why { color: var(--bad); white-space: nowrap; } .cchip.off .in > svg { color: var(--bad); }
+.mode-tag { display: inline-block; font-size: 12px; line-height: 18px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-2); white-space: nowrap; }
+.test-item { display: grid; gap: 6px; margin-left: 40px; padding: 10px 0 10px 12px; border-left: 2px solid var(--line); }
+.test-item p { margin: 0; } .agent-drawer .test-item { margin-left: 0; }
+.test-pin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); }
+.test-pin .grow { flex: 1; }
+
+/* the composer: intent, chips, picker */
+.composer-box { position: relative; }
+.cchips.in-box { padding: 8px 10px 0; }
+.composer-row { flex-wrap: wrap; }
+.ctx-modes { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; padding: 1px; }
+.ctx-mode { border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 13px; line-height: 20px; padding: 3px 9px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
+.ctx-mode:hover { color: var(--ink); } .ctx-mode.on { background: var(--raised); color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+.composer-row .icon-only { padding: 0 7px; }
+.ctx-say { margin: 0; padding: 0 2px; }
+.ctx-no { display: flex; align-items: center; gap: 8px; margin: 6px 10px 0; color: var(--bad); } .ctx-no span { flex: 1; min-width: 0; } .ctx-no svg, .ctx-no .btn { flex: none; }
+.ctx-pop { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); max-height: min(360px, 46vh); overflow: auto; background: var(--surface); border: 1px solid var(--edge); border-radius: 8px; box-shadow: var(--shadow, 0 8px 24px rgb(0 0 0 / .14)); padding: 4px; z-index: 30; }
+.ctx-pop[hidden] { display: none; }
+.ctx-h { display: flex; justify-content: space-between; padding: 8px 8px 2px; font-size: 12px; font-weight: 600; color: var(--ink-2); } .ctx-h .muted { font-weight: 400; }
+.ctx-row { display: grid; grid-template-columns: 16px minmax(0, 1fr) 16px; column-gap: 10px; align-items: start; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.ctx-row > svg { margin-top: 2px; color: var(--ink-2); } .ctx-row .n { font-size: 14px; line-height: 20px; } .ctx-row .s { grid-column: 2; font-size: 12.5px; line-height: 18px; color: var(--ink-2); } .ctx-row > svg:last-child { grid-column: 3; grid-row: 1; }
+.ctx-row.active { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); } .ctx-row.off { cursor: default; } .ctx-row.off .n { color: var(--ink-3); }
+.ctx-none, .ctx-keys { margin: 0; padding: 6px 8px; } .ctx-keys { border-top: 1px solid var(--line); margin-top: 4px; }
+.offer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
+.msg .cchips { margin-top: 6px; }
+/* a proposal: before and after */
+.proposal h3[id] { color: var(--ink); }
+.ch-f { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; margin-top: 6px; } .ch-f .f { color: var(--ink-2); font-size: 13px; }
+.ba-w { display: grid; gap: 4px; } .ba { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 8px; } .ba .k { font-size: 12px; line-height: 20px; color: var(--ink-2); } .ba p { margin: 0; overflow-wrap: anywhere; }
+.ba.was p { color: var(--ink-2); text-decoration: line-through; } .ba.now .k { color: var(--good); }
+.proposal .clash { display: flex; gap: 6px; align-items: flex-start; margin: 0; color: var(--bad); } .proposal .clash[hidden] { display: none; } .proposal .clash svg { flex: none; margin-top: 2px; }
+.skill-pr { max-height: 260px; overflow: auto; }
+/* what a thread is about, and the deleted ones */
+.about { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 6px 18px; border-bottom: 1px solid var(--line); }
+.th-gone { border-top: 1px solid var(--line); padding: 8px 12px; } .th-gone ul { list-style: none; margin: 6px 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; } .th-gone li { display: flex; gap: 8px; justify-content: space-between; } .th-gone .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .th-gone p { margin: 0; }
+/* a phone: the Playground's buttons go under its title instead of past the edge */
+@media (max-width: 480px) { .pg-head.pg-head { flex-wrap: wrap; row-gap: 6px; } }

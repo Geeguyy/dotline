@@ -1,0 +1,41 @@
+{
+  "formatVersion": 2,
+  "name": "เช็กราคา",
+  "about": "ราคาล้างแอร์ตามรุ่น",
+  "steps": [
+    {
+      "id": "s1",
+      "name": "ขอรุ่นเครื่อง",
+      "kind": "ask",
+      "by": "code",
+      "asks": [
+        {
+          "when": [],
+          "has": "model",
+          "ask": "เครื่องรุ่นอะไรคะ"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "อ่านราคา",
+      "kind": "tool",
+      "tool": "system:system-1",
+      "put": "answer",
+      "with": {
+        "value": "field:model"
+      },
+      "onFail": {
+        "do": "stop"
+      }
+    },
+    {
+      "id": "s3",
+      "name": "คนถามอ่าน",
+      "kind": "gate",
+      "to": {
+        "who": "sender"
+      }
+    }
+  ]
+}

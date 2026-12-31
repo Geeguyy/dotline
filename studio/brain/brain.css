@@ -1,0 +1,55 @@
+/* Project Brain, Skills & resources, Knowledge tests, removal dialogs. Tokens come from app.css. */
+
+/* the notebook: one line a note, wide text, quiet facts */
+.br-three { grid-template-columns: 256px minmax(0, 1fr) 288px; }
+.br-two { grid-template-columns: minmax(0, 1fr) 320px; }
+.br-n { padding: 9px 12px; }
+.br-n .rn-t { align-items: center; }
+.br-n .rn-t b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.br-n[aria-current] .rn-t b { font-weight: 600; }
+.br-n .br-hit { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+.br-mid .md { font-size: 15px; line-height: 1.65; }
+.br-side .icon-btn { width: 26px; height: 26px; }
+.br-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.br-away { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.link-btn[data-section] { padding: 3px 0; text-align: left; }
+
+/* what is affected, before the press */
+.rm-body { display: grid; gap: 8px; }
+.rm-row { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px; font-size: 13px; }
+.rm-then { color: var(--ink); }
+.rm-no { display: grid; gap: 6px; }
+.rm-no p { display: flex; gap: 6px; align-items: center; margin: 0; }
+
+/* execution and verdict */
+.run-marks { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.run-marks .chip, .run-x { cursor: help; }
+
+/* one asked question, step by step */
+.rec { display: grid; gap: 18px; max-width: 760px; }
+.rec-s { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; }
+.rec-n { width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: 12px; color: var(--ink-2); }
+.rec-s h3 { margin: 1px 0 6px; }
+.rec-s p { margin: 0 0 6px; }
+
+.tf { padding: 16px 0 0; }
+.tf h3 { padding: 0 16px 6px; margin: 0; font-size: 13.5px; }
+.tf .is-off td { color: var(--ink-3); }
+.ev-off { margin-left: 6px; }
+
+@media (max-width: 1199px) { .br-three { grid-template-columns: 240px minmax(0, 1fr); } .br-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .br-three { grid-template-columns: minmax(0, 1fr); } .rm-row { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.br-n { grid-template-columns: minmax(0, 1fr); }
+.br-n .rn-t { min-width: 0; }
+.br-n .rn-t .st { flex: none; }
+.br-three .tst-filter .three .select { font-size: 12.5px; padding-left: 7px; padding-right: 2px; }
+.br-three .br-mid .tst-ht > .grow { flex: 1 0 100%; height: 0; margin-top: -4px; }
+.br-three .br-mid .tst-ht > .btn.ai { margin-left: auto; }
+@media (max-width: 1399px) { #rl-table .br-clip { max-width: 170px; } #rl-table th, #rl-table td { padding-left: 9px; padding-right: 9px; } }
+@media (max-width: 760px) { .tst-frame { grid-template-columns: minmax(0, 1fr); } .tst-tabs, .tst-tabs + * { min-width: 0; } .tst-tabs .tabs { min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .tst-tabs .tab { white-space: nowrap; flex: none; } }
+@media (max-width: 1199px) { .tst.br .br-three > .tst-side.br-side, .tst.br .br-two > .tst-side.br-side { order: 3; border-top: 1px solid var(--line); border-bottom: 0; } }
+
+/* the filters of the notes, the graph and the Skills: one height, and a chevron that stands in and in the middle, never on the words */
+.br .tst-filter .select, .br .tst-filter .input.sm { height: 32px; min-height: 32px; padding: 0 10px; font-size: 13px; line-height: 20px; }
+.br .tst-filter .select { appearance: none; padding-right: 28px; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23858a93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+.br .tst-filter .three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .br .tst-filter .three > :last-child:nth-child(odd) { grid-column: 1 / -1; }

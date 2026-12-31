@@ -1,0 +1,58 @@
+/* The talk with the Architect, a proposal's card, and the creation of a workflow. Tokens and shapes of app.css; nothing here has a colour of its own. */
+.tk-wait { display: grid; gap: 8px; padding: 4px 0; }
+.tk-pulse { display: inline-flex; gap: 5px; align-items: center; height: 14px; }
+.tk-pulse i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: tk-pulse 1.2s ease-in-out infinite; }
+.tk-pulse i:nth-child(2) { animation-delay: .15s; } .tk-pulse i:nth-child(3) { animation-delay: .3s; }
+@keyframes tk-pulse { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+.tk-doing { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; color: var(--ink-3); }
+.tk-doing li { display: flex; gap: 8px; align-items: center; } .tk-doing li.running { color: var(--ink); }
+.tk-dot { width: 16px; height: 16px; flex: none; display: grid; place-items: center; color: var(--good); }
+.tk-doing li.running .tk-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tk-pulse i { animation: none; opacity: 1; } }
+
+.msg.agent .text { overflow-wrap: anywhere; white-space: pre-wrap; } .msg.agent .text.tk-md { white-space: normal; }
+.tk-md .md { display: grid; gap: 8px; } .tk-md .md > * { margin: 0; } .tk-md ul, .tk-md ol { padding-left: 20px; display: grid; gap: 4px; } .tk-md pre { overflow-x: auto; padding: 8px 10px; background: var(--raised); border-radius: 6px; } .tk-md table { display: block; overflow-x: auto; border-collapse: collapse; } .tk-md th, .tk-md td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+.msg .foot:empty { display: none; }
+
+.tk-details { min-width: 0; } .tk-details > summary { cursor: pointer; color: var(--ink-3); width: max-content; padding: 2px 0; } .tk-details > summary:hover { color: var(--ink); }
+.tk-details-b { display: grid; gap: 10px; padding-top: 8px; min-width: 0; } .tk-details-b > p { margin: 0; }
+.tk-about { display: flex; gap: 6px; align-items: center; margin: 0; padding: 8px 12px 0; color: var(--ink-2); }
+.tk-mode { color: var(--ink-3); } .tk-mode.chosen { color: var(--accent); }
+
+/* three things a person may be asked, each with its own look: a question, a change, a result */
+.tk-kind { display: flex; gap: 6px; align-items: center; color: var(--ink-2); font-weight: 600; }
+.tk-q { display: grid; gap: 10px; min-width: 0; } .tk-q > p { margin: 0; }
+.tk-q.open { padding: 14px 16px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--accent-line); background: var(--accent-soft); } .tk-q.open .tk-kind { color: var(--accent-ink); }
+.tk-q ol { margin: 0; padding-left: 20px; display: grid; gap: 14px; } .tk-q ol.one { list-style: none; padding: 0; } .tk-q li label { display: block; font-weight: 500; margin-bottom: 6px; }
+.tk-q .textarea { min-height: 40px; field-sizing: content; max-height: 160px; } .tk-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; } .tk-opts [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.tk-approve { display: grid; gap: 8px; padding: 14px 16px; border-radius: 8px; background: var(--wait-soft); } .tk-approve .tk-kind { color: var(--wait); } .tk-approve p, .tk-approve h3 { margin: 0; }
+.tk-card { gap: 10px; } .tk-card h3 { font-size: 15px; } .tk-card > p { margin: 0; } .tk-lines { margin: 0; padding-left: 18px; display: grid; gap: 3px; } .tk-lines li { overflow-wrap: anywhere; }
+.proposal.tk-card.folded { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: 10px 14px; gap: 6px; } .tk-card.folded h3 { font-size: 14px; font-weight: 500; } .tk-card.folded .tk-lines { color: var(--ink-2); font-size: 13px; } .tk-card .actions:empty { display: none; }
+
+/* the creation of a workflow has the page to itself */
+.app:has(.setup-page) { grid-template-columns: minmax(0, 1fr); } .app:has(.setup-page) .nav, .app:has(.setup-page) .menu-toggle, .app:has(.setup-page) .crumbs, .app:has(.setup-page) #undo-btn { display: none; }
+.setup-page { max-width: 760px; margin: 0 auto; padding-top: 32px; display: grid; gap: 16px; align-content: start; }
+.su-head { display: flex; gap: 16px; align-items: flex-start; } .su-head .grow { flex: 1; } .su-head p { margin: 4px 0 0; }
+.su-asked { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 168px; overflow-y: auto; margin: 0; }
+.su-now > .panel-b { padding-top: 16px; display: grid; gap: 14px; } .su-now .proposal { margin-left: 0; } .su-now .tk-doing { font-size: 14px; } .su-say { display: grid; gap: 8px; }
+.su-dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; margin: 0; } .su-dl dt { color: var(--ink-3); } .su-dl dd { margin: 0; overflow-wrap: anywhere; } .su-dl ul, .su-done { margin: 0; padding-left: 18px; }
+@media (max-width: 720px) { .su-dl { grid-template-columns: 1fr; gap: 2px; } }
+
+.ov-made { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; } .ov-made p { margin: 2px 0 0; } .ov-made .grow { flex: 1; }
+.side-row.ov-fix { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px 10px; height: auto; align-items: start; } .ov-fix .what { white-space: normal; } .ov-fix .btn { grid-column: 2; justify-self: start; }
+
+/* the strip of what a thread is about has a row of its own, above the messages */
+.pg-chat:has(> #th-about) { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.pg-chat > #th-about { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+/* P1-B: what a message can do shows over it or under the keyboard; its place is always there, so nothing moves */
+.msg .meta { min-height: 20px; } .tk-tools { margin: -4px 0 -4px auto; display: inline-flex; opacity: 0; transition: opacity 120ms ease-out; } .msg:hover .tk-tools, .msg:focus-within .tk-tools { opacity: 1; } @media (hover: none) { .tk-tools { opacity: .7; } }
+.tk-in { animation: tk-in 180ms ease-out both; } @keyframes tk-in { from { opacity: 0; transform: translateY(4px); } } @media (prefers-reduced-motion: reduce) { .tk-in { animation: none; } .tk-tools { transition: none; } }
+.tk-kind .st { margin-left: auto; font-weight: 500; } .nt-card { margin-left: 0; } .nt-text { white-space: pre-wrap; overflow-wrap: anywhere; } .nt-card .field { max-width: 420px; } .nt-card .field:has(.textarea) { max-width: none; }
+
+/* ONCE: the one card, what stands at the run, and proof */
+.oc { padding: 20px 24px; display: grid; gap: 16px; } .oc-h { display: grid; gap: 4px; } .oc-h h2 { font-size: 20px; margin: 0; } .oc p { margin: 0; }
+.oc-list { list-style: none; margin: 0; padding: 0; } .oc-list > li { padding: 16px 0; border-top: 1px solid var(--line); } .oc-list fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; } .oc-list legend { padding: 0; font-weight: 600; margin-bottom: 4px; }
+.oc-opts { display: grid; gap: 4px; } .oc-opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; } .oc-opt:hover { background: var(--ground); } .oc-opt:has(:checked) { box-shadow: inset 0 0 0 1px var(--accent); } .oc-opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.oc-opt input { margin: 3px 0 0; accent-color: var(--accent); } .oc-opt > span { display: grid; gap: 2px; min-width: 0; } .oc-l { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .oc .textarea { min-height: 40px; field-sizing: content; max-height: 160px; } .oc > .actions { align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
+.side-run { display: grid; gap: 10px; padding: 12px 0 4px; } .side-run h3 { font-size: 14px; margin: 0; } .at-run p { margin: 0; } .at-run li > div { gap: 4px; } .at-run li > div > .btn { margin-top: 4px; }
+.pf { display: grid; gap: 8px; } .pf h4 { display: flex; gap: 10px; align-items: baseline; margin: 0; } .pf h4 span { font-weight: 400; } .pf td { vertical-align: top; white-space: normal; overflow-wrap: anywhere; } .pf th:first-child { width: 34%; } .pf th { width: 33%; } .pf-at { display: block; margin-top: 2px; }

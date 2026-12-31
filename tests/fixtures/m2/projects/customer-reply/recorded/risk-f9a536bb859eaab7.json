@@ -1,0 +1,15 @@
+{
+  "purpose": "risk",
+  "key": "f9a536bb859eaab7",
+  "keyText": "พัสดุหายไปไหนไม่รู้ ค่าส่งก็ไม่ยอมคืน",
+  "brand": "claude",
+  "answer": {
+    "risk": "high",
+    "reason": "ลูกค้าแจ้งพัสดุหายและเรียกร้องขอคืนค่าส่ง เสี่ยงเสียเงินและความเชื่อมั่น"
+  },
+  "tokensIn": 967,
+  "tokensOut": 136,
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "recordedAt": "2026-12-22T13:04:38.135Z"
+}

@@ -1,0 +1,43 @@
+{
+  "formatVersion": 2,
+  "name": "คลิปแจกันหมุน",
+  "about": "เลือกสีเคลือบ แล้วเครื่องนี้ทำคลิปแจกันสามช็อตให้ ดูทีละช็อตก่อนต่อเป็นคลิปเดียว",
+  "steps": [
+    {
+      "id": "frames",
+      "name": "ทำภาพทีละเฟรม",
+      "kind": "local-script",
+      "script": "frames"
+    },
+    {
+      "id": "shots",
+      "name": "ทำคลิปทีละช็อต",
+      "kind": "local-script",
+      "script": "shots"
+    },
+    {
+      "id": "look",
+      "name": "ดูทีละช็อต",
+      "kind": "gate",
+      "orders": "แสงและมุมของแต่ละช็อตใช้ได้ไหม ช็อตไหนไม่ผ่าน ทำใหม่เฉพาะช็อตนั้นได้",
+      "to": {
+        "who": "sender"
+      }
+    },
+    {
+      "id": "join",
+      "name": "ต่อเป็นคลิปเดียว",
+      "kind": "local-script",
+      "script": "join"
+    },
+    {
+      "id": "approve",
+      "name": "ดูทั้งคลิป",
+      "kind": "gate",
+      "orders": "คลิปลื่นและครบสามช็อตไหม",
+      "to": {
+        "who": "sender"
+      }
+    }
+  ]
+}

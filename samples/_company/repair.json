@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "id": "repair",
+  "order": 3,
+  "name": "Yenjai Air Service",
+  "about": "ซ่อมแอร์และเครื่องใช้ไฟฟ้า 16 คน",
+  "size": 16,
+  "accounts": [
+    {
+      "username": "repair-staff",
+      "person": "nida",
+      "role": "user",
+      "does": "พนักงานรับสาย"
+    },
+    {
+      "username": "repair-builder",
+      "name": "Pawaris Chanphen",
+      "role": "builder",
+      "does": "ผู้สร้าง workflow"
+    },
+    {
+      "username": "repair-admin",
+      "name": "Somsak Yenjai",
+      "role": "admin",
+      "does": "ผู้ดูแลบริษัท"
+    },
+    {
+      "username": "repair-tech",
+      "person": "opas",
+      "role": "user",
+      "does": "หัวหน้าช่าง"
+    }
+  ],
+  "rules": {
+    "second": "risk"
+  },
+  "depts": [
+    {
+      "id": "calls",
+      "name": "รับสาย"
+    },
+    {
+      "id": "tech",
+      "name": "ช่างเทคนิค"
+    }
+  ],
+  "moreDepts": [],
+  "people": [
+    {
+      "id": "nida",
+      "name": "Nida Raksai",
+      "dept": "calls"
+    },
+    {
+      "id": "opas",
+      "name": "Opas Changyai",
+      "dept": "tech"
+    }
+  ],
+  "employee": "nida",
+  "rights": {
+    "grid": {
+      "calls": [
+        "repair-booking"
+      ],
+      "tech": [
+        "repair-booking"
+      ]
+    },
+    "except": {}
+  },
+  "quota": {
+    "repair-booking": {
+      "calls": 100,
+      "tech": 40
+    }
+  },
+  "month": {
+    "apiUsd": 3
+  },
+  "quotaNew": 50
+}

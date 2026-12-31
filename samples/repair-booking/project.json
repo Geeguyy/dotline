@@ -1,0 +1,10 @@
+{
+  "id": "repair-booking",
+  "name": "นัดหมายร้านซ่อมเครื่องใช้ไฟฟ้า",
+  "about": "รับเรื่องเครื่องเสีย ขอข้อมูลที่ขาด แล้วนัดช่าง",
+  "order": 3,
+  "owner": "repair-builder",
+  "members": { "repair-builder": "builder", "repair-staff": "user", "repair-tech": "user" },
+  "sample": { "id": "repair-booking", "version": 1 },
+  "company": "repair"
+}

@@ -1,0 +1,27 @@
+{
+ "formatVersion": 1,
+ "cases": [
+  {
+   "id": "C-1",
+   "name": "เว้นซ้าย",
+   "input": {
+    "glaze": "white",
+    "side": "left"
+   },
+   "given": "ขาวครีม เว้นซ้าย",
+   "expect": "วาดภาพชุด",
+   "off": null
+  },
+  {
+   "id": "C-2",
+   "name": "เว้นขวา",
+   "input": {
+    "glaze": "indigo",
+    "side": "right"
+   },
+   "given": "น้ำเงินคราม เว้นขวา",
+   "expect": "ตรวจกฎทุกภาพ",
+   "off": null
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "formatVersion": 1,
+  "kind": "source",
+  "id": "photo-consent",
+  "version": 1,
+  "order": 19,
+  "name": "ใบยินยอมใช้ภาพพนักงาน",
+  "what": "ใครยอมให้ใช้ภาพ ถึงเมื่อไร",
+  "keeper": "บุคคล",
+  "at": "2026-12-22T09:00:00+07:00",
+  "why": "อ่านเข้ามา",
+  "state": "registered",
+  "needs": [],
+  "touches": [
+    "personal"
+  ],
+  "notes": [],
+  "spec": {
+    "from": "ไฟล์",
+    "readers": [
+      "hr",
+      "mkt"
+    ],
+    "fetchedAt": "2026-12-22T09:00:00+07:00",
+    "state": "read",
+    "passages": [],
+    "search": {
+      "passages": 3,
+      "least": 0.3,
+      "language": "ไทย"
+    },
+    "people": [
+      {
+        "person": "yok",
+        "until": "2027-06-30"
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "tool",
+  "id": "same-pixels",
+  "version": 1,
+  "order": 13,
+  "name": "เทียบใบหน้าทีละจุด",
+  "what": "นับจุดในหน้ากากที่ต่างจากรูปเดิม ต้องเป็น 0",
+  "keeper": "ทีมสร้าง",
+  "at": "2026-12-18T10:00:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "method": "code",
+    "params": [],
+    "modules": [],
+    "environment": "env:restricted@1",
+    "limits": {
+      "cpu_seconds": 5,
+      "memory_mb": 256,
+      "wall_seconds": 10,
+      "output_mb": 20
+    },
+    "fixtures": [],
+    "source": null,
+    "purpose": "พิสูจน์ว่าใบหน้าไม่เปลี่ยน ไม่ใช่แค่ดูคล้าย",
+    "inputs": [
+      {
+        "name": "picture",
+        "type": "รูป",
+        "about": "ภาพที่ได้",
+        "must": true
+      },
+      {
+        "name": "photo",
+        "type": "รูป",
+        "about": "รูปเดิม",
+        "must": true
+      },
+      {
+        "name": "mask",
+        "type": "mask",
+        "about": "ส่วนที่ต้องเก็บ",
+        "must": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "different",
+        "type": "ตัวเลข",
+        "about": "ต่างกันกี่จุด",
+        "must": true
+      }
+    ]
+  }
+}

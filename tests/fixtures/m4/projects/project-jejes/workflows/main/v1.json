@@ -1,0 +1,72 @@
+{
+  "id": "v1",
+  "createdAt": "2026-12-28T01:45:35.698Z",
+  "createdBy": "Pimmada Thongsuk",
+  "basedOn": null,
+  "why": "รุ่นแรก",
+  "formatVersion": 2,
+  "schemaVersion": 1,
+  "config": {
+    "prompt": "",
+    "banned": [],
+    "maxLength": 2000,
+    "aiCheck": false,
+    "aiRule": "",
+    "model": "claude-sonnet-5-6",
+    "effort": "low"
+  },
+  "notes": {},
+  "flow": {
+    "name": "เช็กราคา",
+    "about": "ราคาล้างแอร์ตามรุ่น",
+    "steps": [
+      {
+        "id": "s1",
+        "name": "ขอรุ่นเครื่อง",
+        "kind": "ask",
+        "by": "code",
+        "asks": [
+          {
+            "when": [],
+            "has": "model",
+            "ask": "เครื่องรุ่นอะไรคะ"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "อ่านราคา",
+        "kind": "tool",
+        "tool": "system:system-1",
+        "put": "answer",
+        "with": {
+          "value": "field:model"
+        },
+        "onFail": {
+          "do": "stop"
+        }
+      },
+      {
+        "id": "s3",
+        "name": "คนถามอ่าน",
+        "kind": "gate",
+        "to": {
+          "who": "sender"
+        }
+      }
+    ]
+  },
+  "form": {
+    "schema": 1,
+    "fields": [
+      {
+        "id": "model",
+        "name": "รุ่น",
+        "kind": "text",
+        "must": true,
+        "max": 60
+      }
+    ]
+  },
+  "print": "87a3417a48a5980c"
+}

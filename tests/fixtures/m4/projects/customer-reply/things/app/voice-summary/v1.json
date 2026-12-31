@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "app",
+  "id": "voice-summary",
+  "version": 1,
+  "name": "สรุปเสียงลูกค้า",
+  "what": "รวมข้อความลูกค้าทั้งสัปดาห์ ได้เรื่องที่พูดถึงบ่อย",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-18T09:00:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "ability": "voice-summary",
+    "form": null,
+    "map": null,
+    "gives": "รายงาน",
+    "reads": "คนที่ส่ง"
+  },
+  "use": {
+    "order": 6,
+    "line": "ข้อความทั้งสัปดาห์ → เรื่องที่พูดถึงบ่อย",
+    "icon": "report",
+    "makes": "report",
+    "person": "mali",
+    "tabs": {},
+    "shown": {
+      "topics": [
+        "ส่งช้า",
+        "ของแตก",
+        "ขอเปลี่ยนสี"
+      ]
+    },
+    "form": {
+      "takes": [
+        [
+          "ข้อความลูกค้าทั้งสัปดาห์",
+          "ต้องมี"
+        ]
+      ],
+      "gives": [
+        "รายงานเรื่องที่พูดถึงบ่อย"
+      ],
+      "schema": 1
+    },
+    "can": {
+      "about": "รวมข้อความลูกค้าทั้งสัปดาห์ ได้เรื่องที่พูดถึงบ่อย",
+      "ways": [
+        "app",
+        "claude"
+      ],
+      "version": "v1",
+      "table": true
+    }
+  }
+}

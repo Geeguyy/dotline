@@ -1,0 +1,107 @@
+// The projects of both companies. Counts and states shown on screen are worked out from these rows (model.js), never typed here.
+// mode: workflow, or app where the steps call registered tools inside Touchstone (support: Order lookup, invoice: PDF text reader).
+// files: the file slots a project's graph reads; null = not attached yet.
+// Times like 'd-3', 'h-5', 'm-40' are resolved against the moment the demo data is made.
+
+export const projects = [
+  {
+    id: 'video', mode: 'workflow', company: 'baan', name: 'Video Wording Cleanup', owner: 'arisa', createdAt: 'd-6',
+    goal: 'Remove filler words, false starts and bad takes from our product videos, without ever cutting a protected span: product names, prices and legal lines.',
+    description: 'Cleans the spoken wording of product videos before they go on the shop page.',
+    roles: { arisa: 'owner', napat: 'editor', kanya: 'reviewer' },
+    agent: 'architect', graph: 'g-video', testKind: 'media',
+    files: {
+      transcript: { name: 'sofa-lamai-ep12.srt', size: 18_342, addedAt: 'd-6', addedBy: 'arisa' },
+      'source-video': null,
+    },
+    versions: [], activeVersion: null, approval: null, deployment: null, tests: null,
+    sample: { slot: 'source-video', name: 'sofa-lamai-ep12-raw.mp4', size: 412_880_311 },
+  },
+  {
+    id: 'course', mode: 'workflow', company: 'baan', name: 'Course Card Title QA', owner: 'arisa', createdAt: 'd-11',
+    goal: 'Check every course card title of the staff academy against our title rules, and suggest one clearer title when a card fails.',
+    description: 'Title rules for the staff academy course cards.',
+    roles: { arisa: 'owner', kanya: 'reviewer' },
+    agent: 'architect', graph: 'g-course',
+    files: {},
+    versions: [{ id: 'v1', savedAt: 'd-5', savedBy: 'arisa', note: 'Repaired the length rule for Thai titles; 6 of 6 cases pass.' }],
+    activeVersion: null,
+    approval: { id: 'apr-course-v1', version: 'v1', reviewer: 'kanya', requestedBy: 'arisa', requestedAt: 'd-2', status: 'pending', note: 'Please check the case CC-04 that failed before the repair.' },
+    deployment: null, tests: 't-course',
+  },
+  {
+    id: 'support', mode: 'app', company: 'baan', name: 'Support Reply Triage', owner: 'theerawat', createdAt: 'd-58',
+    goal: 'Sort every LINE message to the shop, look up the order when it is about one, and draft a reply in our voice for a person to send.',
+    description: 'First reply drafts for the LINE support inbox.',
+    roles: { theerawat: 'owner', arisa: 'editor', kanya: 'reviewer' },
+    agent: 'architect', graph: 'g-support',
+    files: {},
+    versions: [
+      { id: 'v3', savedAt: 'd-41', savedBy: 'arisa', note: 'Order lookup by phone number.' },
+      { id: 'v4', savedAt: 'd-13', savedBy: 'arisa', note: 'Returns get their own category; reply never promises a refund date.' },
+    ],
+    activeVersion: 'v4',
+    approval: { id: 'apr-support-v4', version: 'v4', reviewer: 'kanya', requestedBy: 'arisa', requestedAt: 'd-13', status: 'approved', decidedAt: 'd-12' },
+    deployment: { version: 'v4', target: 'Support inbox (LINE)', at: 'd-12', by: 'theerawat' },
+    tests: 't-support',
+  },
+  {
+    id: 'invoice', mode: 'app', company: 'baan', name: 'Invoice Field Check', owner: 'pimchanok', createdAt: 'd-21',
+    goal: 'Read each supplier invoice, take out the fields finance posts, and check that lines, VAT and total agree before anyone posts it.',
+    description: 'Field extraction and total checks for supplier invoices.',
+    roles: { pimchanok: 'owner', arisa: 'editor', kanya: 'reviewer' },
+    agent: 'architect', graph: 'g-invoice',
+    files: { 'invoice-sample': { name: 'invoice-wood-supply-0711.pdf', size: 228_004, addedAt: 'd-20', addedBy: 'pimchanok' } },
+    versions: [
+      { id: 'v1', savedAt: 'd-20', savedBy: 'arisa', note: 'First version.' },
+      { id: 'v2', savedAt: 'd-3', savedBy: 'arisa', note: 'Reads VAT from the footer table.' },
+    ],
+    activeVersion: null, approval: null, deployment: null, tests: 't-invoice',
+  },
+  {
+    id: 'alt', mode: 'workflow', company: 'baan', name: 'Product Alt Text', owner: 'arisa', createdAt: 'h-20',
+    goal: 'Write short alt text in Thai and English for every product photo of the web shop.',
+    description: 'Alt text for product photos.',
+    roles: { arisa: 'owner' },
+    agent: 'architect', graph: 'g-alt',
+    files: { 'photo-sample': { name: 'armchair-teak-front.jpg', size: 1_204_551, addedAt: 'h-20', addedBy: 'arisa' } },
+    versions: [], activeVersion: null, approval: null, deployment: null, tests: null,
+    thread: {
+      started: 'h-20', via: 'prompt',
+      messages: [
+        { who: 'arisa', at: 'h-20', text: 'Write alt text for our product photos, Thai and English, under 125 characters each. Say the material and the colour, never the price.' },
+        { who: 'agent', at: 'h-20', simulated: true, text: 'I will draft a three-step workflow: read the photo, describe it in both languages, hand back both texts. Before I add tests I need five photos whose alt text you already like, as expected answers.' },
+      ],
+      reply: '',
+    },
+  },
+  {
+    id: 'showroom', mode: 'workflow', company: 'baan', name: 'Showroom Booking Reply', owner: 'napat', createdAt: 'd-95', archived: true, archivedAt: 'd-40', archivedBy: 'napat',
+    goal: 'Confirm showroom visit bookings with a short message.',
+    description: 'Replaced by the booking page of the web shop.',
+    roles: { napat: 'owner', arisa: 'editor' },
+    agent: 'architect', graph: 'g-showroom', files: {},
+    versions: [{ id: 'v1', savedAt: 'd-80', savedBy: 'arisa', note: 'First version.' }],
+    activeVersion: null, approval: null, deployment: null, tests: null,
+  },
+  {
+    id: 'remind', mode: 'workflow', company: 'rimnam', name: 'Appointment Reminder Wording', owner: 'malee', createdAt: 'd-31',
+    goal: 'Write the SMS reminder for each appointment without ever naming a condition or a test.',
+    description: 'SMS reminders for appointments.',
+    roles: { malee: 'owner', arisa: 'editor', somchai: 'reviewer' },
+    agent: 'architect', graph: 'g-remind', files: {},
+    versions: [{ id: 'v1', savedAt: 'd-30', savedBy: 'arisa', note: 'First version.' }, { id: 'v2', savedAt: 'd-2', savedBy: 'arisa', note: 'Shorter for SMS.' }],
+    activeVersion: null,
+    approval: { id: 'apr-remind-v2', version: 'v2', reviewer: 'somchai', requestedBy: 'arisa', requestedAt: 'd-1', status: 'pending' },
+    deployment: null, tests: 't-remind',
+  },
+  {
+    id: 'labsum', mode: 'workflow', company: 'rimnam', name: 'Lab Result Summary', owner: 'somchai', createdAt: 'd-4',
+    goal: 'Summarise a lab report for the doctor, values out of range first.',
+    description: 'Lab report summaries for doctors.',
+    roles: { somchai: 'owner', arisa: 'editor' },
+    agent: 'architect', graph: 'g-labsum', files: { 'lab-sample': null },
+    versions: [], activeVersion: null, approval: null, deployment: null, tests: null,
+    sample: { slot: 'lab-sample', name: 'lab-report-sample-anonymised.pdf', size: 96_200 },
+  },
+];

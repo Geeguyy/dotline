@@ -1,0 +1,322 @@
+{
+ "_recorded": "Written by hand for tests, in the form of the Architect, for the made-up skill lecture-tidy beside it. No AI wrote it; it stands in for a recorded answer.",
+ "result": "draft",
+ "questions": [],
+ "cannot": [
+  {
+   "what": "turn the teacher's speech into text on this machine",
+   "why": "no program here does it, and a made tool may not use one",
+   "instead": "a person listens at every join in the review step"
+  }
+ ],
+ "left": [
+  "checking names and numbers by listening: done by the person who reviews"
+ ],
+ "name": "Lecture tidy",
+ "summary": "A teacher gives a lecture recording and what must be kept; tools find quiet spans and make a new version without them; an AI decides which spans may go; a person watches the whole export before it is delivered.",
+ "fields": [
+  {
+   "name": "Lecture recording",
+   "kind": "file",
+   "must": true,
+   "help": "the recording as it came from the classroom",
+   "options": [],
+   "accept": "video"
+  },
+  {
+   "name": "Keep as is",
+   "kind": "long",
+   "must": false,
+   "help": "parts that must not move: examples, questions, thinking time, with their times",
+   "options": [],
+   "accept": ""
+  }
+ ],
+ "steps": [
+  {
+   "where": "app",
+   "orders": "",
+   "thai": "",
+   "rules": [],
+   "asks": [],
+   "sorts": [],
+   "fails": "stop",
+   "answer": "",
+   "tool": "wanted:find-quiet",
+   "from": "",
+   "with": [
+    {
+     "input": "recording",
+     "from": "field:Lecture recording"
+    },
+    {
+     "input": "least_seconds",
+     "from": "text:1.2"
+    }
+   ],
+   "settings": {
+    "trim": true,
+    "least": 1,
+    "most": 60,
+    "notEnd": [],
+    "how": "<=",
+    "table": "",
+    "key": ""
+   },
+   "put": "facts",
+   "outputs": [],
+   "name": "Find quiet spans",
+   "kind": "tool"
+  },
+  {
+   "where": "app",
+   "orders": "From the quiet spans found (fact:spans) and the parts that must be kept as is, list the spans that may be removed. Drop every span inside a protected part. Keep 0.3 s of each pause. Give a JSON list of {start, end, reason}, and the spans you left in with the reason.",
+   "thai": "เลือกช่วงเงียบที่ตัดได้ ห้ามแตะส่วนที่ต้องเก็บไว้",
+   "rules": [],
+   "asks": [],
+   "sorts": [],
+   "fails": "stop",
+   "answer": "",
+   "tool": "",
+   "from": "",
+   "with": [],
+   "settings": {
+    "trim": true,
+    "least": 1,
+    "most": 60,
+    "notEnd": [],
+    "how": "<=",
+    "table": "",
+    "key": ""
+   },
+   "put": "answer",
+   "outputs": [],
+   "name": "Decide what may go",
+   "kind": "ai"
+  },
+  {
+   "where": "app",
+   "orders": "",
+   "thai": "",
+   "rules": [],
+   "asks": [],
+   "sorts": [],
+   "fails": "stop",
+   "answer": "",
+   "tool": "wanted:keep-spans",
+   "from": "",
+   "with": [
+    {
+     "input": "recording",
+     "from": "field:Lecture recording"
+    },
+    {
+     "input": "remove",
+     "from": "answer"
+    }
+   ],
+   "settings": {
+    "trim": true,
+    "least": 1,
+    "most": 60,
+    "notEnd": [],
+    "how": "<=",
+    "table": "",
+    "key": ""
+   },
+   "put": "facts",
+   "outputs": [],
+   "name": "Make the new version",
+   "kind": "tool"
+  },
+  {
+   "where": "app",
+   "orders": "",
+   "thai": "",
+   "rules": [],
+   "asks": [],
+   "sorts": [],
+   "fails": "stop",
+   "answer": "",
+   "tool": "compare-numbers",
+   "from": "",
+   "with": [
+    {
+     "input": "left",
+     "from": "fact:difference_frames"
+    },
+    {
+     "input": "right",
+     "from": "text:1"
+    }
+   ],
+   "settings": {
+    "trim": true,
+    "least": 1,
+    "most": 60,
+    "notEnd": [],
+    "how": "<",
+    "table": "",
+    "key": ""
+   },
+   "put": "facts",
+   "outputs": [],
+   "name": "Length adds up",
+   "kind": "tool"
+  },
+  {
+   "where": "app",
+   "orders": "Open the new version the steps before made, watch it from the first word to the last at normal speed, listen at every join, and pass it or send it back with the times.",
+   "thai": "",
+   "rules": [],
+   "asks": [],
+   "sorts": [],
+   "fails": "stop",
+   "answer": "",
+   "tool": "",
+   "from": "",
+   "with": [],
+   "settings": {
+    "trim": true,
+    "least": 1,
+    "most": 60,
+    "notEnd": [],
+    "how": "<=",
+    "table": "",
+    "key": ""
+   },
+   "put": "answer",
+   "outputs": [],
+   "name": "Watch the whole export",
+   "kind": "gate"
+  }
+ ],
+ "cases": [
+  {
+   "name": "usual lecture",
+   "given": [
+    "",
+    "keep 10:00-12:30 worked example"
+   ],
+   "must": [
+    "start"
+   ],
+   "never": [],
+   "want": "pass"
+  }
+ ],
+ "notes": [],
+ "requirements": {
+  "goal": "a tidy recording students can follow, nothing of the lesson lost",
+  "constraints": [
+   "protected spans never move",
+   "a person watches the whole export"
+  ],
+  "inputs": [
+   "the recording",
+   "what to keep"
+  ],
+  "outputs": [
+   "a new version of the recording",
+   "the list of removals"
+  ]
+ },
+ "wanted": [
+  {
+   "id": "find-quiet",
+   "name": "Find quiet spans",
+   "purpose": "Find the spans of a recording quieter than its room tone for longer than a given time, with the room tone it measured.",
+   "inputs": [
+    {
+     "id": "recording",
+     "name": "Recording",
+     "about": "the lecture",
+     "must": true,
+     "kind": "video"
+    },
+    {
+     "id": "least_seconds",
+     "name": "Shortest span",
+     "about": "seconds",
+     "must": true,
+     "kind": "number"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "spans",
+     "name": "Quiet spans",
+     "about": "[{start, end}] in seconds",
+     "kind": "json"
+    },
+    {
+     "id": "room_db",
+     "name": "Room tone",
+     "about": "dB",
+     "kind": "number"
+    }
+   ],
+   "programs": [
+    "ffmpeg",
+    "ffprobe"
+   ],
+   "packages": [],
+   "seconds": 300,
+   "why": "no tool here reads the sound of a file"
+  },
+  {
+   "id": "keep-spans",
+   "name": "Make a version without spans",
+   "purpose": "Write a new version of a recording with the given spans taken out, sound and picture on the same kept spans, and say how long both are.",
+   "inputs": [
+    {
+     "id": "recording",
+     "name": "Recording",
+     "about": "the input, never changed",
+     "must": true,
+     "kind": "video"
+    },
+    {
+     "id": "remove",
+     "name": "Spans to remove",
+     "about": "[{start, end}]",
+     "must": true,
+     "kind": "json"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "export",
+     "name": "New version",
+     "about": "the export",
+     "kind": "video"
+    },
+    {
+     "id": "seconds_before",
+     "name": "Length before",
+     "about": "seconds",
+     "kind": "number"
+    },
+    {
+     "id": "seconds_after",
+     "name": "Length after",
+     "about": "seconds",
+     "kind": "number"
+    },
+    {
+     "id": "difference_frames",
+     "name": "Difference in frames",
+     "about": "expected length less real length",
+     "kind": "number"
+    }
+   ],
+   "programs": [
+    "ffmpeg",
+    "ffprobe"
+   ],
+   "packages": [],
+   "seconds": 600,
+   "why": "no tool here writes a file"
+  }
+ ]
+}

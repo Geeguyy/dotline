@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "kind": "connector",
+  "id": "crm-lookup",
+  "version": 1,
+  "order": 16,
+  "name": "ค้นข้อมูลลูกค้าจาก CRM",
+  "what": "อ่านชื่อและคำสั่งซื้อของลูกค้า",
+  "keeper": "ยังไม่มีคนดูแล",
+  "at": "2026-12-23T11:00:00+07:00",
+  "why": "จดแบบข้อมูลไว้",
+  "state": "unavailable",
+  "reason": "ยังไม่มีใครตั้งค่า ต้องให้ผู้ดูแลต่อระบบก่อน",
+  "needs": [],
+  "touches": [
+    "network",
+    "personal"
+  ],
+  "notes": [],
+  "spec": {
+    "system": "CRM ของร้าน",
+    "owner": null,
+    "scope": "read",
+    "secret": "cred:crm-readonly",
+    "environment": "ทดลอง",
+    "lastCheck": "ยังไม่ได้ทดสอบ",
+    "gives": []
+  }
+}

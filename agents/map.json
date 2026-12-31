@@ -1,0 +1,24 @@
+[
+ {"id": "build", "cols": 6, "from": "งานที่คนเล่า", "to": "ร่างให้คนอ่าน", "back": {"from": 6, "to": 3, "words": "ทักได้ ตัวหลักแก้ 1 รอบ"}, "name": "สร้าง workflow", "kind": "building", "flow": true, "spots": [
+  {"slot": "ask", "name": "คุยและถามกลับ", "does": "ถามเมื่อโจทย์ไม่ชัด"},
+  {"slot": "layout", "name": "วางผัง", "does": "วางขั้นและฟอร์ม"},
+  {"agent": "architect", "main": true, "does": "ร่าง workflow จากโจทย์"},
+  {"slot": "write", "name": "เขียนคำสั่ง", "does": "เขียนคำสั่งให้ AI แต่ละขั้น"},
+  {"slot": "cases", "name": "ทำเคสทดสอบ", "does": "ทำตัวอย่างไว้ลอง"},
+  {"slot": "check", "name": "ตรวจร่าง", "does": "หาสิ่งที่ร่างลืม"} ] },
+ {"id": "needed", "cols": 6, "name": "เรียกเมื่อต้องใช้", "kind": "building", "flow": false, "spots": [
+  {"slot": "brain", "name": "ค้น Brain", "does": "หาประโยคที่เกี่ยวในโน้ต"},
+  {"agent": "english", "does": "แปลงคำสั่งเป็นอังกฤษ"},
+  {"agent": "brain-ask", "does": "ตอบคำถามจากโน้ต"},
+  {"agent": "brain-quiz", "does": "ถามให้คนฝึกจำ"} ] },
+ {"id": "tools", "cols": 6, "from": "เครื่องมือที่ขอ", "to": "เครื่องมือที่ผ่านการทดสอบ", "name": "สร้างเครื่องมือ", "kind": "building", "flow": false, "spots": [
+  {"agent": "tool-builder", "does": "เขียนโค้ดของเครื่องมือและการทดสอบของตัวเอง"},
+  {"agent": "tool-evaluator", "does": "เขียนการทดสอบจากสเปก โดยไม่เห็นโค้ด"} ] },
+ {"id": "run", "cols": 4, "from": "ข้อความที่ส่งมา", "to": "คำตอบที่ตรวจแล้ว", "name": "ตอนงานวิ่ง", "kind": "job", "flow": true, "spots": [
+  {"agent": "risk", "does": "แยกข้อความที่เสี่ยง"},
+  {"company": true, "name": "AI ของบริษัท", "does": "ทำขั้นที่ผู้สร้างวางไว้"},
+  {"agent": "judge", "does": "ตรวจคำตอบเทียบกฎ"} ] },
+ {"id": "after", "cols": 2, "from": "งานที่คนส่งแก้", "name": "ปรับปรุงหลังงานเสร็จ", "kind": "building", "flow": false, "spots": [
+  {"agent": "group", "does": "รวมเหตุผลที่ส่งแก้"},
+  {"agent": "propose", "does": "เสนอคำใหม่ของโน้ต"} ] }
+]

@@ -1,0 +1,6 @@
+/* The logo of dotline, the one place that draws it: each file here is a mask, so it is black on light and white on dark. */
+.dl-mark, .dl-word, .dl-lockup { display: inline-block; flex: none; color: #000; background: currentColor; -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; }
+:root[data-theme="dark"] :is(.dl-mark, .dl-word, .dl-lockup) { color: #fff; }
+.dl-mark { --art: url("mark-wide.svg"); width: 34px; height: 13px; }
+.dl-word { --art: url("word.svg"); width: 62px; height: 16px; font-size: 0; overflow: hidden; }
+.dl-lockup { --art: url("lockup.svg"); width: 132px; height: 92px; }

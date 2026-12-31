@@ -1,0 +1,99 @@
+{
+  "id": "v1",
+  "createdAt": "2026-12-28T02:00:00.000Z",
+  "createdBy": "Pimmada Thongsuk",
+  "basedOn": null,
+  "why": "รุ่นแรก",
+  "formatVersion": 2,
+  "schemaVersion": 1,
+  "config": {
+    "prompt": "",
+    "banned": [],
+    "maxLength": 2000,
+    "aiCheck": false,
+    "aiRule": "",
+    "model": "claude-sonnet-5-6",
+    "effort": "low"
+  },
+  "notes": {},
+  "flow": {
+    "name": "ชุดภาพประกอบ",
+    "about": "ทำภาพห้าภาพเป็นชุด ขนาดเท่ากัน เว้นที่ว่างไว้วางข้อความ ภาพที่ผิดกฎออกไปไม่ได้",
+    "steps": [
+      {
+        "id": "make",
+        "name": "วาดภาพชุด",
+        "kind": "local-script",
+        "script": "make"
+      },
+      {
+        "id": "look",
+        "name": "ทำภาพไว้ดู",
+        "kind": "local-script",
+        "script": "look"
+      },
+      {
+        "id": "check",
+        "name": "ตรวจกฎทุกภาพ",
+        "kind": "local-script",
+        "script": "check"
+      },
+      {
+        "id": "approve",
+        "name": "ดูทั้งชุด",
+        "kind": "gate",
+        "orders": "ดูทีละภาพว่าใช้ได้ไหม ภาพไหนไม่ผ่าน ทำใหม่เฉพาะภาพนั้นได้",
+        "look": "แจกันใบเดิมทุกภาพ",
+        "to": {
+          "who": "sender"
+        }
+      }
+    ]
+  },
+  "form": {
+    "schema": 1,
+    "fields": [
+      {
+        "id": "glaze",
+        "name": "สีเคลือบ",
+        "kind": "choice",
+        "must": true,
+        "options": [
+          [
+            "white",
+            "ขาวครีม"
+          ],
+          [
+            "celadon",
+            "เขียวศิลาดล"
+          ],
+          [
+            "clay",
+            "ดินแดง"
+          ],
+          [
+            "indigo",
+            "น้ำเงินคราม"
+          ]
+        ]
+      },
+      {
+        "id": "side",
+        "name": "เว้นที่ว่างไว้วางข้อความ",
+        "kind": "choice",
+        "must": true,
+        "options": [
+          [
+            "left",
+            "ด้านซ้าย"
+          ],
+          [
+            "right",
+            "ด้านขวา"
+          ]
+        ]
+      }
+    ]
+  },
+  "print": "914ffdd27b945776"
+}

@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "cases": [
+    {
+      "id": "C-1",
+      "name": "ไดกิ้น",
+      "given": "FTKM12",
+      "expect": "600",
+      "off": null
+    }
+  ]
+}

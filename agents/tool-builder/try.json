@@ -1,0 +1,44 @@
+{
+ "hello": "เขียนโค้ดของเครื่องมือจากสเปก พร้อมการทดสอบของตัวเอง",
+ "look": "ดูว่าโค้ดทำตามสเปกเท่านั้น และการทดสอบครบทุกสิ่งที่ให้ออกมา",
+ "doing": "กำลังเขียนโค้ด",
+ "write": "เล่าว่างานต้องใช้เครื่องมือนี้ทำอะไร",
+ "says": "requirement",
+ "examples": [
+  {
+   "name": "นับคำ",
+   "text": "A teacher pastes a paragraph; the workflow needs the number of words and of sentences to decide whether it fits a slide."
+  },
+  {
+   "name": "ปัดราคา",
+   "text": "Prices from a supplier come with many decimals; the shop shows them rounded up to the next 0.25."
+  }
+ ],
+ "fields": [
+  {
+   "id": "requirement",
+   "name": "ความต้องการของงาน",
+   "kind": "long",
+   "must": true,
+   "example": ""
+  },
+  {
+   "id": "spec",
+   "name": "สเปกของเครื่องมือ (JSON)",
+   "kind": "long",
+   "must": true,
+   "help": "touchstone.tool/1 ไม่มีโค้ด",
+   "example": "{\n \"form\": \"touchstone.tool/1\",\n \"version\": 1,\n \"language\": \"python\",\n \"runtime\": \"3.12.8\",\n \"programs\": [],\n \"packages\": [],\n \"limits\": {\n  \"seconds\": 60,\n  \"memoryMb\": 512,\n  \"outMb\": 256\n },\n \"tests\": [],\n \"id\": \"word-count\",\n \"name\": \"Count words\",\n \"purpose\": \"Count the words and the sentences of a text. Words are split on spaces; a sentence ends with . ! or ?.\",\n \"inputs\": [\n  {\n   \"id\": \"text\",\n   \"name\": \"Text\",\n   \"about\": \"any text\",\n   \"must\": true,\n   \"kind\": \"text\"\n  }\n ],\n \"outputs\": [\n  {\n   \"id\": \"words\",\n   \"name\": \"Words\",\n   \"about\": \"\",\n   \"kind\": \"number\"\n  },\n  {\n   \"id\": \"sentences\",\n   \"name\": \"Sentences\",\n   \"about\": \"\",\n   \"kind\": \"number\"\n  }\n ]\n}"
+  }
+ ],
+ "ends": [
+  [
+   "written",
+   "เขียนโค้ดแล้ว"
+  ],
+  [
+   "wrong",
+   "ตอบไม่ครบตามแบบ"
+  ]
+ ]
+}

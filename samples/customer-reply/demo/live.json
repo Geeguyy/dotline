@@ -1,0 +1,265 @@
+{
+  "formatVersion": 1,
+  "LOOKS": {
+    "wait": {
+      "name": "รอคิว",
+      "means": "ตัวรันทำทีละงาน งานที่รอบอกว่ามีกี่งานก่อนหน้า",
+      "jobs": [
+        {
+          "id": "ตัวอย่าง 1",
+          "state": "running",
+          "attempts": 0,
+          "queuePosition": null,
+          "version": "v2",
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": null,
+          "stopped": false,
+          "answered": [],
+          "runMode": "api",
+          "modelSet": "โมเดลสมมติ",
+          "queuedAt": "2026-01-05T08:59:20.000Z",
+          "startedAt": "2026-01-05T08:59:42.000Z",
+          "endedAt": null,
+          "lastAt": "2026-01-05T08:59:51.000Z"
+        },
+        {
+          "id": "ตัวอย่าง 2",
+          "state": "queued",
+          "attempts": 0,
+          "queuePosition": 2,
+          "version": null,
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": null,
+          "stopped": false,
+          "answered": [],
+          "runMode": null,
+          "modelSet": null,
+          "queuedAt": "2026-01-05T08:59:20.000Z",
+          "startedAt": null,
+          "endedAt": null,
+          "lastAt": "2026-01-05T08:59:35.000Z"
+        },
+        {
+          "id": "ตัวอย่าง 3",
+          "state": "queued",
+          "attempts": 0,
+          "queuePosition": 3,
+          "version": null,
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": null,
+          "stopped": false,
+          "answered": [],
+          "runMode": null,
+          "modelSet": null,
+          "queuedAt": "2026-01-05T08:59:20.000Z",
+          "startedAt": null,
+          "endedAt": null,
+          "lastAt": "2026-01-05T08:59:35.000Z"
+        }
+      ],
+      "stop": true
+    },
+    "paused": {
+      "name": "พักโปรเจกต์",
+      "means": "ผู้ดูแลพักโปรเจกต์ งานในคิวไม่หายและไม่เริ่ม งานที่เริ่มแล้วทำจนจบรอบ",
+      "jobs": [
+        {
+          "id": "ตัวอย่าง 2",
+          "state": "queued",
+          "attempts": 0,
+          "queuePosition": 1,
+          "version": null,
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": null,
+          "stopped": false,
+          "answered": [],
+          "runMode": null,
+          "modelSet": null,
+          "queuedAt": "2026-01-05T08:35:00.000Z",
+          "startedAt": null,
+          "endedAt": null,
+          "lastAt": "2026-01-05T08:35:00.000Z"
+        },
+        {
+          "id": "ตัวอย่าง 3",
+          "state": "queued",
+          "attempts": 0,
+          "queuePosition": 2,
+          "version": null,
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": null,
+          "stopped": false,
+          "answered": [],
+          "runMode": null,
+          "modelSet": null,
+          "queuedAt": "2026-01-05T08:38:00.000Z",
+          "startedAt": null,
+          "endedAt": null,
+          "lastAt": "2026-01-05T08:38:00.000Z"
+        }
+      ],
+      "paused": true
+    },
+    "offline": {
+      "name": "ออฟไลน์",
+      "means": "หน้านี้ติดต่อเซิร์ฟเวอร์ไม่ได้ ภาพสุดท้ายยังอยู่เป็นสีจาง และไม่มีใครบอกได้ว่างานยังเดินอยู่ไหม",
+      "jobs": [
+        {
+          "id": "ตัวอย่าง 1",
+          "state": "running",
+          "attempts": 0,
+          "queuePosition": null,
+          "version": "v2",
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": null,
+          "stopped": false,
+          "answered": [],
+          "runMode": "api",
+          "modelSet": "โมเดลสมมติ",
+          "queuedAt": "2026-01-05T08:59:20.000Z",
+          "startedAt": "2026-01-05T08:59:42.000Z",
+          "endedAt": null,
+          "lastAt": "2026-01-05T08:59:51.000Z"
+        },
+        {
+          "id": "ตัวอย่าง 2",
+          "state": "queued",
+          "attempts": 0,
+          "queuePosition": 2,
+          "version": null,
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": null,
+          "stopped": false,
+          "answered": [],
+          "runMode": null,
+          "modelSet": null,
+          "queuedAt": "2026-01-05T08:59:20.000Z",
+          "startedAt": null,
+          "endedAt": null,
+          "lastAt": "2026-01-05T08:59:35.000Z"
+        }
+      ],
+      "stale": true
+    },
+    "again": {
+      "name": "ลองซ้ำ",
+      "means": "AI ไม่ตอบหรือเซิร์ฟเวอร์ของ AI เต็ม แอปลองใหม่เอง ครบแล้วยังไม่ได้จึงพักไว้ให้คนกดลองใหม่",
+      "jobs": [
+        {
+          "id": "ตัวอย่าง 1",
+          "state": "running",
+          "attempts": 1,
+          "queuePosition": null,
+          "version": "v2",
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": null,
+          "stopped": false,
+          "answered": [],
+          "runMode": "api",
+          "modelSet": "โมเดลสมมติ",
+          "queuedAt": "2026-01-05T08:56:50.000Z",
+          "startedAt": "2026-01-05T08:59:42.000Z",
+          "endedAt": null,
+          "lastAt": "2026-01-05T08:59:51.000Z"
+        },
+        {
+          "id": "ตัวอย่าง 4",
+          "state": "held",
+          "attempts": 3,
+          "queuePosition": null,
+          "version": "v2",
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": "AI ไม่ตอบครบทุกครั้งที่ลอง",
+          "stopped": true,
+          "answered": [],
+          "runMode": "api",
+          "modelSet": "โมเดลสมมติ",
+          "queuedAt": "2026-01-05T08:59:20.000Z",
+          "startedAt": "2026-01-05T08:56:58.000Z",
+          "endedAt": "2026-01-05T08:59:00.000Z",
+          "lastAt": "2026-01-05T08:59:00.000Z"
+        }
+      ]
+    },
+    "stopped": {
+      "name": "ถูกหยุด",
+      "means": "คนสั่งหยุดพร้อมเหตุผล ขั้นที่ทำอยู่จบก่อนแล้วงานจึงหยุด ไม่มีร่างครึ่งเดียว และไม่มีอะไรถูกส่งหาลูกค้า",
+      "jobs": [
+        {
+          "id": "ตัวอย่าง 1",
+          "state": "running",
+          "attempts": 0,
+          "queuePosition": null,
+          "version": "v2",
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": null,
+          "stopped": false,
+          "answered": [],
+          "runMode": "api",
+          "modelSet": "โมเดลสมมติ",
+          "queuedAt": "2026-01-05T08:59:20.000Z",
+          "startedAt": "2026-01-05T08:59:42.000Z",
+          "endedAt": null,
+          "lastAt": "2026-01-05T08:59:51.000Z"
+        },
+        {
+          "id": "ตัวอย่าง 5",
+          "state": "stopped",
+          "attempts": 0,
+          "queuePosition": null,
+          "version": "v2",
+          "step": "AI ร่าง",
+          "stepId": null,
+          "round": 1,
+          "error": null,
+          "stopped": false,
+          "answered": [
+            "สมมติ|โมเดลสมมติ"
+          ],
+          "runMode": "api",
+          "modelSet": "โมเดลสมมติ",
+          "queuedAt": "2026-01-05T08:59:20.000Z",
+          "startedAt": "2026-01-05T08:57:30.000Z",
+          "endedAt": "2026-01-05T08:58:00.000Z",
+          "lastAt": "2026-01-05T08:58:00.000Z"
+        }
+      ],
+      "words": {
+        "ตัวอย่าง 1": [
+          [
+            "กำลังหยุด",
+            "wait"
+          ],
+          "รอขั้นที่ทำอยู่จบก่อน"
+        ],
+        "ตัวอย่าง 5": [
+          [
+            "ถูกหยุดโดยคน",
+            "neutral"
+          ],
+          "เหตุผล: ลูกค้าแจ้งว่าไม่ต้องการแล้ว · ผู้สร้าง (สมมติ)"
+        ]
+      }
+    }
+  }
+}

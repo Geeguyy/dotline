@@ -1,0 +1,33 @@
+{
+ "formatVersion": 1,
+ "fields": [
+  {
+   "id": "name",
+   "name": "ชื่อสินค้า",
+   "kind": "text",
+   "must": true,
+   "max": 60
+  },
+  {
+   "id": "line",
+   "name": "ข้อความบนภาพ",
+   "kind": "text",
+   "must": true,
+   "max": 120
+  },
+  {
+   "id": "price",
+   "name": "ราคา (บาท)",
+   "kind": "number",
+   "must": false,
+   "min": 1
+  },
+  {
+   "id": "photo",
+   "name": "รูปสินค้า",
+   "kind": "file",
+   "accept": "image",
+   "must": false
+  }
+ ]
+}

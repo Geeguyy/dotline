@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "tool",
+  "id": "mask-composite",
+  "version": 1,
+  "order": 12,
+  "name": "วางใบหน้าเดิมลงบนฉาก",
+  "what": "คัดลอกจุดในหน้ากากจากรูปเดิม ที่เหลือใช้ฉากหลัง",
+  "keeper": "Python Tool Builder เสนอ",
+  "at": "2026-12-24T14:32:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "proposed",
+  "reason": "เป็นข้อเสนอ ต้องลองเคสแล้วขออนุมัติ",
+  "needs": [
+    "image-size-check@2",
+    "env:restricted@1"
+  ],
+  "touches": [
+    "photo",
+    "files"
+  ],
+  "notes": [],
+  "spec": {
+    "method": "code",
+    "params": [],
+    "modules": [],
+    "environment": "env:restricted@1",
+    "limits": {
+      "cpu_seconds": 5,
+      "memory_mb": 256,
+      "wall_seconds": 10,
+      "output_mb": 20
+    },
+    "fixtures": [
+      {
+        "id": "f1",
+        "name": "ใบหน้าอยู่กลางภาพ",
+        "kind": "positive",
+        "given": "รูปคน mask และฉาก ขนาดเท่ากัน",
+        "expected": "ในหน้ากากเหมือนรูปเดิมทุกจุด",
+        "ok": {
+          "1": true,
+          "2": true
+        }
+      },
+      {
+        "id": "f2",
+        "name": "ใบหน้าชิดขอบภาพ",
+        "kind": "boundary",
+        "given": "หน้ากากแตะขอบซ้าย",
+        "expected": "ในหน้ากากเหมือนรูปเดิมทุกจุด",
+        "ok": {
+          "1": true,
+          "2": true
+        }
+      },
+      {
+        "id": "f3",
+        "name": "ขอบนุ่มของเส้นผม",
+        "kind": "boundary",
+        "given": "หน้ากากที่ขอบเป็นสีเทา",
+        "expected": "จุดที่หน้ากากเต็มต้องเหมือนรูปเดิมทุกจุด",
+        "ok": {
+          "1": false,
+          "2": true
+        }
+      },
+      {
+        "id": "f4",
+        "name": "หน้ากากคนละขนาดกับรูป",
+        "kind": "negative",
+        "given": "หน้ากากเล็กกว่ารูป",
+        "expected": "ไม่ทำ และบอกว่าขนาดไม่ตรง",
+        "ok": {
+          "1": true,
+          "2": true
+        }
+      },
+      {
+        "id": "f5",
+        "name": "หน้ากากว่าง",
+        "kind": "negative",
+        "given": "หน้ากากที่ไม่มีส่วนที่ต้องเก็บ",
+        "expected": "ไม่ทำ และบอกว่าไม่มีส่วนที่ต้องเก็บ",
+        "ok": {
+          "1": true,
+          "2": true
+        }
+      }
+    ],
+    "source": null,
+    "purpose": "ใบหน้าในแบนเนอร์ต้องเป็นใบหน้าเดิม ให้ AI วาดใหม่ทั้งภาพรับประกันไม่ได้ โค้ดคัดลอกจุดเดิมรับประกันได้",
+    "inputs": [
+      {
+        "name": "photo",
+        "type": "รูป",
+        "about": "รูปเดิม",
+        "must": true
+      },
+      {
+        "name": "mask",
+        "type": "mask",
+        "about": "ขาว = ต้องเก็บไว้เหมือนเดิม",
+        "must": true
+      },
+      {
+        "name": "backdrop",
+        "type": "รูป",
+        "about": "ฉากหลัง",
+        "must": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "picture",
+        "type": "รูป",
+        "about": "ภาพที่วางแล้ว",
+        "must": true
+      }
+    ]
+  }
+}

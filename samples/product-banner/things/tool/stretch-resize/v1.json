@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "tool",
+  "id": "stretch-resize",
+  "version": 1,
+  "order": 15,
+  "name": "ย่อรูปให้เต็มกรอบ",
+  "what": "ยืดรูปให้พอดีกรอบ",
+  "keeper": "ทีมสร้าง",
+  "at": "2026-12-05T10:00:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "deprecated",
+  "reason": "ยืดรูปแล้วใบหน้าเสียสัดส่วน",
+  "instead": "image-size-check@2",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "method": "code",
+    "params": [],
+    "modules": [],
+    "environment": "env:restricted@1",
+    "limits": {
+      "cpu_seconds": 5,
+      "memory_mb": 256,
+      "wall_seconds": 10,
+      "output_mb": 20
+    },
+    "fixtures": [],
+    "source": null,
+    "purpose": "ให้รูปทุกใบขนาดเท่ากัน",
+    "inputs": [
+      {
+        "name": "photo",
+        "type": "รูป",
+        "about": "รูป",
+        "must": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "photo",
+        "type": "รูป",
+        "about": "รูปที่ยืดแล้ว",
+        "must": true
+      }
+    ]
+  }
+}

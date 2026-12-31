@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "app",
+  "id": "leave-app",
+  "version": 1,
+  "name": "คำถามวันลา",
+  "what": "ถามเรื่องวันลา ได้คำตอบตามระเบียบบริษัท",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-18T09:00:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "ability": "staff-leave",
+    "form": null,
+    "map": null,
+    "gives": "ข้อความ",
+    "reads": "คนที่ส่ง"
+  },
+  "use": {
+    "order": 4,
+    "line": "คำถาม → คำตอบตามระเบียบ",
+    "icon": "calendar",
+    "makes": "leave",
+    "person": "mali",
+    "tabs": {
+      "one": "#/preview/apps/leave",
+      "done": "#/preview/apps/leave-done",
+      "how": "#/preview/apps/leave-how"
+    },
+    "shown": {
+      "asked": "ลาพักร้อน ต้องบอกล่วงหน้ากี่วัน",
+      "answer": "อย่างน้อย 3 วันทำการ",
+      "source": "ระเบียบการลา ข้อ 2"
+    },
+    "does": [
+      "ตอบคำถามเรื่องวันลาตามระเบียบของบริษัท",
+      "บอกว่าแต่ละข้อมาจากระเบียบข้อไหน"
+    ],
+    "never": [
+      "ไม่ยื่นใบลาให้",
+      "ไม่รู้ว่าคุณเหลือวันลากี่วัน ถามฝ่ายบุคคล"
+    ],
+    "keeper": "ฝ่ายบุคคล (สมมติ)",
+    "form": {
+      "takes": [
+        [
+          "คำถามเรื่องวันลา",
+          "ต้องมี"
+        ]
+      ],
+      "gives": [
+        "คำตอบตามระเบียบ",
+        "ที่มาของคำตอบ"
+      ],
+      "schema": 2
+    },
+    "can": {
+      "name": "ตอบคำถามวันลา",
+      "about": "ถามเรื่องวันลา ได้คำตอบตามระเบียบบริษัท",
+      "ways": [
+        "app",
+        "claude"
+      ],
+      "version": "v1",
+      "table": true
+    }
+  }
+}

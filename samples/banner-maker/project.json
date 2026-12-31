@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "id": "banner-maker",
+  "name": "แบนเนอร์สามขนาด",
+  "about": "ใส่ข้อความครั้งเดียว ได้แบนเนอร์จัตุรัส แนวตั้ง และแนวนอน",
+  "order": 9,
+  "company": "home",
+  "owner": "builder2",
+  "members": {
+    "builder2": "builder",
+    "builder": "builder",
+    "marketing": "user",
+    "staff": "user"
+  },
+  "sample": {
+    "id": "banner-maker",
+    "version": 1
+  },
+  "workflow": "main"
+}

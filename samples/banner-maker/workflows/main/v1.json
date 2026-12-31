@@ -1,0 +1,105 @@
+{
+  "id": "v1",
+  "createdAt": "2026-12-28T02:00:00.000Z",
+  "createdBy": "Pimmada Thongsuk",
+  "basedOn": null,
+  "why": "รุ่นแรก",
+  "formatVersion": 2,
+  "schemaVersion": 1,
+  "config": {
+    "prompt": "",
+    "banned": [],
+    "maxLength": 2000,
+    "aiCheck": false,
+    "aiRule": "",
+    "model": "claude-sonnet-5-6",
+    "effort": "low"
+  },
+  "notes": {},
+  "flow": {
+    "name": "แบนเนอร์สามขนาด",
+    "about": "ใส่ข้อความครั้งเดียว ได้แบนเนอร์จัตุรัส แนวตั้ง และแนวนอน",
+    "steps": [
+      {
+        "id": "draw",
+        "name": "วาดแบนเนอร์",
+        "kind": "drawn",
+        "template": "banners",
+        "tone": "อุ่น",
+        "with": {
+          "photo": "field:photo",
+          "name": "field:name",
+          "line": "field:line",
+          "price": "field:price"
+        }
+      },
+      {
+        "id": "look",
+        "name": "ดูทุกภาพ",
+        "kind": "gate",
+        "orders": "ข้อความครบและอ่านออกทุกภาพไหม ภาพไหนไม่ผ่าน ทำใหม่เฉพาะภาพนั้นได้",
+        "to": {
+          "who": "sender"
+        }
+      }
+    ]
+  },
+  "form": {
+    "schema": 1,
+    "fields": [
+      {
+        "id": "name",
+        "name": "ชื่อสินค้า",
+        "kind": "text",
+        "must": true,
+        "max": 60
+      },
+      {
+        "id": "line",
+        "name": "ข้อความบนภาพ",
+        "kind": "text",
+        "must": true,
+        "max": 120
+      },
+      {
+        "id": "price",
+        "name": "ราคา (บาท)",
+        "kind": "number",
+        "must": false,
+        "min": 1
+      },
+      {
+        "id": "photo",
+        "name": "รูปสินค้า",
+        "kind": "file",
+        "must": false,
+        "accept": "image"
+      },
+      {
+        "id": "drawn-square",
+        "name": "สี่เหลี่ยมจัตุรัส",
+        "kind": "file",
+        "accept": "image",
+        "must": false,
+        "drawn": true
+      },
+      {
+        "id": "drawn-tall",
+        "name": "แนวตั้ง",
+        "kind": "file",
+        "accept": "image",
+        "must": false,
+        "drawn": true
+      },
+      {
+        "id": "drawn-wide",
+        "name": "แนวนอน",
+        "kind": "file",
+        "accept": "image",
+        "must": false,
+        "drawn": true
+      }
+    ]
+  },
+  "print": "6ca7a1164dc9cf8b"
+}

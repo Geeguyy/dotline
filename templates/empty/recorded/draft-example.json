@@ -1,0 +1,14 @@
+{
+  "purpose": "draft",
+  "key": "example",
+  "keyText": "คำตอบตัวอย่างของแม่แบบ",
+  "isDefault": true,
+  "answer": {
+    "answer": "สวัสดีค่ะ ได้รับข้อความแล้ว ทีมงานจะตรวจสอบและตอบกลับภายใน 1 วันทำการค่ะ"
+  },
+  "tokensIn": 0,
+  "tokensOut": 0,
+  "model": "ตัวอย่างจากแม่แบบ",
+  "effort": "low",
+  "recordedAt": "2026-12-22T00:00:00.000Z"
+}

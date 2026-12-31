@@ -1,0 +1,21 @@
+{
+  "formatVersion": 1,
+  "kind": "source",
+  "id": "note-e0d18278ff",
+  "version": 1,
+  "name": "ที่จอดรถ",
+  "what": "",
+  "at": "2026-12-28T03:00:29.761Z",
+  "by": "Pimmada Thongsuk",
+  "why": "",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [
+    "ที่จอดรถ"
+  ],
+  "spec": {
+    "print": "c99b81a8b7c9dbb0",
+    "text": "---\nที่มา: ประกาศฝ่ายอาคาร\n---\n\n- **ชั้น B1:** จอดได้ 7:00 ถึง 20:00\n"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "kind": "skill",
+  "id": "my-skill",
+  "version": 1,
+  "name": "บอกที่มา",
+  "what": "",
+  "keeper": "Pimmada Thongsuk",
+  "needs": [],
+  "notes": [],
+  "touches": [],
+  "spec": {
+    "text": "Name the note the answer comes from."
+  },
+  "parent": null,
+  "at": "2026-12-28T03:00:31.615Z",
+  "why": "เริ่ม",
+  "by": "Pimmada Thongsuk"
+}

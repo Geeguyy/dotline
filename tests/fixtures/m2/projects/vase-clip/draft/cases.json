@@ -1,0 +1,38 @@
+{
+  "formatVersion": 1,
+  "cases": [
+    {
+      "id": "c1",
+      "name": "ค่าปกติไปถึงทุกสคริปต์",
+      "given": "celadon",
+      "input": {
+        "glaze": "celadon",
+        "seconds": "3"
+      },
+      "expect": "36 เฟรม",
+      "want": "pass"
+    },
+    {
+      "id": "c2",
+      "name": "สั้นสุด สีคราม",
+      "given": "indigo",
+      "input": {
+        "glaze": "indigo",
+        "seconds": "2"
+      },
+      "expect": "ต่อเป็นคลิปเดียว",
+      "want": "pass"
+    },
+    {
+      "id": "c3",
+      "name": "สีที่ไม่ใช่ค่าจากฟอร์มไม่ถึงสคริปต์",
+      "given": "สีแดง",
+      "input": {
+        "glaze": "สีแดง; ls",
+        "seconds": "3"
+      },
+      "expect": "",
+      "want": "reject"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+ "formatVersion": 1,
+ "fields": [
+  {
+   "id": "name",
+   "name": "ชื่อสินค้า",
+   "kind": "text",
+   "must": true,
+   "max": 60
+  },
+  {
+   "id": "price",
+   "name": "ราคา (บาท)",
+   "kind": "number",
+   "must": true,
+   "min": 1
+  },
+  {
+   "id": "points",
+   "name": "จุดเด่นไม่เกิน 3 ข้อ",
+   "kind": "long",
+   "must": false,
+   "max": 200,
+   "help": "หนึ่งบรรทัดต่อหนึ่งข้อ"
+  },
+  {
+   "id": "photo",
+   "name": "รูปสินค้า",
+   "kind": "file",
+   "accept": "image",
+   "must": false
+  }
+ ]
+}

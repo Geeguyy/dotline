@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "tool",
+  "id": "image-size-check",
+  "version": 1,
+  "order": 10,
+  "name": "ตรวจขนาดรูป",
+  "what": "ดูว่าด้านสั้นไม่ต่ำกว่าที่ขอ",
+  "keeper": "ทีมสร้าง",
+  "at": "2026-12-10T10:00:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "deprecated",
+  "reason": "ไม่ดูชนิดของไฟล์ รูปที่เปิดไม่ได้ก็ผ่าน",
+  "instead": "image-size-check@2",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "method": "code",
+    "params": [],
+    "modules": [],
+    "environment": "env:restricted@1",
+    "limits": {
+      "cpu_seconds": 5,
+      "memory_mb": 256,
+      "wall_seconds": 10,
+      "output_mb": 20
+    },
+    "fixtures": [],
+    "source": null,
+    "purpose": "รูปเล็กเกินไปขยายแล้วไม่ชัด",
+    "inputs": [
+      {
+        "name": "photo",
+        "type": "รูป",
+        "about": "รูปที่ตรวจ",
+        "must": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "ok",
+        "type": "ใช่หรือไม่ใช่",
+        "about": "ผ่านหรือไม่",
+        "must": true
+      }
+    ]
+  }
+}

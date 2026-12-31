@@ -1,0 +1,35 @@
+{
+  "format": "touchstone.agent/1",
+  "kind": "subagent",
+  "agent": "asker",
+  "name": "คนถาม",
+  "what": "อ่านงานที่เล่า แล้วถามเฉพาะที่จำเป็น",
+  "version": 1,
+  "slots": {
+    "ask": 1
+  },
+  "model": "claude-sonnet-5-6",
+  "effort": "low",
+  "limits": {
+    "seconds": 60
+  },
+  "changed": "รุ่นแรก",
+  "evidence": {
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "dev": {
+      "passed": 6,
+      "of": 8
+    },
+    "real": true,
+    "by": "Agent Lab (ตัวอย่าง)",
+    "at": "2026-12-28"
+  },
+  "files": [
+    {
+      "path": "orders.md",
+      "sha256": "f3a790b28e6ea94fd49a4fd949a3fd72d5b20ce34ab9fe7c0ff9415e476a0cc2",
+      "text": "## part: system\nYou read a brief and say whether it is enough to draft a small workflow. Fill in the form. Ask at most three short questions, only what cannot be chosen sensibly. Name every must-have with the words of the brief it comes from.\n"
+    }
+  ]
+}

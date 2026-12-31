@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "name": "ถามเรื่องวันลา",
+  "about": "ตอบพนักงานเรื่องวันลา",
+  "order": 50,
+  "company": "home",
+  "owner": "builder2",
+  "members": {
+    "builder2": "builder"
+  },
+  "workflow": "main"
+}

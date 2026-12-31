@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "id": "vase-clip",
+  "name": "คลิปแจกันหมุน",
+  "about": "เลือกสีเคลือบ แล้วเครื่องนี้ทำคลิปแจกันสามช็อตให้ ดูทีละช็อตก่อนต่อเป็นคลิปเดียว",
+  "order": 6,
+  "owner": "builder2",
+  "members": {
+    "builder2": "builder",
+    "builder": "builder",
+    "marketing": "user",
+    "staff": "user"
+  },
+  "sample": {
+    "id": "vase-clip",
+    "version": 1
+  },
+  "workflow": "main"
+}

@@ -1,0 +1,8 @@
+{
+  "formatVersion": 1,
+  "fields": [
+    { "id": "lesson", "name": "เสียงบทเรียน", "kind": "file", "accept": "sound", "must": true, "help": "wav หรือ mp3" },
+    { "id": "words", "name": "คำพูดและเวลา", "kind": "long", "must": true, "max": 20000, "help": "บรรทัดละหนึ่งช่วง เวลาเป็นวินาที เช่น 12.40–15.20 วันนี้เราจะเรียนเรื่องสี" },
+    { "id": "keep", "name": "ช่วงที่ห้ามตัด", "kind": "long", "must": false, "max": 2000, "help": "บรรทัดละหนึ่งช่วง เช่น 41.00–47.00 เวลาให้ฝึก" }
+  ]
+}

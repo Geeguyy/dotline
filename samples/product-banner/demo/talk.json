@@ -1,0 +1,41 @@
+{
+  "formatVersion": 1,
+  "TALK": [
+    {
+      "said": "I want an agent that helps make product banners, but the face in the photo must never change.",
+      "answer": "Let the agent draw the background only. Code copies the face from the original photo, so it stays the same.",
+      "change": {
+        "role": "Draw the background of a banner",
+        "instructions": "Write one background as an SVG, in the tone and the size you are given.\nLeave room for the person and the product. Never draw a person, a face or a hand.\nReturn the scene only, with no text in it."
+      }
+    },
+    {
+      "said": "Use the colours of our brand guide too.",
+      "answer": "I add the skill for banner backgrounds, and let it read version 3 of the brand guide.",
+      "change": {
+        "skills": [
+          "backdrop@1"
+        ],
+        "sources": [
+          "source:brand-guide@3"
+        ]
+      }
+    },
+    {
+      "said": "Let it check the size of a picture, but it must not look up customer data.",
+      "answer": "It may use the tool that checks a picture's size. The CRM connector is not allowed.",
+      "change": {
+        "tools": [
+          {
+            "ref": "image-size-check@2",
+            "permission": "allow"
+          },
+          {
+            "ref": "connector:crm-lookup@1",
+            "permission": "deny"
+          }
+        ]
+      }
+    }
+  ]
+}

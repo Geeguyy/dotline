@@ -1,0 +1,126 @@
+{
+  "id": "v1",
+  "createdAt": "2026-12-27T23:09:25.088Z",
+  "createdBy": "Pimmada Thongsuk",
+  "basedOn": null,
+  "why": "รุ่นแรก",
+  "formatVersion": 2,
+  "schemaVersion": 1,
+  "config": {
+    "prompt": "",
+    "banned": [],
+    "maxLength": 2000,
+    "aiCheck": false,
+    "aiRule": "",
+    "model": "claude-sonnet-5-6",
+    "effort": "low"
+  },
+  "notes": {},
+  "flow": {
+    "name": "ตัดเสียงบทเรียน",
+    "about": "ส่งเสียงบทเรียนกับคำพูดและเวลา AI เสนอช่วงที่น่าตัด คุณตอบทีละช่วง แล้วเครื่องนี้ตัดให้ฟัง",
+    "steps": [
+      {
+        "id": "propose",
+        "name": "เสนอช่วงที่น่าตัด",
+        "kind": "ai",
+        "orders": "You help to cut a recorded lesson. The first text in <input> has one line for each thing that was said: start and end in seconds, then the words. The second, when there is one, has the spans nobody may cut.\nPropose what to take out:\n- a first try that is said again, whole and right, just after it: take out the first try and the wait up to the second. Compare the two; when the second lacks a fact the first has, do not propose it.\n- a noise such as a cough.\n- a wait of more than 1.5 seconds between two lines that serves nobody: leave 0.3 seconds of it on each side.\nLeave alone every span that may not be cut, and every wait in which the learner is to repeat, think or practise.\nWhen the same words may be said twice on purpose, propose the line but give it the kind ไม่แน่ใจ.\nAnswer with one line for each cut, in the order of time, and nothing else: start–end · kind · why, in a few words. Times in seconds with two decimals. The kind is one of พูดซ้ำ, เสียงรบกวน, เว้นนาน, ไม่แน่ใจ.",
+        "onFail": {
+          "do": "person",
+          "to": {
+            "who": "sender"
+          }
+        }
+      },
+      {
+        "id": "times",
+        "name": "เวลามีจริงและไม่ทับช่วงห้ามตัด",
+        "kind": "check",
+        "rules": [
+          {
+            "rule": "timed-rows",
+            "within": "words",
+            "apart": "keep"
+          }
+        ],
+        "onFail": {
+          "do": "person",
+          "to": {
+            "who": "sender"
+          }
+        }
+      },
+      {
+        "id": "choose",
+        "name": "ตอบทีละช่วง",
+        "kind": "gate",
+        "orders": "ตัดช่วงนี้ไหม แถวที่เขียนว่าไม่แน่ใจ ฟังต้นฉบับก่อนตอบ ถ้าจะเลื่อนเวลาให้กดแก้",
+        "list": true,
+        "to": {
+          "who": "sender"
+        }
+      },
+      {
+        "id": "again",
+        "name": "ดูเวลาอีกครั้งหลังคนตอบ",
+        "kind": "check",
+        "rules": [
+          {
+            "rule": "timed-rows",
+            "within": "words",
+            "apart": "keep"
+          }
+        ],
+        "onFail": {
+          "do": "stop"
+        }
+      },
+      {
+        "id": "cut",
+        "name": "ตัดและตรวจเสียง",
+        "kind": "local-script",
+        "script": "cut"
+      },
+      {
+        "id": "listen",
+        "name": "ฟังทั้งไฟล์",
+        "kind": "gate",
+        "orders": "ฟังตั้งแต่ต้นจนจบหนึ่งรอบ เนื้อหายังครบไหม รอยต่อสะดุดไหม และเวลาให้ฝึกยังยาวเท่าเดิมไหม",
+        "to": {
+          "who": "sender"
+        }
+      }
+    ],
+    "mark": "ฟังแล้วโดย {by}"
+  },
+  "form": {
+    "schema": 1,
+    "fields": [
+      {
+        "id": "lesson",
+        "name": "เสียงบทเรียน",
+        "kind": "file",
+        "must": true,
+        "accept": "sound",
+        "help": "wav หรือ mp3"
+      },
+      {
+        "id": "words",
+        "name": "คำพูดและเวลา",
+        "kind": "long",
+        "must": true,
+        "help": "บรรทัดละหนึ่งช่วง เวลาเป็นวินาที เช่น 12.40–15.20 วันนี้เราจะเรียนเรื่องสี",
+        "max": 20000
+      },
+      {
+        "id": "keep",
+        "name": "ช่วงที่ห้ามตัด",
+        "kind": "long",
+        "must": false,
+        "help": "บรรทัดละหนึ่งช่วง เช่น 41.00–47.00 เวลาให้ฝึก",
+        "max": 2000
+      }
+    ]
+  },
+  "print": "f2eea9a06c5e8228"
+}

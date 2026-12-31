@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "kind": "release",
+  "id": "reply",
+  "version": 3,
+  "order": 27,
+  "name": "ตอบลูกค้าตามนโยบาย",
+  "what": "ร่างถัดไป",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-22T12:33:00+07:00",
+  "why": "ลูกค้าต้องตอบหลายรอบเพราะร่างจากข้อมูลไม่ครบ",
+  "state": "draft",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "ability": "customer-reply",
+    "model": "Claude Opus 5.6 · effort กลาง",
+    "form": 1,
+    "before": "release:reply@2",
+    "channels": {
+      "app": true,
+      "claude": true,
+      "skill": true
+    },
+    "pins": {
+      "flow": "flow:reply@3",
+      "team": null,
+      "agents": [],
+      "skills": [
+        "policy@3",
+        "tone@2",
+        "judge@2",
+        "askback@1",
+        "risk@1"
+      ],
+      "tools": [
+        "banned@2",
+        "length@1",
+        "order@1"
+      ],
+      "harness": "loop@2",
+      "sources": [],
+      "app": "app:reply-app@2",
+      "env": null,
+      "suite": null
+    },
+    "risk": {
+      "level": "normal",
+      "why": []
+    },
+    "evidence": null
+  }
+}

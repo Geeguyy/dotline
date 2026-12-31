@@ -1,0 +1,694 @@
+{
+  "formatVersion": 1,
+  "GOODS": [
+    "แจกัน",
+    "หมอนอิง",
+    "โคมไฟ",
+    "เก้าอี้",
+    "กรอบรูป",
+    "พรม",
+    "เชิงเทียน",
+    "ชั้นวาง"
+  ],
+  "COLOURS": [
+    "ขาว",
+    "ทราย",
+    "ฟ้าหม่น",
+    "ดินเผา",
+    "เขียวขี้ม้า"
+  ],
+  "LONG_TEXT": "ลด 20% ทุกชิ้นในชุดเชิงเทียนดินเผา เฉพาะสมาชิกร้านที่สั่งภายในสิ้นเดือนนี้เท่านั้น",
+  "BANNER_ROWS": [
+    {
+      "product": "แจกัน สีขาว",
+      "photo": {
+        "name": "row-1.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 10% ถึงสิ้นเดือน",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "หมอนอิง สีขาว",
+      "photo": {
+        "name": "row-2.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ของใหม่เข้าแล้ว",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "โคมไฟ สีขาว",
+      "photo": {
+        "name": "row-3.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "เก้าอี้ สีขาว",
+      "photo": {
+        "name": "row-4.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "สีใหม่ มีจำนวนจำกัด",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "กรอบรูป สีขาว",
+      "photo": {
+        "name": "row-5.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 10% ถึงสิ้นเดือน",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "พรม สีขาว",
+      "photo": {
+        "name": "row-6.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ของใหม่เข้าแล้ว",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "",
+      "photo": {
+        "name": "row-7.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "ชั้นวาง สีขาว",
+      "photo": {
+        "name": "row-8.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "สีใหม่ มีจำนวนจำกัด",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "แจกัน สีทราย",
+      "photo": {
+        "name": "row-9.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 10% ถึงสิ้นเดือน",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "หมอนอิง สีทราย",
+      "photo": {
+        "name": "row-10.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ของใหม่เข้าแล้ว",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "โคมไฟ สีทราย",
+      "photo": {
+        "name": "row-11.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "เก้าอี้ สีทราย",
+      "photo": {
+        "name": "row-12.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": false
+      },
+      "promo": "สีใหม่ มีจำนวนจำกัด",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "กรอบรูป สีทราย",
+      "photo": {
+        "name": "row-13.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 10% ถึงสิ้นเดือน",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "พรม สีทราย",
+      "photo": {
+        "name": "row-14.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ของใหม่เข้าแล้ว",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "เชิงเทียน สีทราย",
+      "photo": {
+        "name": "row-15.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "ชั้นวาง สีทราย",
+      "photo": {
+        "name": "row-16.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "สีใหม่ มีจำนวนจำกัด",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "แจกัน สีฟ้าหม่น",
+      "photo": {
+        "name": "row-17.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 10% ถึงสิ้นเดือน",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "หมอนอิง สีฟ้าหม่น",
+      "photo": {
+        "name": "row-18.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ของใหม่เข้าแล้ว",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "โคมไฟ สีฟ้าหม่น",
+      "photo": {
+        "name": "row-19.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "เก้าอี้ สีฟ้าหม่น",
+      "photo": {
+        "name": "row-20.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "สีใหม่ มีจำนวนจำกัด",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "กรอบรูป สีฟ้าหม่น",
+      "photo": {
+        "name": "row-21.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 10% ถึงสิ้นเดือน",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "พรม สีฟ้าหม่น",
+      "photo": {
+        "name": "row-22.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ของใหม่เข้าแล้ว",
+      "scene": "sand",
+      "ratio": "3:2",
+      "count": 1
+    },
+    {
+      "product": "เชิงเทียน สีฟ้าหม่น",
+      "photo": {
+        "name": "row-23.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "ชั้นวาง สีฟ้าหม่น",
+      "photo": {
+        "name": "row-24.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "สีใหม่ มีจำนวนจำกัด",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "แจกัน สีดินเผา",
+      "photo": {
+        "name": "row-25.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 10% ถึงสิ้นเดือน",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "หมอนอิง สีดินเผา",
+      "photo": {
+        "name": "row-26.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ของใหม่เข้าแล้ว",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "โคมไฟ สีดินเผา",
+      "photo": {
+        "name": "row-27.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "เก้าอี้ สีดินเผา",
+      "photo": {
+        "name": "row-28.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "สีใหม่ มีจำนวนจำกัด",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "กรอบรูป สีดินเผา",
+      "photo": {
+        "name": "row-29.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 10% ถึงสิ้นเดือน",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "พรม สีดินเผา",
+      "photo": {
+        "name": "row-30.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ของใหม่เข้าแล้ว",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "เชิงเทียน สีดินเผา",
+      "photo": {
+        "name": "row-31.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 20% ทุกชิ้นในชุดเชิงเทียนดินเผา เฉพาะสมาชิกร้านที่สั่งภายในสิ้นเดือนนี้เท่านั้น",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "ชั้นวาง สีดินเผา",
+      "photo": {
+        "name": "row-32.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "สีใหม่ มีจำนวนจำกัด",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "แจกัน สีเขียวขี้ม้า",
+      "photo": {
+        "name": "row-33.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 10% ถึงสิ้นเดือน",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "หมอนอิง สีเขียวขี้ม้า",
+      "photo": {
+        "name": "row-34.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ของใหม่เข้าแล้ว",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "โคมไฟ สีเขียวขี้ม้า",
+      "photo": {
+        "name": "row-35.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "เก้าอี้ สีเขียวขี้ม้า",
+      "photo": {
+        "name": "row-36.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "สีใหม่ มีจำนวนจำกัด",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "กรอบรูป สีเขียวขี้ม้า",
+      "photo": {
+        "name": "row-37.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ลด 10% ถึงสิ้นเดือน",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    },
+    {
+      "product": "พรม สีเขียวขี้ม้า",
+      "photo": {
+        "name": "row-38.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ของใหม่เข้าแล้ว",
+      "scene": "blue",
+      "ratio": "4:5",
+      "count": 1
+    },
+    {
+      "product": "เชิงเทียน สีเขียวขี้ม้า",
+      "photo": {
+        "name": "row-39.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "ซื้อ 2 ชิ้น ส่งฟรี",
+      "scene": "clay",
+      "ratio": "16:9",
+      "count": 1
+    },
+    {
+      "product": "ชั้นวาง สีเขียวขี้ม้า",
+      "photo": {
+        "name": "row-40.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      },
+      "promo": "สีใหม่ มีจำนวนจำกัด",
+      "scene": "sand",
+      "ratio": "1:1",
+      "count": 1
+    }
+  ],
+  "REPAIRS": {
+    "12": {
+      "photo": {
+        "name": "row-12-new.png",
+        "type": "image/png",
+        "bytes": 2516582.4,
+        "width": 1600,
+        "height": 2000,
+        "clear": true
+      }
+    },
+    "31": {
+      "promo": "ลด 20% ชุดเชิงเทียนดินเผา สำหรับสมาชิก ถึงสิ้นเดือน"
+    }
+  },
+  "REFUSED": {
+    "row": 19,
+    "why": "สีฉากกลืนกับสินค้า"
+  },
+  "ONE_BANNER": {
+    "product": "แจกัน สีทราย",
+    "photo": {
+      "name": "yok-vase.png",
+      "type": "image/png",
+      "bytes": 2516582.4,
+      "width": 1600,
+      "height": 2000,
+      "clear": true
+    },
+    "promo": "ลด 10% ถึงสิ้นเดือน",
+    "scene": "sand",
+    "ratio": "4:5",
+    "count": 1
+  },
+  "SQUARE_BANNER": {
+    "product": "เชิงเทียน สีดินเผา",
+    "photo": {
+      "name": "yok-candle.png",
+      "type": "image/png",
+      "bytes": 2516582.4,
+      "width": 1600,
+      "height": 2000,
+      "clear": true
+    },
+    "promo": "ลด 20% ทุกชิ้นในชุดเชิงเทียนดินเผา เฉพาะสมาชิกร้านที่สั่งภายในสิ้นเดือนนี้เท่านั้น",
+    "scene": "clay",
+    "ratio": "1:1",
+    "count": 1
+  },
+  "FULL_MAP": {
+    "product": "product",
+    "photo": "photo",
+    "scene": "scene",
+    "ratio": "ratio",
+    "variants": "count",
+    "headline": "promo"
+  },
+  "SCENES": [
+    [
+      "sand",
+      "ทราย"
+    ],
+    [
+      "blue",
+      "ฟ้าหม่น"
+    ],
+    [
+      "clay",
+      "ดินเผา"
+    ]
+  ]
+}

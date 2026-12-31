@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "id": "clinic",
+  "order": 2,
+  "name": "Lamoon Smile Dental",
+  "about": "คลินิกทันตกรรม 3 สาขา 24 คน",
+  "size": 24,
+  "accounts": [
+    {
+      "username": "clinic-staff",
+      "person": "fonthip",
+      "role": "user",
+      "does": "พนักงานต้อนรับ"
+    },
+    {
+      "username": "clinic-builder",
+      "name": "Theeradech Pongprai",
+      "role": "builder",
+      "does": "ผู้สร้าง workflow"
+    },
+    {
+      "username": "clinic-admin",
+      "name": "Dr. Kamolchanok Wattanadee",
+      "role": "admin",
+      "does": "ผู้ดูแลบริษัท"
+    },
+    {
+      "username": "clinic-appoint",
+      "person": "darin",
+      "role": "user",
+      "does": "พนักงานนัดหมาย"
+    }
+  ],
+  "rules": {
+    "second": "always"
+  },
+  "depts": [
+    {
+      "id": "front",
+      "name": "ต้อนรับ"
+    },
+    {
+      "id": "appoint",
+      "name": "นัดหมาย"
+    }
+  ],
+  "moreDepts": [],
+  "people": [
+    {
+      "id": "fonthip",
+      "name": "Fonthip Yooyen",
+      "dept": "front"
+    },
+    {
+      "id": "darin",
+      "name": "Darin Maneechot",
+      "dept": "appoint"
+    }
+  ],
+  "employee": "fonthip",
+  "rights": {
+    "grid": {
+      "front": [
+        "clinic-faq"
+      ],
+      "appoint": [
+        "clinic-faq"
+      ]
+    },
+    "except": {}
+  },
+  "quota": {
+    "clinic-faq": {
+      "front": 150,
+      "appoint": 100
+    }
+  },
+  "month": {
+    "apiUsd": 5
+  },
+  "quotaNew": 50
+}

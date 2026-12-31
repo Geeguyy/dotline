@@ -1,0 +1,45 @@
+{
+ "formatVersion": 1,
+ "fields": [
+  {
+   "id": "glaze",
+   "name": "สีเคลือบ",
+   "kind": "choice",
+   "must": true,
+   "options": [
+    [
+     "white",
+     "ขาวครีม"
+    ],
+    [
+     "celadon",
+     "เขียวศิลาดล"
+    ],
+    [
+     "clay",
+     "ดินแดง"
+    ],
+    [
+     "indigo",
+     "น้ำเงินคราม"
+    ]
+   ]
+  },
+  {
+   "id": "side",
+   "name": "เว้นที่ว่างไว้วางข้อความ",
+   "kind": "choice",
+   "must": true,
+   "options": [
+    [
+     "left",
+     "ด้านซ้าย"
+    ],
+    [
+     "right",
+     "ด้านขวา"
+    ]
+   ]
+  }
+ ]
+}

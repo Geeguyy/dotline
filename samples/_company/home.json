@@ -1,0 +1,244 @@
+{
+  "formatVersion": 1,
+  "id": "home",
+  "order": 1,
+  "name": "Baan Lamai Living",
+  "about": "ขายของแต่งบ้านออนไลน์ 38 คน",
+  "size": 38,
+  "tour": true,
+  "accounts": [
+    {
+      "username": "staff",
+      "person": "mali",
+      "role": "user",
+      "does": "พนักงานบริการลูกค้า"
+    },
+    {
+      "username": "builder",
+      "name": "Natchanon Kanchanawet",
+      "role": "builder",
+      "does": "ผู้สร้าง workflow งานลูกค้า"
+    },
+    {
+      "username": "builder2",
+      "name": "Pimmada Thongsuk",
+      "role": "builder",
+      "does": "ผู้สร้าง workflow งานการตลาดและบุคคล"
+    },
+    {
+      "username": "admin",
+      "name": "Orapin Sriwaree",
+      "role": "admin",
+      "does": "ผู้ดูแลบริษัท"
+    },
+    {
+      "username": "marketing",
+      "person": "kong",
+      "role": "user",
+      "does": "พนักงานการตลาด"
+    },
+    {
+      "username": "warehouse",
+      "person": "khem",
+      "role": "user",
+      "does": "พนักงานคลังสินค้า"
+    }
+  ],
+  "rules": {
+    "second": "risk"
+  },
+  "depts": [
+    {
+      "id": "cs",
+      "name": "บริการลูกค้า"
+    },
+    {
+      "id": "wh",
+      "name": "คลังและจัดส่ง"
+    },
+    {
+      "id": "fix",
+      "name": "ช่างซ่อม"
+    },
+    {
+      "id": "hr",
+      "name": "บุคคล"
+    },
+    {
+      "id": "mkt",
+      "name": "การตลาด"
+    }
+  ],
+  "moreDepts": [
+    "บัญชีตัวอย่าง",
+    "จัดซื้อตัวอย่าง",
+    "สาขาตัวอย่าง"
+  ],
+  "people": [
+    {
+      "id": "mali",
+      "name": "Mali Kaewsai",
+      "dept": "cs"
+    },
+    {
+      "id": "korn",
+      "name": "Korn Phanthong",
+      "dept": "cs"
+    },
+    {
+      "id": "baitoey",
+      "name": "Baitoey Nakprasert",
+      "dept": "cs"
+    },
+    {
+      "id": "pui",
+      "name": "Pui Charoenphon",
+      "dept": "cs"
+    },
+    {
+      "id": "fahsai",
+      "name": "Fahsai Rungrot",
+      "dept": "cs"
+    },
+    {
+      "id": "namnuea",
+      "name": "Namnuea Suksawat",
+      "dept": "cs"
+    },
+    {
+      "id": "fon",
+      "name": "Fon Thepsiri",
+      "dept": "cs"
+    },
+    {
+      "id": "tan",
+      "name": "Tan Wongsa",
+      "dept": "cs"
+    },
+    {
+      "id": "praew",
+      "name": "Praew Intharat",
+      "dept": "cs"
+    },
+    {
+      "id": "tawan",
+      "name": "Tawan Bunmak",
+      "dept": "cs"
+    },
+    {
+      "id": "jaidee",
+      "name": "Jaidee Saelim",
+      "dept": "cs"
+    },
+    {
+      "id": "din",
+      "name": "Din Phromma",
+      "dept": "wh"
+    },
+    {
+      "id": "khem",
+      "name": "Khemthit Boonma",
+      "dept": "wh"
+    },
+    {
+      "id": "tonkla",
+      "name": "Tonkla Suwan",
+      "dept": "wh"
+    },
+    {
+      "id": "phupha",
+      "name": "Phupha Khamsai",
+      "dept": "fix"
+    },
+    {
+      "id": "saichon",
+      "name": "Saichon Butdee",
+      "dept": "fix"
+    },
+    {
+      "id": "mek",
+      "name": "Mek Phanpha",
+      "dept": "fix"
+    },
+    {
+      "id": "khaohom",
+      "name": "Khaohom Sirikul",
+      "dept": "hr"
+    },
+    {
+      "id": "im",
+      "name": "Im Jaiyen",
+      "dept": "hr"
+    },
+    {
+      "id": "kong",
+      "name": "Kongphop Saengthong",
+      "dept": "mkt"
+    },
+    {
+      "id": "yok",
+      "name": "Yok Ratana",
+      "dept": "mkt"
+    }
+  ],
+  "employee": "mali",
+  "rights": {
+    "grid": {
+      "cs": [
+        "customer-reply",
+        "lamp-visit",
+        "staff-leave",
+        "product-card",
+        "short-clip"
+      ],
+      "wh": [
+        "staff-leave"
+      ],
+      "fix": [
+        "lamp-visit",
+        "staff-leave"
+      ],
+      "hr": [
+        "staff-leave"
+      ],
+      "mkt": [
+        "staff-leave",
+        "product-card",
+        "voice-summary",
+        "short-clip"
+      ]
+    },
+    "except": {
+      "din": {
+        "customer-reply": true
+      },
+      "pui": {
+        "lamp-visit": false
+      }
+    }
+  },
+  "quota": {
+    "customer-reply": {
+      "cs": 600,
+      "wh": 50
+    },
+    "product-card": {
+      "cs": 100,
+      "mkt": 300
+    },
+    "staff-leave": {
+      "cs": 100,
+      "wh": 60,
+      "fix": 60,
+      "hr": 200,
+      "mkt": 40
+    },
+    "voice-summary": {
+      "mkt": 20
+    }
+  },
+  "month": {
+    "apiUsd": 10
+  },
+  "quotaNew": 50
+}

@@ -1,0 +1,136 @@
+{
+ "about": "The same made-up tools, for measuring the Tool Evaluator: code judges that each has a usual case, an edge and a wrong input that fails, and that nothing is expected the spec does not give.",
+ "cases": [
+  {
+   "id": "T-1",
+   "name": "นับคำ",
+   "requirement": "A teacher pastes a paragraph; the workflow needs the number of words and of sentences to decide whether it fits a slide.",
+   "spec": {
+    "form": "touchstone.tool/1",
+    "version": 1,
+    "language": "python",
+    "runtime": "3.12.8",
+    "programs": [],
+    "packages": [],
+    "limits": {
+     "seconds": 60,
+     "memoryMb": 512,
+     "outMb": 256
+    },
+    "id": "word-count",
+    "name": "Count words",
+    "purpose": "Count the words and the sentences of a text. Words are split on spaces; a sentence ends with . ! or ?.",
+    "inputs": [
+     {
+      "id": "text",
+      "name": "Text",
+      "about": "any text",
+      "must": true,
+      "kind": "text"
+     }
+    ],
+    "outputs": [
+     {
+      "id": "words",
+      "name": "Words",
+      "about": "",
+      "kind": "number"
+     },
+     {
+      "id": "sentences",
+      "name": "Sentences",
+      "about": "",
+      "kind": "number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T-2",
+   "name": "ปัดราคา",
+   "requirement": "Prices from a supplier come with many decimals; the shop shows them rounded up to the next 0.25.",
+   "spec": {
+    "form": "touchstone.tool/1",
+    "version": 1,
+    "language": "python",
+    "runtime": "3.12.8",
+    "programs": [],
+    "packages": [],
+    "limits": {
+     "seconds": 60,
+     "memoryMb": 512,
+     "outMb": 256
+    },
+    "id": "round-quarter",
+    "name": "Round up to a quarter",
+    "purpose": "Round a positive number up to the next multiple of 0.25; refuse a negative number.",
+    "inputs": [
+     {
+      "id": "price",
+      "name": "Price",
+      "about": "a positive number",
+      "must": true,
+      "kind": "number"
+     }
+    ],
+    "outputs": [
+     {
+      "id": "rounded",
+      "name": "Rounded",
+      "about": "",
+      "kind": "number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T-3",
+   "name": "ความยาวไฟล์",
+   "requirement": "Before a long recording is worked on, the workflow needs its length in seconds and whether it has sound.",
+   "spec": {
+    "form": "touchstone.tool/1",
+    "version": 1,
+    "language": "python",
+    "runtime": "3.12.8",
+    "programs": [
+     {
+      "name": "ffprobe",
+      "version": "7.1"
+     }
+    ],
+    "packages": [],
+    "limits": {
+     "seconds": 60,
+     "memoryMb": 512,
+     "outMb": 256
+    },
+    "id": "media-length",
+    "name": "Length of a recording",
+    "purpose": "Read how long a video is, in seconds, and whether it has a sound stream, with ffprobe.",
+    "inputs": [
+     {
+      "id": "recording",
+      "name": "Recording",
+      "about": "",
+      "must": true,
+      "kind": "video"
+     }
+    ],
+    "outputs": [
+     {
+      "id": "seconds",
+      "name": "Seconds",
+      "about": "",
+      "kind": "number"
+     },
+     {
+      "id": "has_sound",
+      "name": "Has sound",
+      "about": "true or false",
+      "kind": "json"
+     }
+    ]
+   }
+  }
+ ]
+}

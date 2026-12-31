@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "name": "การ์ดสินค้า",
+  "about": "ใส่รูป ชื่อ ราคา และจุดเด่น ได้ภาพการ์ดสี่เหลี่ยมจัตุรัสพร้อมลง",
+  "steps": [
+    {
+      "id": "draw",
+      "name": "วาดการ์ด",
+      "kind": "drawn",
+      "template": "card",
+      "tone": "อุ่น",
+      "with": {
+        "photo": "field:photo",
+        "name": "field:name",
+        "price": "field:price",
+        "points": "field:points"
+      }
+    },
+    {
+      "id": "look",
+      "name": "ดูทุกภาพ",
+      "kind": "gate",
+      "orders": "ชื่อ ราคา และจุดเด่นตรงกับสินค้าไหม",
+      "to": {
+        "who": "sender"
+      }
+    }
+  ]
+}

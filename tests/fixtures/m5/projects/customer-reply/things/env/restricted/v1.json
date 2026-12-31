@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "kind": "env",
+  "id": "restricted",
+  "version": 1,
+  "order": 22,
+  "name": "กล่องปิด",
+  "what": "ไม่มีเน็ต เห็นเฉพาะไฟล์ที่ให้ เขียนได้เฉพาะผลของตัวเอง",
+  "keeper": "Touchstone",
+  "at": "2026-12-22T10:00:00+07:00",
+  "why": "มากับ Touchstone",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "network": "denied",
+    "files": "scoped",
+    "packages": [],
+    "limits": {
+      "cpu_seconds": 5,
+      "memory_mb": 256,
+      "wall_seconds": 10,
+      "output_mb": 20
+    },
+    "built": false
+  }
+}

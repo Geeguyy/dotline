@@ -1,0 +1,21 @@
+{
+  "formatVersion": 1,
+  "kind": "source",
+  "id": "note-36506dc8bb",
+  "version": 1,
+  "name": "ลาพักร้อน",
+  "what": "",
+  "at": "2026-12-28T03:00:29.768Z",
+  "by": "Pimmada Thongsuk",
+  "why": "",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [
+    "ลาพักร้อน"
+  ],
+  "spec": {
+    "print": "a3aff2549bec033f",
+    "text": "- ปีละ 10 วันทำการ เมื่อทำงานครบ 1 ปี\n"
+  }
+}

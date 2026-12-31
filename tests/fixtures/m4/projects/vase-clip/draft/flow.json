@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "steps": [
+    {
+      "id": "frames",
+      "name": "ทำภาพทีละเฟรม",
+      "who": "machine",
+      "does": "",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [],
+      "script": "frames"
+    },
+    {
+      "id": "shots",
+      "name": "ทำคลิปทีละช็อต",
+      "who": "machine",
+      "does": "",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [],
+      "script": "shots"
+    },
+    {
+      "id": "look",
+      "name": "ดูทีละช็อต",
+      "who": "person",
+      "kind": "gate",
+      "does": "แสงและมุมของแต่ละช็อตใช้ได้ไหม ช็อตไหนไม่ผ่าน ทำใหม่เฉพาะช็อตนั้นได้",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [],
+      "to": {
+        "who": "sender"
+      }
+    },
+    {
+      "id": "join",
+      "name": "ต่อเป็นคลิปเดียว",
+      "who": "machine",
+      "does": "",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [],
+      "script": "join"
+    },
+    {
+      "id": "approve",
+      "name": "ดูทั้งคลิป",
+      "who": "person",
+      "kind": "gate",
+      "does": "คลิปลื่นและครบสามช็อตไหม",
+      "agent": null,
+      "skills": [],
+      "tools": [],
+      "notes": [],
+      "to": {
+        "who": "sender"
+      }
+    }
+  ]
+}

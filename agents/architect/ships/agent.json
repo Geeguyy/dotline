@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "contract": 3,
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "limits": {
+    "seconds": 180
+  },
+  "changed": "ถามทุกข้อที่คนต้องตัดสินในรอบเดียวข้างร่างที่ครบ พร้อมตัวเลือกและคำแนะนำ กฎที่ขัดกันถามโดยไม่แนะนำและไม่เดา เครื่องมือที่แอปไม่มีไม่ใช่สิ่งที่ขาดเมื่อ AI ของผู้ใช้เป็นคนทำ ทุกอย่างที่คนอ่านเป็นภาษาของคนนั้น นอกนั้นเหมือนรุ่น 2",
+  "approval": {
+    "scope": "test",
+    "by": "the owner of dotline, in Agent Lab",
+    "at": "2026-12-30T14:29:50.598Z",
+    "why": "Approved for tests only. It is the version a fresh install begins with; it is not approved for release."
+  }
+}

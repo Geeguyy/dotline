@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dotline Studio · interactive preview</title>
+  <link rel="icon" href="ui/brand/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ui/brand/brand.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="context/context.css">
+  <link rel="stylesheet" href="brain/brain.css">
+  <link rel="stylesheet" href="p0-talk.css">
+  <link rel="stylesheet" href="p0-testing.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar" id="topbar"></header>
+    <nav class="nav" id="nav" aria-label="Menu"></nav>
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+  <div id="drawer-host"></div>
+  <div id="layer"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

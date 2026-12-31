@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "agent",
+  "id": "reply-helper",
+  "version": 1,
+  "order": 1,
+  "name": "ผู้ช่วยตอบลูกค้า",
+  "what": "ร่างคำตอบลูกค้าตามนโยบายร้าน",
+  "keeper": "ผู้สร้าง workflow",
+  "at": "2026-12-08T09:00:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "deprecated",
+  "reason": "ไม่บอกว่าใช้โน้ตไหน",
+  "instead": "agent:reply-helper@2",
+  "needs": [
+    "policy@2",
+    "tone@1",
+    "env:restricted@1"
+  ],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "role": "ร่างคำตอบลูกค้า",
+    "model": {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "effort": "medium"
+    },
+    "instructions": "อ่านข้อความลูกค้าที่ปิดเบอร์แล้ว หาข้อในนโยบายที่ตรง แล้วร่างคำตอบหนึ่งข้อความ\nถ้านโยบายไม่ได้พูดถึง ให้บอกว่าจะส่งให้ทีมงาน ห้ามแต่งเอง",
+    "skills": [
+      "policy@2",
+      "tone@1"
+    ],
+    "tools": [
+      {
+        "ref": "mask@2",
+        "permission": "allow"
+      },
+      {
+        "ref": "connector:crm-lookup@1",
+        "permission": "deny"
+      }
+    ],
+    "input": "ข้อความลูกค้า",
+    "output": "ร่างคำตอบ",
+    "sources": [
+      "source:return-rules@2"
+    ],
+    "context": {
+      "max_input_tokens": 8000,
+      "past_messages": 4
+    },
+    "harness": {
+      "max_calls": 3,
+      "max_tokens": 30000,
+      "max_seconds": 120,
+      "max_repairs": 1,
+      "delegates_to": []
+    },
+    "environment": "env:restricted@1"
+  }
+}

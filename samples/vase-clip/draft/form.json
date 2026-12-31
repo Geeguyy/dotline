@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "fields": [
+    { "id": "glaze", "name": "สีเคลือบ", "kind": "choice", "must": true, "options": [["celadon", "เขียวศิลาดล"], ["white", "ขาวครีม"], ["clay", "ดินเผา"], ["indigo", "คราม"]], "default": "celadon" },
+    { "id": "seconds", "name": "ความยาวคลิป", "kind": "choice", "must": true, "options": [["2", "2 วินาที"], ["3", "3 วินาที"], ["4", "4 วินาที"]], "default": "3" }
+  ]
+}

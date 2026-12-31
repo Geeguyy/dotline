@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "tool",
+  "id": "text-fit",
+  "version": 1,
+  "order": 14,
+  "name": "วางข้อความให้พอดี",
+  "what": "ตัดบรรทัด ลดขนาดได้หนึ่งครั้ง ถ้ายังล้นให้หยุด",
+  "keeper": "ทีมสร้าง",
+  "at": "2026-12-18T10:00:00+07:00",
+  "why": "รุ่นแรก",
+  "state": "registered",
+  "needs": [],
+  "touches": [],
+  "notes": [],
+  "spec": {
+    "method": "code",
+    "params": [],
+    "modules": [],
+    "environment": "env:restricted@1",
+    "limits": {
+      "cpu_seconds": 5,
+      "memory_mb": 256,
+      "wall_seconds": 10,
+      "output_mb": 20
+    },
+    "fixtures": [],
+    "source": null,
+    "purpose": "ข้อความต้องไม่ล้นหรือทับใบหน้า",
+    "inputs": [
+      {
+        "name": "picture",
+        "type": "รูป",
+        "about": "ภาพ",
+        "must": true
+      },
+      {
+        "name": "headline",
+        "type": "ข้อความ",
+        "about": "ข้อความ",
+        "must": true
+      },
+      {
+        "name": "ratio",
+        "type": "ข้อความ",
+        "about": "สัดส่วน",
+        "must": false
+      }
+    ],
+    "outputs": [
+      {
+        "name": "picture",
+        "type": "รูป",
+        "about": "ภาพที่มีข้อความ",
+        "must": true
+      }
+    ]
+  }
+}

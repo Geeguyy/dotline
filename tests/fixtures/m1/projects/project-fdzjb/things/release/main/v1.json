@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "kind": "release",
+  "id": "main",
+  "version": 1,
+  "name": "ถามเรื่องวันลา",
+  "what": "รุ่นแรก",
+  "at": "2026-12-27T20:26:46.676Z",
+  "by": "Pimmada Thongsuk",
+  "state": "draft",
+  "needs": [],
+  "touches": [],
+  "notes": [
+    "ลาพักร้อน"
+  ],
+  "spec": {
+    "print": "58473fbb95f42215",
+    "pieces": [
+      {
+        "ref": "brain:ลาพักร้อน",
+        "name": "ลาพักร้อน",
+        "print": "da6e2e3266ebd85f"
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "name": "ตอบจากโน้ต",
+        "kind": "ai",
+        "print": "75e6b8c3efb17d09"
+      },
+      {
+        "id": "s2",
+        "name": "คนที่สองอ่าน",
+        "kind": "gate",
+        "print": "9e5415d547f93268"
+      },
+      {
+        "id": "s3",
+        "name": "คนถามอ่าน",
+        "kind": "gate",
+        "print": "f6801e9126ee14b1"
+      }
+    ],
+    "form": {
+      "schema": 1,
+      "print": "d54496cd4483f8b0"
+    },
+    "before": null
+  }
+}

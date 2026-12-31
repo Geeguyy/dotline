@@ -1,0 +1,11 @@
+{
+  "about": "What an export takes, by path. A name that ends in / is a whole folder. Whatever is not named here stays behind; \"not\" takes single files out of a folder that is named.",
+  "take": [
+    ".env.example", ".gitignore", "README.md", "package.json", "package-lock.json", "mcp.ts", "เปิด dotline.command",
+    "server/", "studio/", "web/", "agents/", "config/", "templates/", "samples/", "recorded/", "tests/",
+    "docs/AGENT-PACKAGE.md", "docs/AGENT-SLOTS.md", "docs/agent-package/", "docs/brain/", "docs/lab-link/", "docs/missing/",
+    "scripts/release.ts", "scripts/export.ts", "scripts/export-allowlist.json", "scripts/audit.ts",
+    "scripts/makeMonth.mjs", "scripts/make-lesson.mjs", "scripts/make-fixture.mjs"
+  ],
+  "not": ["tests/roadmap.test.ts"]
+}
