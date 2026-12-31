@@ -4,6 +4,6 @@
   "node": "26.3.0",
   "migration": "094-studio-test-gave",
   "harness": "378b1e517da119b279de8d3c09d4d52057af5668f2b9cb0c8abaf6e48421c377",
-  "files": 1986,
-  "sha256": "f42924a8928b72dc684bde85d1e75f14ba09f8155f2a19bebfe0bb261869f7b6"
+  "files": 1984,
+  "sha256": "2adc9efad70b359fdc4ef963a9c38d0f0e201aa1814a8d0694e6494ce3132952"
 }

@@ -47,7 +47,7 @@ Build structured workflows with explicit inputs, outputs, steps, dependencies an
 | :--- | :--- |
 | ![Projects workspace](assets/projects-final.jpg) | ![Workflow map, recent activity, and next actions](assets/overview-final.jpg) |
 
-![Workflow canvas and node palette](assets/workflow-final.jpg)
+![Workflow canvas with inputs, agent steps, checks, human approval and outputs](assets/workflow-final.jpg)
 
 ### Agent Playground
 
@@ -55,7 +55,7 @@ Talk to an agent in natural language. Ask about a node, request an explanation, 
 
 ![Natural-language conversation, applied node change, and real AI run details](assets/agent-applied-final.jpg)
 
-<sub>A real Codex-backed agent answered a contextual question, then changed exactly one workflow step after review and Apply.</sub>
+<sub>A real agent, running on Claude Code, answered a contextual question, then changed exactly one workflow step after review and Apply.</sub>
 
 <details>
 <summary>Review the agent’s proposal before applying</summary>
@@ -85,7 +85,7 @@ Talk to an agent in natural language. Ask about a node, request an explanation, 
 
 Work inside dotline or keep using Claude Code and Codex. MCP gives connected AI clients scoped access to the workflows they are authorized to work with.
 
-![MCP connections and scoped permissions](assets/mcp-final.jpg)
+![Adding an MCP connection: the client, what it may do and in which projects](assets/mcp-final.jpg)
 
 | Capability | Engineering MCP | Execution MCP |
 | :--- | :--- | :--- |
@@ -126,16 +126,16 @@ Define the result you expect, then evaluate what happened.
 
 Save a workflow revision as a version, inspect its changes, and compare the outcomes of different versions against comparable cases. View historical workflow snapshots without replacing the current draft.
 
-![V1 and V2 evaluation comparison with the same cases and criteria](assets/version-compare-final.jpg)
+![V2 and V3 evaluation comparison with the same cases and criteria](assets/version-compare-final.jpg)
 
 <details>
 <summary>Inspect a saved workflow version</summary>
 
-![Saved V2 workflow and differences from V1](assets/version-history-final.jpg)
+![Saved V3 workflow and its one difference from V2](assets/version-history-final.jpg)
 
 </details>
 
-The saved versions record a one-node instruction change. The same missing-input regression case passes in both versions with no model calls; the comparison distinguishes unchanged behavior from a regression. This is evidence for that case, not a claim that the entire suite passes.
+V3 is the change the agent made in the playground: one step, **Check the review**, now stops the run when the policy does not cover a request, instead of going on to draft a reply. The same 11 cases pass in both versions with real AI, and the round went from 30 AI calls and 84,406 tokens to 26 calls and 72,446 tokens. This is evidence for these 11 cases, not a claim about every request.
 
 ## Run trace and observability
 
@@ -146,9 +146,9 @@ Understand what happened in a run: the workflow version, source, executed steps,
 <details>
 <summary>Inspect execution evidence and failure diagnosis</summary>
 
-![Real AI run trace identifying the blocked step, model, tokens and elapsed time](assets/run-trace-final.jpg)
+![Real AI run trace: the review check stops a request that the policy does not cover, with the model, tokens and elapsed time](assets/run-trace-final.jpg)
 
-![Passed deterministic input-validation run pinned to V2](assets/run-pass-final.jpg)
+![Real AI run of V3 that passed all 11 cases, with the result and time of each step](assets/run-pass-final.jpg)
 
 </details>
 

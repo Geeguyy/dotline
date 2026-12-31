@@ -1,4 +1,4 @@
-/* Studio preview. Tokens first (DESIGN.md), then the shell, then the parts used twice, then each area. */
+/* Studio. Tokens first, then the shell, then the parts used twice, then each area. */
 :root {
   --ground: #f3f4f6; --surface: #ffffff; --raised: #f7f8fa; --hover: #eef0f3; --line: #e2e5e9; --soon: #e4e7ec; --edge: #c3c8cf;
   --ink: #1b1e22; --ink-2: #454b54; --ink-3: #666d77;
@@ -1637,7 +1637,7 @@ html:has(.page.wfp:not(.as-list)) { overflow: hidden; }
 
 .br-mark { justify-items: start; margin-top: 6px; } .br-mark .select { width: 100%; }
 
-/* what a project builds, as one icon before its name in every list: the subtle badge colours of Geist, blue for Workflow and purple for App */
+/* what a project builds, as one icon before its name in every list: subtle badge colours, blue for Workflow and purple for App */
 :root { --badge-blue: #ebf4ff; --badge-blue-ink: #0059b8; --badge-blue-line: #b9d9ff; --badge-purple: #f8eefe; --badge-purple-ink: #7820bc; --badge-purple-line: #e3c4f7; }
 [data-theme="dark"] { --badge-blue: #0c2748; --badge-blue-ink: #6cb6ff; --badge-blue-line: #1b4a85; --badge-purple: #2f1343; --badge-purple-ink: #cf8ef4; --badge-purple-line: #5a2a7d; }
 .mode-badge { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: var(--r-pill); flex: none; vertical-align: -1px; margin-right: 8px; background: var(--badge-blue); color: var(--badge-blue-ink); }
