@@ -143,8 +143,8 @@ export function whoseKey(context: AppContext, key: string | undefined): (Found &
   const row = context.db.prepare(`SELECT mcp_keys.id AS key_id, users.id, users.username, users.display_name, users.role, users.company_id, users.active, users.must_change_password AS temporary, revoked_at, expires_at, scopes FROM mcp_keys
       JOIN users ON users.id = mcp_keys.user_id WHERE key_hash = ?`).get(hashKey(key)) as FoundRow | undefined;
   if (!row) return null;
-  const no = (rule: 'key_revoked' | 'key_expired' | 'account_closed', why: string) => new McpRefusal(rule, `รหัส MCP ใช้ไม่ได้: ${why}`, undefined, 401), again = context.config.latest ? 'สร้างรหัสใหม่ที่หน้า "ใช้ใน Claude หรือ Codex"' : 'ขอรหัสใหม่จากผู้ดูแล';
-  const dead = !row.active ? no('account_closed', 'บัญชีนี้ปิดแล้ว') : row.revoked_at ? no('key_revoked', `ถูกยกเลิกแล้ว ${again}`) : !row.expires_at || row.expires_at <= nowIso() ? no('key_expired', `หมดอายุแล้ว ${again}`) : row.temporary ? no('account_closed', 'ตั้งรหัสผ่านของตัวเองในแอปก่อน') : null;
+  const no = (rule: 'key_revoked' | 'key_expired' | 'account_closed', why: string) => new McpRefusal(rule, `This MCP key does not work: ${why}`, undefined, 401), again = context.config.latest ? 'Make a new one in dotline, Workspace Settings, MCP Connections.' : 'Ask the admin for a new one.';
+  const dead = !row.active ? no('account_closed', 'the account is closed.') : row.revoked_at ? no('key_revoked', `it was revoked. ${again}`) : !row.expires_at || row.expires_at <= nowIso() ? no('key_expired', `it has run out. ${again}`) : row.temporary ? no('account_closed', 'set your own password in dotline first.') : null;
   if (!dead) context.db.prepare('UPDATE mcp_keys SET last_used_at = ? WHERE id = ?').run(nowIso(), row.key_id);
   return { keyId: row.key_id, user: { id: row.id, username: row.username, displayName: row.display_name, role: row.role, companyId: row.company_id }, scopes: scopesIn(row), dead };
 }

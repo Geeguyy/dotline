@@ -20,9 +20,11 @@ import { nowIso, Refusal } from '../util.ts';
 import { changeFix, fixOf, givesOf, withSilent } from './fixes.ts';
 import { McpRefusal, type RuleId } from './refuse.ts';
 import type { Caller } from './run.ts';
+import { changeWhy, checked, inEnglish } from './english.ts';
+import { lackWords, portName, rowWords, toolName } from '../../studio/live/english.js';
 
 type Item = Record<string, any>;
-export const MANIFEST = 'touchstone-engineering/1', EVERY_PROJECT = 'engineering:*', buildScope = (project: string): string => `engineering:${project}`;
+export const MANIFEST = 'dotline-engineering/1', EVERY_PROJECT = 'engineering:*', buildScope = (project: string): string => `engineering:${project}`;
 export const isEngineer = (scopes: string[]): boolean => scopes.some((s) => s.startsWith('engineering:'));
 const list = (x: unknown): any[] => (Array.isArray(x) ? x : []), plain = (x: unknown): x is Item => Boolean(x) && typeof x === 'object' && !Array.isArray(x), str = (x: unknown): string => (typeof x === 'string' ? x.trim() : '');
 export const ENGINEER_HOW = [
@@ -34,7 +36,7 @@ export const ENGINEER_HOW = [
 // ---------- refusals ----------
 const RULE_OF: Record<string, RuleId> = { draft_stale: 'STALE_REVISION', proposal_stale: 'STALE_REVISION', test_stale: 'STALE_REVISION', draft_wrong: 'INVALID_GRAPH', canvas_holds: 'INVALID_GRAPH', canvas_invalid: 'INVALID_GRAPH', proposal_invalid: 'INVALID_GRAPH', draft_lacks: 'MISSING_CAPABILITY', ai_closed: 'MISSING_CAPABILITY', over_budget: 'OVER_BUDGET', step_not_supported: 'NOT_SUPPORTED', canvas_not_connected: 'NOT_SUPPORTED', proposal_open: 'APPROVAL_REQUIRED', test_going: 'BUSY', busy: 'BUSY', no_such_step: 'NOT_FOUND', no_such_case: 'NOT_FOUND' };
 const no = (rule: RuleId, words: string, more: Item = {}): McpRefusal => Object.assign(new McpRefusal(rule, words, words), { more: { ...more } });
-export function engineerRule(e: Refusal): McpRefusal { if (e instanceof McpRefusal) return e; const { code, ...more } = e.more as Item; return no(RULE_OF[String(code)] ?? (e.status === 404 ? 'NOT_FOUND' : e.status === 403 ? 'SCOPE_DENIED' : e.status === 400 || e.status === 413 ? 'BAD_INPUT' : 'NOT_ALLOWED'), e.message, more); }
+export function engineerRule(e: Refusal): McpRefusal { if (e instanceof McpRefusal) return e; const { code, ...more } = e.more as Item; return no(RULE_OF[String(code)] ?? (e.status === 404 ? 'NOT_FOUND' : e.status === 403 ? 'SCOPE_DENIED' : e.status === 400 || e.status === 413 ? 'BAD_INPUT' : 'NOT_ALLOWED'), inEnglish(e.message, 'This cannot be done now, and nothing was changed.'), more); }
 export const engineerText = (r: McpRefusal): string => { const { stale: _, code: _c, ...details } = r.more as Item; return JSON.stringify({ refused: r.rule, message: r.english, ...(Object.keys(details).length ? { details } : {}) }); };
 
 // ---------- which project ----------
@@ -62,7 +64,7 @@ async function once(at: { app: AppContext; who: Caller; args: Item; tool: string
 }
 
 // ---------- reading ----------
-const issueIn = (draft: Draft, tools: ToolHere[]) => (b: Item) => { const fix = fixOf(b, draft, tools); return { step: b.step ?? null, field: b.field ?? null, code: b.code, words: b.words, for: b.for === 'person' ? 'person' : 'you', ...(fix ? { fix } : {}) }; };
+const issueIn = (draft: Draft, tools: ToolHere[]) => (b: Item) => { const fix = fixOf(b, draft, tools); return { step: b.step ?? null, field: b.field ?? null, code: b.code, words: lackWords(b, draft), for: b.for === 'person' ? 'person' : 'you', ...(fix ? { fix } : {}) }; };
 const toolsNow = (context: Context, talk: Item, more: Item[] = []): ToolHere[] => [...toolsHere(context), ...wantedOf(talk.wanted).map(wantedTool), ...more.map((x) => wantedTool(x as never))];
 const openOnes = (context: Context) => { const w = written(context); return list(w.talk.thread).filter((x) => isProposal(x) && x.state === 'open').map((x) => ({ proposal: x.runId, title: x.name ?? x.say, stale: x.print !== w.print })); };
 function checkUp(context: Context) { const w = written(context), f = faultsOf(context, w.draft, w.talk), tools = toolsNow(context, w.talk), wrong = withSilent(f.wrong, w.draft, tools), issue = issueIn(w.draft, tools); return { revision: w.print, valid: w.draft.steps.length > 0 && !wrong.length, errors: wrong.map(issue), missing: f.lacks.map(issue), ...(w.draft.steps.length ? {} : { note: 'There is no workflow yet.' }) }; }
@@ -73,7 +75,7 @@ async function read({ context, user, args, who }: At) {
   if (part === 'step') { const id = str(args.step), s = list(view.steps).find((x) => x.id === id); if (!s) throw no('NOT_FOUND', 'There is no step by that id.'); return { ...head, step: s, beside: w.canvas.steps[id] ?? null }; }
   if (part === 'cases') return { ...head, ...page(list(view.cases)) };
   if (part === 'runs') return { ...head, ...page((await testsOf(context, user)).runs.map((r) => ({ run: r.id, at: r.at, ran: r.version ? `V${r.version}` : `Draft ${r.revision}`, state: r.state, verdict: r.verdict, passed: r.right, of: r.of, only_step: r.only, source: r.via ?? 'dotline' }))) };
-  if (part === 'tools') return { ...head, tools: toolRows(context).map((t) => ({ ...t, ...(givesOf(t.id) ? { gives: givesOf(t.id) } : {}) })) };
+  if (part === 'tools') return { ...head, tools: toolRows(context).map((t) => ({ ...t, name: toolName(t.id, t.name), in: t.ins.map((q) => portName(t.id, q.id, q.name)), ins: t.ins.map((q) => ({ id: q.id, name: portName(t.id, q.id, q.name) })), ...(givesOf(t.id) ? { gives: givesOf(t.id) } : {}) })) };
   if (part === 'brain') { if (!who.scopes.includes('brain:read')) throw no('SCOPE_DENIED', 'This key does not open Brain.'); return { ...head, ...page<Item>([...listNotes(context.project.brainDir).map((n) => ({ note: n.name, text: noteBody(n.text).trim().slice(0, 4000) })), ...list(skillsPage(context).skills).map((s) => ({ skill: s.name, text: String(list(s.versions).at(-1)?.text ?? '').trim().slice(0, 4000) }))]) }; }
   if (part !== 'summary') throw no('BAD_INPUT', 'part is summary, graph, step, cases, runs, tools or brain.');
   return { ...head, goal: String(context.project.goal ?? '').slice(0, 2000), steps: w.draft.steps.map((s) => ({ id: s.id, name: s.name })), inputs: w.draft.fields.map((f) => ({ id: f.id, name: f.name })), outputs: list(w.draft.outputs).map((o) => ({ id: o.id, name: o.name })), cases: w.draft.cases.length, versions: v.list.length, latest_version: v.list[0]?.name ?? null, draft_is: v.now ? `V${v.now}` : v.from ? `changed from V${v.from}` : 'not saved as a version', waiting: openOnes(context), link: link(context, context.project.id) };
@@ -94,7 +96,7 @@ function propose({ context, user, args, via }: At) {
   const refused = laid.rows.filter((r) => r.refused), key = (b: Item) => `${b.code} ${b.step} ${b.field}`, was = new Set(withSilent(faultsOf(context, now.draft, now.talk).wrong, now.draft, tools).map((b) => `${key(b)} ${sourceAt(b, now.draft)}`)), wrong = withSilent(faultsOf(context, laid.draft, { ...now.talk, wanted: [...list(now.talk.wanted), ...wanted] }).wrong, laid.draft, tools).filter((b) => !was.has(`${key(b)} ${sourceAt(b, laid.draft)}`));
   const held = brokenBy(freed(now.canvas, now.talk.filled ?? {}, now.draft, laid.draft), now.draft, laid.draft); // what of the canvas stands on a step that goes
   if (held.length) throw no('INVALID_GRAPH', held.map((h) => h.words).join(' '), { errors: held.map((h) => ({ step: h.step, field: null, code: 'canvas-holds', words: h.words, for: 'person' })) });
-  if (refused.length || wrong.length) throw no('INVALID_GRAPH', 'These changes do not hold together, so nothing was kept. Mend what is named and send all of them again.', { changes: refused.map((r) => { const fix = changeFix(ops[r.n], now.draft); return { change: r.n + 1, why: r.refused, ...(fix ? { fix } : {}) }; }), errors: wrong.map(issueIn(laid.draft, tools)) });
+  if (refused.length || wrong.length) throw no('INVALID_GRAPH', 'These changes do not hold together, so nothing was kept. Mend what is named and send all of them again.', { changes: refused.map((r) => { const fix = changeFix(ops[r.n], now.draft); return { change: r.n + 1, why: changeWhy(r.refused!), ...(fix ? { fix } : {}) }; }), errors: wrong.map(issueIn(laid.draft, tools)) });
   const summary = str(args.summary).slice(0, 600) || 'A change of the workflow', { run } = putProposal(context, user, { words: str(args.request).slice(0, 2000) || summary, say: summary, title: summary.length > 80 ? `${summary.slice(0, 79).replace(/\s\S{0,15}$/, '')}…` : summary, via, ops, wanted, ...(plain(args.layout) ? { places: placesOf(args.layout, laid.draft) } : {}) });
   return { project: context.project.id, status: 'waits_for_apply', proposal: run, base_revision: now.print, ...shown(context, run), next: 'A person reads it and presses Apply in dotline. You cannot.', link: link(context, context.project.id) };
 }
@@ -102,12 +104,12 @@ function propose({ context, user, args, via }: At) {
 const sourceAt = (b: Item, d: Draft): string => { const s = (d.steps as Item[]).find((x) => x.id === b.step); return String((b.code === 'output-unsourced' ? list(d.outputs).find((o) => o.id === b.field)?.from : b.code === 'unbound' ? (b.field === 'from' ? s?.from : s?.with?.[b.field]) : '') ?? ''); };
 const placesOf = (x: Item, d: Draft): Item => { const ids = new Set([...d.steps, ...d.fields, ...list(d.outputs)].map((y) => String(y.id))); return Object.fromEntries(Object.entries(x).filter(([id, p]) => { if (!plain(p) || ![p.x, p.y].every((n) => Number.isFinite(n) && Math.abs(n) < 1e6)) throw no('BAD_INPUT', 'layout holds x and y for each id.'); return ids.has(id); }).map(([id, p]) => [id, { x: Math.round(p.x), y: Math.round(p.y) }])); };
 /** a proposal as its two sides stand now */
-function shown(context: Context, run: string) { const w = written(context), x = list(w.talk.thread).find((y) => y.runId === run && isProposal(y)), s = x && sidesOf(context, x, w); if (!s) throw no('NOT_FOUND', 'This project has no such proposal.'); return { diff: differ({ draft: s.before, canvas: s.canvas.before }, { draft: s.after, canvas: s.canvas.after }), for_a_person: s.rows.filter((r) => r.guard).map((r) => r.words) }; }
+function shown(context: Context, run: string) { const w = written(context), x = list(w.talk.thread).find((y) => y.runId === run && isProposal(y)), s = x && sidesOf(context, x, w); if (!s) throw no('NOT_FOUND', 'This project has no such proposal.'); return { diff: differ({ draft: s.before, canvas: s.canvas.before }, { draft: s.after, canvas: s.canvas.after }), for_a_person: s.rows.filter((r) => r.guard).map(rowWords) }; }
 function proposal({ context, args }: At) { const w = written(context), id = str(args.proposal), x = list(w.talk.thread).find((y) => y.runId === id && isProposal(y)); if (!x) throw no('NOT_FOUND', 'This project has no such proposal.'); const state = x.kind === 'built' ? 'applied' : x.state ?? 'open'; return { project: context.project.id, proposal: id, status: state === 'open' ? (x.print === w.print ? 'waits_for_apply' : 'stale') : state === 'discarded' ? 'declined' : state, revision: w.print, applied_revision: x.revision ?? null, by: x.by ?? null, ...shown(context, id) }; }
 /** a whole workflow as an AI outside sent it, or the refusal that names every fault: the one check of a first build, for a new project and for one that is still empty */
 function wholeOf(graph: Item, kept: string) {
   const shape = noNotes(shapeOf(graph), []), draft: Draft = { steps: shape.steps, fields: shape.fields, cases: shape.cases, outputs: shape.outputs }, soft = (b: Item) => b.for === 'person' || /tool|capability|connector/.test(b.code), tools = [...BUILT_TOOLS, ...shape.wanted.map(wantedTool)], laid = layOps(draft, [], { tools, requirements: reqsOf(shape.requirements) }), wrong = withSilent([...shape.blockers.filter((b) => ['case-blocked', 'wrong-port', 'too-many'].includes(b.code)), ...laid.blockers].filter((b) => !soft(b)), laid.draft, tools);
-  if (!shape.steps.length || wrong.length || shape.left.length) throw no('INVALID_GRAPH', `This workflow does not hold together, so ${kept}. Mend what is named and send it again.`, { errors: wrong.map(issueIn(laid.draft, tools)), left_out: shape.left });
+  if (!shape.steps.length || wrong.length || shape.left.length) throw no('INVALID_GRAPH', `This workflow does not hold together, so ${kept}. Mend what is named and send it again.`, { errors: wrong.map(issueIn(laid.draft, tools)), left_out: shape.left.map(changeWhy) });
   return shape;
 }
 /** whether anything of a workflow was ever applied, edited or saved here. If not, the first whole build is the creation of it */
@@ -145,7 +147,7 @@ async function start({ context, user, args, via }: At) {
 }
 function result({ context, args }: At) {
   const e = evaluationOf(context, str(args.run)), id = str(args.case), full = Boolean(id), cases = e.cases.filter((c) => !id || c.id === id); if (id && !cases.length) throw no('NOT_FOUND', 'This run has no such case.');
-  return { project: context.project.id, run: e.id, status: e.state, verdict: e.verdict, passed: e.right, of: e.of, ran: e.version ? `V${e.version}` : `Draft ${e.revision}`, revision: e.revision, calls: e.calls, ...(e.state === 'waiting' ? { next: 'A person has to read and decide this step in dotline. You cannot.' } : {}), cases: cases.map((c) => ({ id: c.id, name: c.name, result: c.state, failed_at: c.step, why: c.why, criteria: c.criteria.filter((x) => full || x.result !== 'pass').map(({ name, expected, actual, result: r, judge }) => ({ name, expected, actual: actual.slice(0, 300), result: r, judge })), ...(full ? { input: c.input, output: c.output, output_is: c.output_is } : {}) })) };
+  return { project: context.project.id, run: e.id, status: e.state, verdict: e.verdict, passed: e.right, of: e.of, ran: e.version ? `V${e.version}` : `Draft ${e.revision}`, revision: e.revision, calls: e.calls, ...(e.state === 'waiting' ? { next: 'A person has to read and decide this step in dotline. You cannot.' } : {}), cases: cases.map((c) => ({ id: c.id, name: c.name, result: c.state, failed_at: c.step, why: checked(c.why), criteria: c.criteria.filter((x) => full || x.result !== 'pass').map(({ name, expected, actual, result: r, judge }) => ({ name, expected: checked(expected), actual: checked(actual)!.slice(0, 300), result: r, judge })), ...(full ? { input: c.input, output: checked(c.output), output_is: c.output_is } : {}) })) };
 }
 
 // ---------- the tools ----------

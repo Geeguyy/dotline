@@ -72,7 +72,7 @@ test('through the real protocol, brain_search gives the same notes as the app, a
   try {
     const init = await ai.request('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'pretend-ai', version: '1' } });
     assert.equal(init.result.serverInfo.name, 'dotline-brain');
-    assert.match(init.result.instructions, /ไม่มีใน Brain/);
+    assert.match(init.result.instructions, /Not in Brain/);
     ai.notify('notifications/initialized');
     const tools = (await ai.request('tools/list')).result.tools;
     assert.deepEqual(tools.map((t: any) => t.name), ['brain_search', 'brain_read', 'brain_map']);
@@ -85,13 +85,13 @@ test('through the real protocol, brain_search gives the same notes as the app, a
 
     const admin = await app.login('admin');
     const log = mcpCalls(app)[0];
-    assert.match(r.result.content[0].text, /โปรเจกต์: ตอบลูกค้าตามนโยบาย/);
+    assert.match(r.result.content[0].text, /Project: ตอบลูกค้าตามนโยบาย/);
     assert.match(log.client, /^pretend-ai/);
     assert.equal(log.person, 'Orapin Sriwaree');
     assert.equal(log.arguments.query, 'ของแตกต้องทำยังไง');
 
     const none = await ai.request('tools/call', { name: 'brain_search', arguments: { query: 'วิธีทำพิซซ่า' } });
-    assert.match(none.result.content[0].text, /^ไม่มีใน Brain/);
+    assert.match(none.result.content[0].text, /^Not in Brain/);
     const read = await ai.request('tools/call', { name: 'brain_read', arguments: { project: 'ตอบลูกค้าตามนโยบาย', note: 'ของแตกระหว่างส่ง' } });
     assert.match(read.result.content[0].text, /<note>/);
     const map = await ai.request('tools/call', { name: 'brain_map', arguments: {} });
@@ -124,9 +124,9 @@ test('a key reads only what its person may: a builder their own projects, staff 
   assert.doesNotMatch(map.stdout, /ตอบลูกค้าตามนโยบาย/);
   const other = await commandLine(key, 'brain_search', { query: 'ของแตก', project: 'customer-reply' });
   assert.equal(other.status, 1);
-  assert.match(other.stdout, /ไม่พบโปรเจกต์นี้/);
+  assert.match(other.stdout, /no such project/);
   const staff = await makeKey('staff');
-  assert.match((await commandLine(staff.key, 'brain_map', {})).stdout, /ไม่มี Brain ที่อ่านได้/);
+  assert.match((await commandLine(staff.key, 'brain_map', {})).stdout, /no Brain notes/);
 });
 
 test('a cancelled key stops working at once, on stdio and on the command line', async () => {
@@ -139,11 +139,11 @@ test('a cancelled key stops working at once, on stdio and on the command line', 
     assert.equal((await admin.post(`/api/mcp-keys/${made.id}/revoke`)).status, 200);
     const after = await ai.request('tools/call', { name: 'brain_map', arguments: {} });
     assert.equal(after.result.isError, true);
-    assert.match(after.result.content[0].text, /ใช้ไม่ได้/);
+    assert.match(after.result.content[0].text, /does not work/);
   } finally { ai.close(); }
   const cli = await commandLine(made.key, 'brain_map', {});
   assert.equal(cli.status, 1);
-  assert.match(cli.stderr, /ใช้ไม่ได้/);
+  assert.match(cli.stderr, /does not work/);
 });
 
 test('a key lasts 30 days unless the admin picks other; past its date it stops, and a key with no date never works', async () => {
@@ -160,7 +160,7 @@ test('a key lasts 30 days unless the admin picks other; past its date it stops, 
   app.context.db.prepare('UPDATE mcp_keys SET expires_at = ? WHERE id = ?').run(new Date(Date.now() - 1000).toISOString(), plain.id);
   const late = await commandLine(plain.key, 'brain_map', {});
   assert.equal(late.status, 1);
-  assert.match(late.stderr, /หมดอายุ/);
+  assert.match(late.stderr, /has run out/);
   app.context.db.prepare('UPDATE mcp_keys SET expires_at = NULL WHERE id = ?').run(week.id);
   assert.equal((await commandLine(week.key, 'brain_map', {})).status, 1, 'a key from before expiry existed does not work');
 });

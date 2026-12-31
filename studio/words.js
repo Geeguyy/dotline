@@ -159,7 +159,7 @@ const en = {
   'start.workflow.untitled': 'Untitled workflow',
   'start.more': 'More ways and options',
   'start.sample': 'Try the sample skill',
-  'start.sampleWhy': 'Video wording cleanup, for those who have none.',
+  'start.sampleWhy': 'An example to begin with, for those who have none.',
   'start.advanced': 'Advanced options',
   'start.advancedWhy': 'Owner, reviewer, agent, who can see it.',
   'start.owner': 'Owner',

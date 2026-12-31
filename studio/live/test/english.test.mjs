@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { lackWords, rowWords, say, testWords } from '../english.js';
+import { lackWords, rowWords, say, testWords, failLine, whyWords } from '../english.js';
 const TH = /[\u0E00-\u0E7F]/, read = (f) => fs.readFileSync(new URL(`../../../server/${f}`, import.meta.url), 'utf8');
 test('every code the checks can give has an English sentence, and none falls back', () => {
   const codes = new Set(['steps/bindings.ts', 'architect/draft.ts', 'architect/change.ts'].flatMap((f) => [...read(f).matchAll(/(?:code: '|add\('|say\(')([a-z]+(?:-[a-z]+)+|unbound)'/g)].map((m) => m[1])));
@@ -19,4 +19,9 @@ test('an empty answer, an open result and an empty field are said in English', (
   assert.equal(testWords('AI ตอบว่าง'), 'The AI gave an empty answer'); assert.equal(testWords('หยุดที่ขั้น "Write": AI ตอบว่าง'), 'It stopped at “Write”: The AI gave an empty answer');
   assert.equal(testWords('ผล: ยังไม่ได้ตัดสิน\nดี'), 'Result: not decided\nดี'); assert.equal(testWords('ผล: ผ่าน'), 'Result: passed'); assert.equal(testWords('ผล: ไม่ผ่าน'), 'Result: not passed');
   assert.equal(testWords('Fee: ยังว่างอยู่'), 'Fee is empty'); assert.equal(testWords('เคสนี้ใส่ไม่ครบตามฟอร์ม: Fee, Date ยังว่างอยู่'), 'The case does not fill the form: Fee, Date is empty');
+});
+test('a check that failed is told by the line that failed, not by the first of its lines; a case kept without a reason takes it from there', () => {
+  const output = 'ผ่าน: 112 ตัวอักษร ไม่เกิน 700\nPassed: The reply is polite.\nไม่ผ่าน: The reply does not contain the word BANANA.', done = [{ n: 1, step: 's4', output }, { n: 2, step: 's4', output: 'ผ่าน: 90 ตัวอักษร ไม่เกิน 700' }];
+  assert.equal(failLine(output), 'Not passed: The reply does not contain the word BANANA.'); assert.equal(failLine('ผ่าน: 90 ตัวอักษร ไม่เกิน 700'), '');
+  assert.equal(whyWords({ n: 1, why: '' }, done), 'Not passed: The reply does not contain the word BANANA.'); assert.equal(whyWords({ n: 2, why: null }, done), ''); assert.equal(whyWords({ n: 1, why: 'ไม่มีคำว่า "x"' }, done), testWords('ไม่มีคำว่า "x"'));
 });

@@ -33,7 +33,7 @@ const LACK = {
 /** one thing that is missing, { code, step, field, words }, in a draft */
 export function lackWords(x, draft) {
   if (!thai(bare(x.words))) return x.words;
-  const at = draft?.steps?.findIndex((s, i) => (s.id ?? `s${i + 1}`) === x.step) ?? -1, step = at >= 0 ? `Step “${draft.steps[at].name || at + 1}”` : 'A step', said = names(x.words), field = draft?.fields?.find((f) => f.id === x.field)?.name, tool = x.code === 'tool-wanted' ? said[1] : said[0];
+  const at = draft?.steps?.findIndex((s, i) => (s.id ?? `s${i + 1}`) === x.step) ?? -1, step = at >= 0 ? `Step “${draft.steps[at].name || at + 1}”` : 'A step', said = names(x.words), field = draft?.fields?.find((f) => f.id === x.field)?.name?.replace(/^ช่องที่ (\d+)$/, 'Input $1'), tool = x.code === 'tool-wanted' ? said[1] : said[0];
   return LACK[x.code]?.({ step, words: String(x.words ?? ''), port: x.field, tool, out: draft?.outputs?.find((o) => o.id === x.field)?.name ?? x.field, field }) ?? `${x.step ? step : 'The draft'}: something does not fit yet (${x.code}).`;
 }
 
@@ -41,6 +41,9 @@ const OP = { 'add-step': 'Add the step', 'change-step': 'Change the step', 'remo
 // the tools that come with the app have a Thai name on the server
 const TOOL = { today: 'Today', extract: 'Take facts out of a text', 'table-lookup': 'Look up in a table', 'compare-numbers': 'Compare numbers', 'text-rule': 'Check a text by rule' };
 export const toolName = (id, name) => TOOL[id] ?? name;
+const PORT = { text: 'Text', value: 'Value to look for', left: 'Number to check', right: 'Compare with' };
+/** the name of an input of a tool: ours in English, that of a tool someone added as it is */
+export const portName = (tool, port, name) => (TOOL[tool] && PORT[port]) || name;
 
 /** one line of a change, { op, words }: what would be done, and to what */
 export const rowWords = (x) => (!thai(bare(x.words)) ? x.words : `${OP[x.op] ?? 'A change the app does not know'}${names(x.words)[0] ? ` “${names(x.words)[0]}”` : ''}`);
@@ -69,11 +72,13 @@ const SAYS = [
 ];
 /** the last words, for a reason nobody foresaw: what holds, and what a person can do */
 const UNKNOWN = 'This could not be done, and nothing was changed. Reload the page and try once more. If it stays, tell the owner of the app what you pressed.';
-/** a refusal of the server */
-export function say(text) {
+/** a refusal of the server in English, or null when nobody foresaw it */
+export function known(text) {
   const t = String(text ?? '').trim();
-  return !thai(bare(t)) ? t : SAYS.find(([re]) => re.test(t))?.[1] ?? UNKNOWN;
+  return !thai(bare(t)) ? t : SAYS.find(([re]) => re.test(t))?.[1] ?? null;
 }
+/** a refusal of the server */
+export const say = (text) => known(text) ?? UNKNOWN;
 
 // what the checks and the verdict of a test say (server/steps/rules.ts, server/evals.ts): each piece by its form, and what a person or an AI wrote stays as it is
 const MONTHS = { มกราคม: 'January', กุมภาพันธ์: 'February', มีนาคม: 'March', เมษายน: 'April', พฤษภาคม: 'May', มิถุนายน: 'June', กรกฎาคม: 'July', สิงหาคม: 'August', กันยายน: 'September', ตุลาคม: 'October', พฤศจิกายน: 'November', ธันวาคม: 'December' }, DAYS = { จันทร์: 'Monday', อังคาร: 'Tuesday', พุธ: 'Wednesday', พฤหัสบดี: 'Thursday', ศุกร์: 'Friday', เสาร์: 'Saturday', อาทิตย์: 'Sunday' };
@@ -101,3 +106,7 @@ export function testWords(text) {
   return String(text ?? '').split('\n').map((line) => dateWords(line).split(' · ').map((x) => { for (const [re, to] of TEST) if (re.test(x)) return testWords.rest(x.replace(re, to)); return x; }).join(' · ')).join('\n');
 }
 testWords.rest = (x) => { const m = /^(It did not ask first\. |It stopped at “[^”]*”: |The case does not fill the form: |Not passed: |Passed: )([\s\S]*)$/.exec(x); return m ? m[1] + testWords(m[2]) : x; };
+/** the line of a check that did not pass, or '' */
+export const failLine = (output) => testWords(String(output ?? '').split('\n').find((l) => /^(?:ไม่ผ่าน|Not passed): /.test(l)) ?? '');
+/** why a case of a round did not pass. One kept without a reason takes it from the check of its own that failed */
+export const whyWords = (c, done) => testWords(c.why) || done.filter((x) => x.n === c.n).map((x) => failLine(x.output)).find(Boolean) || '';

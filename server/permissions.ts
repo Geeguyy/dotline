@@ -19,7 +19,6 @@ export type Action =
   | 'version.setLive'  // go back to the version that was in use before
   | 'version.deliver'  // set a tested version live oneself: no role has it, only the owner of the project in the latest app (OWNS below)
   | 'brain.read'       // read and search (by code, no AI) the project's Brain
-  | 'brain.system'     // read the shared notes on how this app works
   | 'brain.ask'        // ask the AI about Brain, practise, across every project (admin only for now)
   | 'mcp.manage'       // make and cancel keys for an AI outside the app, and see what it read
   | 'ai.manage'        // choose which AI brands the company may use, and the API money limit per day
@@ -37,9 +36,9 @@ export type Action =
 
 const ALLOWED: Record<Role, Action[]> = {
   user: ['job.create', 'job.readOwn', 'job.answer', 'job.send', 'wish.create'],
-  builder: ['job.create', 'job.readOwn', 'job.answer', 'job.send', 'wish.create', 'job.readAll', 'job.retry', 'engineer.read', 'workflow.edit', 'eval.run', 'try.run', 'review.send', 'brain.read', 'brain.system'],
+  builder: ['job.create', 'job.readOwn', 'job.answer', 'job.send', 'wish.create', 'job.readAll', 'job.retry', 'engineer.read', 'workflow.edit', 'eval.run', 'try.run', 'review.send', 'brain.read'],
   // no workflow.edit and no eval.run: an admin reads a builder's project, tries it, and decides; the builder changes it
-  admin: ['job.create', 'job.readOwn', 'job.answer', 'job.send', 'wish.create', 'job.readAll', 'job.retry', 'engineer.read', 'try.run', 'review.decide', 'version.setLive', 'brain.read', 'brain.system', 'brain.ask', 'mcp.manage', 'ai.manage', 'admin.read', 'audit.read', 'people.manage', 'project.manage', 'front.manage', 'quota.manage'],
+  admin: ['job.create', 'job.readOwn', 'job.answer', 'job.send', 'wish.create', 'job.readAll', 'job.retry', 'engineer.read', 'try.run', 'review.decide', 'version.setLive', 'brain.read', 'brain.ask', 'mcp.manage', 'ai.manage', 'admin.read', 'audit.read', 'people.manage', 'project.manage', 'front.manage', 'quota.manage'],
   // the owner runs the app: no project, no company, no people or work; only the app's own pages
   owner: ['owner.read', 'db.read', 'local.allow', 'agent.manage'],
 };

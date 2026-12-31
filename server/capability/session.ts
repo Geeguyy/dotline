@@ -21,10 +21,10 @@ export const standing = (r: Row): 'open' | 'ended' | 'expired' => (r.ended_at ||
 export const sessionOf = (db: Db, keyId: string): Row | null => (db.prepare(`${READ} WHERE s.key_id = ?`).get(keyId) as Row | undefined) ?? null;
 /** what such a key opens: this one draft, while the session is open and the one who opened it still owns the project */
 export function sessionAt(context: AppContext, who: Caller, s: Row, app: unknown): Context {
-  if (standing(s) !== 'open') throw new McpRefusal('key_revoked', 'ช่วงทดสอบนี้จบแล้ว เปิดช่วงใหม่ในหน้า Testing', undefined, 401);
-  if (app !== s.project) throw new McpRefusal('no_scope', 'รหัสนี้เปิดได้เฉพาะ workflow ที่กำลังทดสอบ', 'This key opens the one workflow of its test session and nothing else. Call apps_list.');
+  if (standing(s) !== 'open') throw new McpRefusal('key_revoked', 'This test session has ended. Open a new one on the Testing page.', undefined, 401);
+  if (app !== s.project) throw new McpRefusal('no_scope', 'This key opens only the workflow that is being tested.', 'This key opens the one workflow of its test session and nothing else. Call apps_list.');
   const project = context.projects().find((p) => p.id === s.project);
-  if (!project || ownerIdOf(context.db, s.project) !== who.user.id) throw new McpRefusal('not_found', 'ไม่พบ workflow นี้');
+  if (!project || ownerIdOf(context.db, s.project) !== who.user.id) throw new McpRefusal('not_found', 'This workflow was not found.');
   if (archivedOf(context.db, s.project)) throw new McpRefusal('app_paused', PAUSED);
   return { ...context, project: forTrial(project, s.id), door: 'mcp', keyId: who.keyId, trial: true };
 }
