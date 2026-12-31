@@ -260,7 +260,9 @@ async function oneCase(context: Context, user: User, version: Version, c: CaseRo
   const rows = db.prepare('SELECT step, ok, failed, kind, output, evidence FROM studio_test_steps WHERE run = ? AND n = ? ORDER BY id').all(c.run, c.n) as { step: string; ok: number | null; failed: number; kind: string; output: string; evidence: string }[];
   // a check that failed before a person looked is of this round too, though it stands in rows and not in what came back now
   const open = rows.find((x) => x.kind === 'check' && x.evidence !== 'simulated' && /^ยังไม่ได้ตัดสิน: /m.test(x.output)); // a check nobody could judge says nothing for the case: it is not passed
-  const by = fault || !end ? { got: 'error', right: false, why: fault } : judgeCase(held, end), judged = open && by.right && by.got === 'pass' ? { got: 'error', right: false, why: /^ยังไม่ได้ตัดสิน: .*$/m.exec(open.output)![0] } : by, bad = judged !== by ? open : rows.findLast((x) => x.failed || x.ok === 0) ?? rows.findLast((x) => ['ai', 'tool'].includes(x.kind)) ?? rows.at(-1);
+  const said = fault || !end ? { got: 'error', right: false, why: fault } : judgeCase(held, end);
+  // a check said no, a person let the answer go on, and the case failed for it: it says which check
+  const no = said.right || said.why ? null : rows.findLast((x) => x.kind === 'check' && x.ok === 0 && x.evidence !== 'person' && /^ไม่ผ่าน: /m.test(x.output)), by = no ? { ...said, why: `ข้อตรวจไม่ผ่าน: ${[...no.output.matchAll(/^ไม่ผ่าน: (.*)$/gm)].map((m) => m[1]).join(' · ')}` } : said, judged = open && by.right && by.got === 'pass' ? { got: 'error', right: false, why: /^ยังไม่ได้ตัดสิน: .*$/m.exec(open.output)![0] } : by, bad = judged !== by ? open : rows.findLast((x) => x.failed || x.ok === 0) ?? rows.findLast((x) => ['ai', 'tool'].includes(x.kind)) ?? rows.at(-1);
   close(db, c, judged, judged.right ? null : bad?.step ?? null, fault || !end || end instanceof Stopped ? '' : end.draft);
   return false;
 }
