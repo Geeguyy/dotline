@@ -24,7 +24,7 @@ Use this skill when a customer writes in and a member of the team wants a reply 
 ## Steps
 1. Read the message and say in one word what kind it is: question, complaint or return.
 2. Note what is missing to answer it, such as the order number.
-3. Draft the reply: thank the customer, answer what can be answered, and ask only for what is missing.
+3. Draft the reply: thank the customer, answer what can be answered, and ask for what is missing.
 4. Check the reply against the rules.
 5. Ask a person to approve the reply.
 
