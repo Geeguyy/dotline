@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "milestone": 4,
-  "description": "A company makes, tests, delivers and uses AI workflows, with versions, test cases and a person who approves. A preview on made-up data.",
+  "description": "A company makes, tests, delivers and uses AI workflows, with versions, test cases and a person who approves.",
   "type": "module",
   "engines": { "node": ">=26" },
   "scripts": {
