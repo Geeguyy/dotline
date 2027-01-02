@@ -16,3 +16,7 @@ test('a file beside words, one that may be left out, and one taken away', () => 
   const gone = { ...formOf(rows[0], NOTE, may), files: {} }, [row] = saveCase(rows, NOTE, 'C-1', gone, 'later', may).rows; assert.deepEqual([row.files, row.input], [undefined, { note: 'blue' }]);
   const bare = { ...formOf(null, [], FILES), name: 'A', expect: 'x', empty: true }; assert.deepEqual(wrongIn(bare, null, FILES), {}, 'left empty on purpose');
 });
+test('a case about the length alone is saved without the file the workflow needs, and a new case is not', () => {
+  const edge = { id: 'C-9', name: '281 characters', edge: { step: 's1', n: 281 }, want: 'reject', expect: '' }, long = { ...edge, want: 'pass', expect: 'x' };
+  for (const c of [edge, long]) assert.deepEqual(wrongIn(formOf(c, [], FILES), c, FILES), {}); assert.deepEqual(Object.keys(wrongIn({ ...formOf(null, [], FILES), name: 'A', expect: 'x' }, null, FILES)), ['file-photo']);
+});

@@ -20,7 +20,7 @@ export function wrongIn(f, was = null, files = []) {
   const err = {};
   if (!f.name.trim()) err.name = w('cs.need.name');
   if (!f.empty && !Object.values(f.given).some((x) => x.trim()) && !Object.keys(f.files).length && !files.some((x) => x.must)) err[files.length && !Object.keys(f.given).length ? `file-${files[0].id}` : 'input'] = w('cs.need.input');
-  if (!f.empty && !['ask', 'reject'].includes(was?.want)) for (const x of files) if (x.must && !f.files[x.id]) err[`file-${x.id}`] = w('cs.need.file');
+  if (!f.empty && !was?.edge && !['ask', 'reject'].includes(was?.want)) for (const x of files) if (x.must && !f.files[x.id]) err[`file-${x.id}`] = w('cs.need.file');
   if (!linesOf(f.expect).length && !linesOf(f.must).length && !['ask', 'reject'].includes(was?.want) && !was?.reply) err.expect = w('cs.need.expected');
   if (was?.important === true && !f.critical && !f.why.trim()) err.why = w('cs.need.why');
   return err;

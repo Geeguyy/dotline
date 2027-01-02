@@ -9,7 +9,7 @@ import '../words.engineering.js';
 import { w } from '../words.js';
 import { open, redraw, sub, canEditTest } from '../testing/parts.js';
 import { mdOf } from '../brain/item.js';
-import { givenWords, testWords } from './english.js';
+import { givenWords, sentWords, testWords } from './english.js';
 import { wordOf } from './caseWords.js';
 import { answersRead, kindOf } from './map.js';
 import { graphOf } from '../model.js';
@@ -38,7 +38,7 @@ export function liveEvaluation(ctx, id) {
   if (!e) return frame(w('te.evaluation'), bar, h('p', { class: 'pad muted', role: 'status' }, w('ev2.reading'))); if (e.refused) return frame(w('te.evaluation'), bar, h('p', { class: 'pad err', role: 'alert' }, e.refused));
   return frame(w('te.evaluation'), bar, h('p', { class: 'pad ink2', id: 'ev-sum' }, w('cp.passed', { v: ranAs(e), n: e.right, of: e.of }), ` · ${dayTime(e.at)} · `, h('a', { href: sub(route, p, `run/${e.id}`) }, w('tc.openRun', { id: e.id }))), e.cases.map((c) => {
     const key = `ev/${e.id}/${c.n}`; return h('section', { class: 'ev-case', 'data-case': c.id }, h('div', { class: 'tc-now' }, h('h3', null, c.name), mark(c.state, c.simulated)), c.why && c.state !== 'pass' ? h('p', null, testWords(c.why)) : null,
-      h('table', { class: 'table' }, h('thead', null, h('tr', null, ['criterion', 'expected', 'actual', 'result', 'judge'].map((k) => h('th', { scope: 'col' }, w(`ev2.${k}`))))), h('tbody', null, c.criteria.map((x) => h('tr', { 'data-result': x.result }, h('td', null, x.name), h('td', null, ['Must contain', 'Must not contain'].includes(x.name) ? wordOf(x.expected, ctx.p.live.outputs) : x.expected), h('td', null, testWords(x.actual) || '—', x.evidence ? h('div', { class: 'small muted ev-e' }, testWords(x.evidence)) : null), h('td', { class: 'nw' }, mark(x.result, x.simulated)), h('td', null, w(`ev2.${x.judge}`)))))),
+      h('table', { class: 'table' }, h('thead', null, h('tr', null, ['criterion', 'expected', 'actual', 'result', 'judge'].map((k) => h('th', { scope: 'col' }, w(`ev2.${k}`))))), h('tbody', null, c.criteria.map((x) => h('tr', { 'data-result': x.result }, h('td', null, x.name), h('td', null, ['Must contain', 'Must not contain'].includes(x.name) ? wordOf(x.expected, ctx.p.live.outputs) : x.expected), h('td', null, testWords(x.actual) || '—', x.evidence ? h('div', { class: 'small muted ev-e' }, testWords(sentWords(x.evidence))) : null), h('td', { class: 'nw' }, mark(x.result, x.simulated)), h('td', null, w(`ev2.${x.judge}`)))))),
       c.approvals.length ? h('p', { class: 'small' }, `${w('ev2.approval')}: `, c.approvals.map((a) => `${a.said}, ${a.by} (${a.step})`).join('; ')) : null,
       h('details', { open: open.get(key) ?? false, onToggle: (x) => open.set(key, x.currentTarget.open) }, h('summary', null, w('ev2.raw')), h('h4', null, w('ev2.in')), text(ctx, inputOf(c.input)), h('h4', null, w(c.output_is === 'last_step' ? 'ev2.lastOut' : 'ev2.out')), text(ctx, c.output, c.output_is === 'last_step')));
   }));
