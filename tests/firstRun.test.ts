@@ -15,6 +15,10 @@ test('the way from Platform Admin to Engineering is there at every width; only t
   const css = fs.readFileSync(new URL('../web/platform-admin/app.css', import.meta.url), 'utf8'), hidden = [...css.matchAll(/([^{}]*)\{\s*display:\s*none;?\s*\}/g)].flatMap((m) => m[1].split(',')).map((s) => s.trim());
   assert.ok(hidden.includes('.app .fold-btn')); assert.deepEqual(hidden.filter((s) => /\.nav-end$|#to-engineering$/.test(s)), []);
 });
+test('where the menu of Platform Admin is icons only, no two of them look the same', () => {
+  const js = fs.readFileSync(new URL('../web/platform-admin/app.js', import.meta.url), 'utf8'), menu = [...js.match(/const MENU = .*/)![0].matchAll(/\['\w+', '(\w+)'\]/g)].map((m) => m[1]), icons = [...menu, js.match(/id: 'to-engineering'.*?icon\('(\w+)'\)/)![1]];
+  assert.equal(icons.length, 8); assert.equal(new Set(icons).size, icons.length, icons.join(', '));
+});
 test('the file chosen on the form of a case is saved with it, and the case runs with it; what names no file of the project is refused', async () => {
   const id = ok(await me.post('/api/projects', { name: 'Photos', about: '', from: 'draft' })).id as string, form = [{ id: 'photo', name: 'Photo', kind: 'file', accept: 'image', must: true }, { id: 'note', name: 'Note', kind: 'long' }];
   await layFiles(me, id, { 'draft/flow.json': { outputs: [{ id: 'note', name: 'Note', kind: 'text', from: 'field:note' }], steps: [{ id: 'short', name: 'Short', who: 'code', kind: 'check', from: 'field:note', check: [{ rule: 'length', max: 20 }], onFail: { do: 'stop' } }] }, 'draft/form.json': { fields: form }, 'draft/cases.json': { cases: [] } });

@@ -14,7 +14,8 @@ function blockAfter(rows, at, folded) {
 export function parseSkill(text) {
   const out = { name: null, description: null, sections: [], constraints: [], files: [] };
   let body = text.replace(/\r\n/g, '\n');
-  const fm = /^---\n([\s\S]*?)\n---\n?/.exec(body);
+  // one that nobody closed ends with its last line of a name and a value
+  const fm = /^---\n([\s\S]*?)\n---\n?/.exec(body) ?? /^---\n((?:[A-Za-z][\w-]*:.*(?:\n|$)|[ \t]+\S.*(?:\n|$))+)/.exec(body);
   if (fm) {
     const rows = fm[1].split('\n');
     for (const [i, line] of rows.entries()) {
@@ -46,7 +47,7 @@ export function parseSkill(text) {
     }
   }
   if (!out.description) {
-    const first = lines.find((l) => l.trim() && !/^#/.test(l));
+    const first = lines.find((l) => l.trim() && !/^#|^-{3,}\s*$/.test(l));
     out.description = first?.trim() ?? '';
   }
   return out;

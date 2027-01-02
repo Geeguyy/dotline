@@ -54,6 +54,8 @@ function nodeBack(n, w, row0, beside0, tools) {
     }
   }
   for (const k of BESIDE) if (k in n ? !same(n[k], w[k]) : k in beside) set(k, n[k]);
+  // what the Architect said that the AI of the person must be able to do stands in the row as well: Overview reads it there, and the next change would bring it back
+  if (row.ability && !same(n.capability, w.capability)) row = none(n.capability) ? without(row, 'ability') : { ...row, ability: n.capability };
   // the AI is given what the row names, so a Skill or a note that is bound or taken off is written there too
   if (w.of === 'step' && kindOf(row) === 'ai') {
     if (!same(n.skill, w.skill)) { const rest = list(row.skills).filter((r) => ![n.skill?.id, w.skill?.id].includes(skillRef(r)?.id)); row = { ...row, skills: [...rest, ...(n.skill ? [`${n.skill.id}@${n.skill.version}`] : [])] }; }

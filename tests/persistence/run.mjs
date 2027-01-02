@@ -39,7 +39,7 @@ const gitClean = (clone) => check(`git status of ${path.basename(clone)}`, () =>
 });
 
 // ---------- what is on the disk while the app is stopped ----------
-/** the last look at the sign-in of the AI is written again at every start; every other row has to stay as it is, letter for letter */
+/** the last look at the sign-in of the AI is written again at every start, and the first one of a program may come after the second start; every other row has to stay as it is, letter for letter */
 const MAY_MOVE = new Set(['ai_connections']);
 const disk = () => ({ ...readDb(dataDir, at('scratch')), projects: filesIn(path.join(dataDir, 'projects')), uploads: filesIn(path.join(dataDir, 'uploads')) });
 const countsOf = (d) => Object.entries(d.tables).filter(([, r]) => r.length).map(([t, r]) => `${t} ${r.length}`).join(', ');
@@ -53,7 +53,7 @@ function sameDisk(is, was, grows, moves = MAY_MOVE) {
     const have = new Map(); for (const r of now) have.set(r, (have.get(r) ?? 0) + 1); const lost = old.filter((r) => { const k = have.get(r) ?? 0; have.set(r, k - 1); return k < 1; });
     that(!lost.length, `${lost.length} of ${old.length} rows of ${t} are gone or changed, as ${lost[0]?.slice(0, 200)}`);
   }
-  if (grows) same(more, grows, 'what grew');
+  if (grows) same({ ...more, ai_connections: undefined }, { ...grows, ai_connections: undefined }, 'what grew');
   return `all ${total(was)} rows of ${many(was.tables)} tables are there unchanged, integrity ok; new: ${Object.entries(more).map(([t, n]) => `${t} +${n}`).join(', ') || 'nothing'}`;
 }
 const sameFiles = (is, was) => { same(is.projects, was.projects, 'a project file'); same(is.uploads, was.uploads, 'an upload'); return `${many(is.projects)} project files sha ${printOf(is.projects)}, ${many(is.uploads)} upload sha ${short(Object.values(is.uploads)[0])}`; };
