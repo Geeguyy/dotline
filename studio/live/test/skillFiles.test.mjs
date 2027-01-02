@@ -33,3 +33,8 @@ test('a file whose name the server would not take is named before anything is ma
   for (const [names, said] of [[['R&D.md'], /R&D\.md cannot go/], [['a+b.md'], /a\+b\.md cannot go/], [['policy.md', '../policy.md'], /\.\.\/policy\.md would have the same name as policy\.md/], [['../SKILL.md'], /same name as SKILL\.md/], [['a..b.md'], /cannot go/]]) { const s = of(...names); assert.match(wrongName(s) ?? '', said); assert.equal(takes(s), false, names.join()); }
   for (const names of [['tone.md', 'docs/tone.md'], ['../shared/กฎ 1.md']]) { assert.equal(wrongName(of(...names)), null); assert.equal(takes(of(...names)), true); }
 });
+test('front matter that nobody closed is read as far as it goes, and a line of dashes is no description', () => {
+  const of = (text) => { const { name, description, constraints } = parseSkill(text); return [name, description, constraints.length]; };
+  assert.deepEqual(of('---\nname: must-reply\ndescription: Reads a request.\n\n# Reply\nBe kind.\n'), ['must-reply', 'Reads a request.', 0]); assert.deepEqual(of('---\nname: a\ndescription: >-\n  One.\n  Two.\n# Reply\nBe kind.'), ['a', 'One. Two.', 0]);
+  assert.deepEqual(of('---\n# Reply\nBe kind.\n'), ['Reply', 'Be kind.', 0]);
+});
