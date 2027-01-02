@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { MOST, filesOf, tooLong } from '../../start/skillFiles.js';
+import { MOST, filesOf, tooLong, wrongName } from '../../start/skillFiles.js';
 import { parseSkill } from '../../start/skillParse.js';
 import { w } from '../../words.js';
 import * as server from '../../../server/architect/skill.ts';
@@ -27,4 +27,9 @@ test('the page and the server hold the same limits, and the page says plainly wh
 test('the page does not say that the Skill stays in the browser: the server and the AI read it', () => {
   assert.match(w('start.skill.drop'), /sent to the AI/); assert.doesNotMatch(w('start.skill.drop'), /browser only|no file leaves/);
   assert.match(fs.readFileSync(new URL('../at/store.js', import.meta.url), 'utf8'), /files: filesOf\(skill\)/);
+});
+test('a file whose name the server would not take is named before anything is made', () => {
+  const of = (...names) => ({ text: '# A', parsed: { files: names.map((name) => ({ name, state: 'attached', text: 'x' })) } }), takes = (s) => { try { server.briefOf('', filesOf(s)); return true; } catch { return false; } };
+  for (const [names, said] of [[['R&D.md'], /R&D\.md cannot go/], [['a+b.md'], /a\+b\.md cannot go/], [['policy.md', '../policy.md'], /\.\.\/policy\.md would have the same name as policy\.md/], [['../SKILL.md'], /same name as SKILL\.md/], [['a..b.md'], /cannot go/]]) { const s = of(...names); assert.match(wrongName(s) ?? '', said); assert.equal(takes(s), false, names.join()); }
+  for (const names of [['tone.md', 'docs/tone.md'], ['../shared/กฎ 1.md']]) { assert.equal(wrongName(of(...names)), null); assert.equal(takes(of(...names)), true); }
 });

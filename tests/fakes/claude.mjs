@@ -24,4 +24,5 @@ const question = path.join(home, 'answer-ask.json'); // a question about a draft
 // a change of a draft has a form of its own: its answer, when one was laid, lies beside the first
 const change = path.join(home, 'answer-change.json'), answer = JSON.parse(fs.readFileSync(args.join(' ').includes('read-only answer') && fs.existsSync(question) ? question : args.join(' ').includes('add-step') && fs.existsSync(change) ? change : path.join(home, 'answer.json'), 'utf8'));
 const model = args[args.indexOf('--model') + 1];
-console.log(JSON.stringify({ is_error: false, structured_output: answer, usage: { input_tokens: 200, output_tokens: 30 }, modelUsage: { [model]: {} } }));
+if (args.includes('stream-json')) console.log(JSON.stringify({ type: 'system', subtype: 'init' }));
+console.log(JSON.stringify({ type: 'result', is_error: false, structured_output: answer, usage: { input_tokens: 200, output_tokens: 30 }, modelUsage: { [model]: {} } }));

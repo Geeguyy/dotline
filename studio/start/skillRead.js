@@ -5,7 +5,7 @@ import { btn } from '../ui/parts.js';
 import { size } from '../ui/format.js';
 import { w } from '../words.js';
 import { parseSkill } from './skillParse.js';
-import { MOST, filesOf, stateOf, tooLong } from './skillFiles.js';
+import { MOST, filesOf, stateOf, tooLong, wrongName } from './skillFiles.js';
 import { sampleSkill, sampleSkillName } from '../fixtures/sampleSkill.js';
 
 const skillOf = (fileName, bytes, text) => ({ fileName, size: bytes, text, parsed: parseSkill(text) });
@@ -32,7 +32,7 @@ export function skillReading(skill, { redraw, remove }) {
   const fileRow = (f, i) => {
     const set = (state, focus) => { f.state = state; redraw(`sf-${focus}-${i}`); };
     const pick = h('input', { type: 'file', hidden: true, onChange: (e) => { const x = e.target.files[0]; e.target.value = ''; if (!x) return;
-      textOf(x, (text, error) => { const was = { ...f }; Object.assign(f, { as: x.name, size: x.size, text, state: 'attached' }); const why = error ?? tooLong(filesOf(skill)); if (why) { delete f.text; Object.assign(f, { as: was.as, size: was.size, state: was.state, error: why }); } else delete f.error; redraw(`sf-state-${i}`); }); } });
+      textOf(x, (text, error) => { const was = { ...f }; Object.assign(f, { as: x.name, size: x.size, text, state: 'attached' }); const why = error ?? wrongName(skill) ?? tooLong(filesOf(skill)); if (why) { delete f.text; Object.assign(f, { as: was.as, size: was.size, state: was.state, error: why }); } else delete f.error; redraw(`sf-state-${i}`); }); } });
     const state = stateOf(f);
     return h('div', { class: 'mf' },
       h('div', null, h('div', { class: 'nm' }, f.name), h('div', { class: 'why' }, f.code ? w('start.skill.codeNote') : state === 'attached' ? `${f.as} · ${size(f.size)}` : w('start.skill.mentioned')), f.error ? h('div', { class: 'err', role: 'alert' }, icon('warn'), f.error) : null),
