@@ -1,7 +1,7 @@
 // A step that uses a tool: one that comes with the app (builtIn.ts) or a system of the company (../connectors/). What it gives becomes the answer, or facts that later steps read.
 // Where each value comes from is written in the step: a field of the form, the whole message, the answer so far, a line another tool found, or words of the maker.
 import { askSystem } from '../connectors/connectors.ts';
-import { builtIn, type Line, type Settings, type ToolResult } from './builtIn.ts';
+import { builtIn, type Line, type Settings, type ToolResult, ownWords } from './builtIn.ts';
 import type { At, KindRun, RoundState } from './kinds.ts';
 import { fails, SKIP, type MadeStep } from './made.ts';
 import { madeTool, type MadeToolStep } from '../made/step.ts';
@@ -31,7 +31,7 @@ export const tool: KindRun = async (at, raw, state) => {
   const step = raw as ToolStep, own = builtIn(step.tool), given = Object.fromEntries(Object.entries(step.with ?? {}).map(([id, source]) => [id, valueOf(source, at, state)])), input = Object.entries(given).map(([k, v]) => `${k}: ${v}`).join('\n');
   if (state.set && step.put === 'answer') return void at.done(null, SKIP, { input, output: state.draft });
   let result: ToolResult, name = own?.name ?? step.tool;
-  if (own) result = own.run(given, step.set ?? {}, undefined, at.lang);
+  if (own) result = own.run(given, step.set ?? {}, undefined, at.lang, ownWords(at.lang, at.version.flow, at.held));
   else {
     const said = await askSystem(at.context, at.context.project, step.tool.replace(/^system:/, ''), given, { sort: at.job ? 'job' : 'try', job: at.job ?? null });
     name = said.name; result = said.ok ? { ok: true, lines: said.lines, said: `อ่าน "${name}" ได้ ${said.lines.length} ช่อง` } : { ok: false, lines: [], said: said.words, ...(said.code === 'not-found' ? { empty: true as const } : {}) };

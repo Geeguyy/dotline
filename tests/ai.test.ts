@@ -41,7 +41,7 @@ let claudeHome: string;
 before(async () => {
   claudeApi = await pretendServer((body) => ({ model: body.model, stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(ANSWER) }], usage: { input_tokens: 1000, output_tokens: 100 } }));
   openaiApi = await pretendServer((body) => ({ model: body.model, status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(ANSWER) }] }], usage: { input_tokens: 900, output_tokens: 90 } }));
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-ai-test-'));
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-ai-test-'));
   codexHome = path.join(temp, 'codex');
   fs.mkdirSync(codexHome);
   fs.writeFileSync(path.join(codexHome, 'answer.json'), JSON.stringify(ANSWER));

@@ -60,6 +60,7 @@ export type RoundInput = {
   passWaits?: true;                            // a trial with nobody there: what waits for a person goes on by itself
   job?: string;                                // the job it is for; none: a try
   files?: Record<string, string>;              // a try or a test: the file of a file field by its id, where the app keeps it (a try's upload, a case's file); a job reads its own uploads
+  held?: unknown;                              // a test: the case as it is kept
   onStep?: (name: string) => void;             // tells the job page which step is running
   onDone?: (step: StepOutcome) => void;        // each step as it ends, the one that failed too, so none is lost when the round stops
   onKept?: (state: RoundState, next: string) => void; // after a step ended well: what is known now, and the step that comes
@@ -78,7 +79,7 @@ export async function executeSteps(base: Context, input: RoundInput): Promise<Ex
   const llm: Llm = { ...base.llm, ask: (question) => { const request = { ...question, route: question.route ?? made }; asked = request; heldUsd = 0; return byClient ? byClient(request) : base.llm.ask({ ...request, onHold: (usd) => { heldUsd = usd; request.onHold?.(usd); } }); } };
   const context: Context = { ...base, llm }, answers = input.answers ?? [], message = withAnswers(input.message, answers);
   const state: RoundState = { ...newState(), ...input.from?.state }, began = Date.now() - (input.from?.offsetMs ?? 0);
-  const at = { context, version, message, input: inWords(version.form, input.input ?? {}), answers, feedback: input.feedback, before: input.before, knownRisk: input.knownRisk, lang: input.lang ?? 'th', mostTries: input.mostTries ?? 1, job: input.job, files: input.files, codes: input.input ?? {} };
+  const at = { context, version, message, input: inWords(version.form, input.input ?? {}), answers, feedback: input.feedback, before: input.before, knownRisk: input.knownRisk, lang: input.lang ?? 'th', mostTries: input.mostTries ?? 1, job: input.job, files: input.files, held: input.held, codes: input.input ?? {} };
   const ended = (waiting: Execution['waiting'] = null): Execution => ({ draft: state.draft, passed: !state.asking.length && !waiting && state.failed === 0, steps, asking: state.asking, risk: state.risk, sentences: state.sentences, to: state.to, waiting, state });
   // What the workflow says it gives out (flow.json outputs) is what the last person reads and what the job gives. Without this a person approved the short answer of the last step and never saw the report it had made (real run J-MX8KTRUT)
   const declared = ((flowOf(base.project, version) as { outputs?: { id: string; name: string; from: string; must?: boolean }[] }).outputs ?? []), outputs = declared.filter((o) => !o.from.startsWith('file:'));

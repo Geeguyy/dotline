@@ -50,7 +50,7 @@ export class Person {
   cookie = ''; project = '';
   constructor(url) { this.url = url; }
   async raw(method, at, { body, headers = {} } = {}) {
-    const r = await fetch(this.url + at, { method, body, redirect: 'manual', headers: { ...(this.cookie ? { cookie: this.cookie } : {}), ...(this.project ? { 'x-touchstone-project': this.project } : {}), ...headers } });
+    const r = await fetch(this.url + at, { method, body, redirect: 'manual', headers: { ...(this.cookie ? { cookie: this.cookie } : {}), ...(this.project ? { 'x-dotline-project': this.project } : {}), ...headers } });
     const set = r.headers.get('set-cookie'); if (set) this.cookie = set.split(';')[0];
     return r;
   }

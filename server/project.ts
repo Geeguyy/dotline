@@ -56,7 +56,7 @@ export function isJson(file: string): boolean {
   return ok;
 }
 
-/** the format of a project folder this app reads and writes. A folder or a file that says a higher one was made by a newer Touchstone: it is named, not opened */
+/** the format of a project folder this app reads and writes. A folder or a file that says a higher one was made by a newer dotline: it is named, not opened */
 export const FORMAT = 1;
 export const NEWER = 'ทำจาก dotline รุ่นใหม่กว่า อัปเดตแอปก่อนจึงจะเปิดได้';
 export const isNewer = (value: { formatVersion?: unknown }): boolean => value.formatVersion !== undefined && !(Number(value.formatVersion) <= FORMAT);

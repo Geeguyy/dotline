@@ -13,8 +13,8 @@ import { secretFile, showCommand } from '../server/setup.ts';
 import { Client } from './helpers.ts';
 
 for (const name of ['DOTLINE_DATA_DIR', 'DOTLINE_PROJECTS_DIR', 'DOTLINE_SAMPLES', 'DOTLINE_SETUP', 'DOTLINE_TRIAL_LOGIN', 'DOTLINE_PRIVATE_PROJECTS_DIR']) delete process.env[name];
-process.env.DOTLINE_LOCAL_DIR = path.join(os.tmpdir(), 'touchstone-no-config-here'); // what the config of this machine says is not asked
-const fresh = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-first-')), 'data');
+process.env.DOTLINE_LOCAL_DIR = path.join(os.tmpdir(), 'dotline-no-config-here'); // what the config of this machine says is not asked
+const fresh = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-first-')), 'data');
 type App = Awaited<ReturnType<typeof startApp>>;
 async function run(dataDir: string, look: (app: App, me: Client) => Promise<void>) {
   const config = loadLatestConfig({ port: 0, dataDir, privateProjectsDir: null, claudeBin: '/usr/bin/false', codexBin: '/usr/bin/false' }); seedLatest(config); const app = await startApp(config);
@@ -54,5 +54,5 @@ test('the terminal says the address, the file of the secret and a command that p
   await start(/Your data is in .*\n/, async (said) => { assert.match(said, /dotline is open at http/); assert.doesNotMatch(said, /secret|set ?up/i); });
 });
 test('the command is right for any folder name', () => {
-  for (const name of ['plain', 'two words', 'a"b', "it's", '$HOME `x` \\ !1']) { const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-cat-')), name); fs.writeFileSync(file, name); assert.equal(execFileSync('/bin/sh', ['-c', showCommand(file)], { encoding: 'utf8' }), name); }
+  for (const name of ['plain', 'two words', 'a"b', "it's", '$HOME `x` \\ !1']) { const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-cat-')), name); fs.writeFileSync(file, name); assert.equal(execFileSync('/bin/sh', ['-c', showCommand(file)], { encoding: 'utf8' }), name); }
 });

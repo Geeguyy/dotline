@@ -1,6 +1,6 @@
 // What was changed by hand on its way to the server: one press after the other, each on the revision the one before it gave. No DOM and no store here: tested without a browser.
 // post(project, item) → the server's answer · tell(project): how the saving stands has changed · done(project): all of it is kept · lost(project, items, error): refused, and what came after it was not sent.
-// Touchstone that does not answer is no refusal: the item stays and is sent again, with the same mark, so that one that did arrive is not done twice.
+// dotline that does not answer is no refusal: the item stays and is sent again, with the same mark, so that one that did arrive is not done twice.
 const pause = (ms) => new Promise((r) => { setTimeout(r, ms); });
 export const AWAY = 'dotline does not answer. Your change stays on this page and is sent again by itself.';
 export function saver({ post, tell = () => {}, done = () => {}, lost = () => {}, away = () => {}, wait = 2000 }) {

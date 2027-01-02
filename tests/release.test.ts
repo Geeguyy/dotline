@@ -12,7 +12,7 @@ test('without git the folder itself gives the same files, and not what the app w
   assert.deepEqual(filesInFolder().sort(), keptFiles().sort());
 });
 test('a copy without git has the same sha256; what the app writes does not change it, a changed or a new file does', () => {
-  const to = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-release-')), 'copy'); for (const f of keptFiles()) { fs.mkdirSync(path.dirname(path.join(to, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(to, f)); }
+  const to = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-release-')), 'copy'); for (const f of keptFiles()) { fs.mkdirSync(path.dirname(path.join(to, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(to, f)); }
   const was = stateOf(); assert.deepEqual(stateOf(to), was); assert.ok(was.files > 1000);
   fs.mkdirSync(path.join(to, 'data-latest', 'local'), { recursive: true }); fs.writeFileSync(path.join(to, 'data-latest', 'local', 'x.txt'), 'x'); fs.writeFileSync(path.join(to, '.env'), 'x'); assert.equal(stateOf(to).sha256, was.sha256);
   fs.appendFileSync(path.join(to, 'server', 'util.ts'), ' '); assert.notEqual(stateOf(to).sha256, was.sha256);

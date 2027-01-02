@@ -1,5 +1,5 @@
 // A job of the company done by a person's own AI, one step at a time: what each tool does (the tools themselves, and what they are called, are in tools.ts).
-// Touchstone hands out only the step that is due, checks what comes back with code, and keeps the record. What a client sends is data: it is never run, and never a decision. A person decides in Touchstone.
+// dotline hands out only the step that is due, checks what comes back with code, and keeps the record. What a client sends is data: it is never run, and never a decision. A person decides in dotline.
 import { isForAnother } from '../ai/recorded.ts';
 import { isPaused, PAUSED, visibleProjects } from '../access.ts';
 import type { User } from '../auth.ts';

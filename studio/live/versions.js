@@ -58,7 +58,7 @@ export function saveButton(ctx) {
 /** the drawing of a saved version */
 export const graphIn = (p, v) => { const g = toGraph(v.draft, v.canvas, asOf({ kind: p.mode === 'app' ? 'app' : 'workflow', id: p.id })); return { ...g, edges: g.edges.map((e, i) => ({ ...e, id: `e${i + 1}` })) }; };
 
-/** whether Touchstone can run this step alone */
+/** whether dotline can run this step alone */
 export const stepAlone = (s) => Boolean(s?.id) && ['ai', 'check', 'tool', 'sort'].includes(kindOf(s)) && s.where !== 'client' && !String(s.tool ?? '').startsWith('wanted:');
 function diffEl(x, nameOf) {
   if (!x) return h('p', { class: 'muted', role: 'status' }, w('vr.reading')); if (x.refused) return h('p', { class: 'err', role: 'alert' }, x.refused); if (!x.total) return h('p', { class: 'muted' }, w('vr.noDiff'));

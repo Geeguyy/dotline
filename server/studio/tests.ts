@@ -217,7 +217,7 @@ const runs1 = (context: Context, id: string, version: Version): Version => { con
 /** where a round of one step begins: at that step, with what the steps before it are said to have given */
 function fixtureOf(version: Version, step: string, c: MadeCase & { given?: Record<string, string> }) {
   const given = Object.entries(c.given ?? {}), state: RoundState = { ...newState(), draft: given.at(-1)?.[1] ?? '', gave: given.map(([id, text]) => ({ step: id, name: id, text })), facts: given.map(([name, value]) => ({ from: 'fixture', name, value })) };
-  return { message: c.message, input: c.input, version, from: { step, state, offsetMs: 0 } };
+  return { message: c.message, input: c.input, version, held: c, from: { step, state, offsetMs: 0 } };
 }
 /** one case, from where it stands. → true: it waits for a person, and the round with it */
 async function oneCase(context: Context, user: User, version: Version, c: CaseRow, goes: () => void): Promise<boolean> {

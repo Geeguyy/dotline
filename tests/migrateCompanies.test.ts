@@ -12,7 +12,7 @@ import { rebuildUsers, usersNeedRebuild } from '../server/migrateUsers.ts';
 const SCHEMA_BEFORE = fs.readFileSync(new URL('./fakes/schema-before-user-loop.sql', import.meta.url), 'utf8');
 
 test('if the row count after the copy is not the same, nothing changes', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-companies-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-companies-'));
   const file = path.join(dir, 'old.db');
   const db = new DatabaseSync(file);
   db.exec(`CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE, display_name TEXT NOT NULL,
@@ -28,7 +28,7 @@ test('if the row count after the copy is not the same, nothing changes', () => {
 
 /** a database from before the user loop, or from after it but before companies, with one session of a person who does not exist */
 function withDangling(tables: 'jobs' | 'users'): string {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-dangling-')), 'touchstone.db');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-dangling-')), 'touchstone.db');
   const db = new DatabaseSync(file);
   db.exec(tables === 'jobs' ? SCHEMA_BEFORE : SCHEMA_BEFORE.replace("'returned', 'failed'", "'returned', 'failed', 'asking', 'sent', 'held'"));
   if (tables === 'users') for (const c of ['request_id TEXT', 'queued_at TEXT', 'risk TEXT', 'risk_why TEXT', 'risk_by TEXT', 'attempts INTEGER NOT NULL DEFAULT 0', 'step_now TEXT', 'sent_by INTEGER', 'sent_at TEXT']) db.exec(`ALTER TABLE jobs ADD COLUMN ${c}`);
@@ -60,7 +60,7 @@ for (const table of ['jobs', 'users'] as const) {
 }
 
 test('test runs from before projects had their own: "draft" was customer-reply\'s; any other workflow counts for no project', () => {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-evals-')), 'touchstone.db');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-evals-')), 'touchstone.db');
   const db = new DatabaseSync(file);
   db.exec(SCHEMA_BEFORE);
   db.exec("INSERT INTO users (id, username, display_name, role, password_hash, created_at) VALUES (1, 'u', 'U', 'user', 'x', 'now')");

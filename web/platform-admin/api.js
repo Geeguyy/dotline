@@ -6,7 +6,7 @@ export const signedIn = (id) => { person = id; };
 export const whenSignedOut = (f) => { onOut = f; };
 export async function api(method, path, body = method === 'GET' ? undefined : {}) {
   let res;
-  try { res = await fetch(path, { method, headers: { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...(person === null ? {} : { 'x-touchstone-user': String(person) }) }, body: body === undefined ? undefined : JSON.stringify(body) }); } catch { throw Object.assign(new Error(w('shell.away')), { away: true }); }
+  try { res = await fetch(path, { method, headers: { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...(person === null ? {} : { 'x-dotline-user': String(person) }) }, body: body === undefined ? undefined : JSON.stringify(body) }); } catch { throw Object.assign(new Error(w('shell.away')), { away: true }); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) { const e = Object.assign(new Error(say(data.error ?? `${res.status}`)), { status: res.status, said: data.error ?? '' }); if (res.status === 401 && !path.startsWith('/api/login')) onOut(); throw e; }
   return data;

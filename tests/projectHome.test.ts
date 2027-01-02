@@ -12,7 +12,7 @@ import { Client } from './helpers.ts';
 
 for (const name of ['DATA_DIR', 'PROJECTS_DIR', 'SAMPLES', 'PRIVATE_PROJECTS_DIR']) for (const app of ['DOTLINE', 'TOUCHSTONE']) delete process.env[`${app}_${name}`];
 const REALS = ['dotline', 'Touchstone'].map((n) => path.join(os.userInfo().homedir, n)); // the folder of today, and the one from before the app was called dotline
-const fresh = () => fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-home-'));
+const fresh = () => fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-home-'));
 const config = (temp: string, more: Partial<Config> = {}) => loadLatestConfig({ port: 0, dataDir: path.join(temp, 'data'), projectsDir: path.join(temp, 'Projects'), privateProjectsDir: null, samples: true, claudeBin: '/usr/bin/false', codexBin: '/usr/bin/false', ...more });
 const folders = (temp: string) => fs.readdirSync(path.join(temp, 'Projects')).filter((n) => !n.startsWith('.')).sort();
 const noted = (temp: string) => JSON.parse(fs.readFileSync(path.join(temp, 'Projects', '.samples.json'), 'utf8'));

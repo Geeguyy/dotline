@@ -15,7 +15,7 @@ import { Client, fakeAi, settle, startTestApp, useLive } from './helpers.ts';
 let app: Awaited<ReturnType<typeof startApp>>;
 const as = async (username: string) => { const c = new Client(app.url); assert.equal((await c.post('/api/login/trial', { username })).status, 200); return c.in('customer-reply'); };
 before(async () => {
-  const config = loadLatestConfig({ port: 0, dataDir: path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-user-')), 'data'), privateProjectsDir: null, samples: true, claudeBin: '/usr/bin/false', codexBin: '/usr/bin/false' });
+  const config = loadLatestConfig({ port: 0, dataDir: path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-user-')), 'data'), privateProjectsDir: null, samples: true, claudeBin: '/usr/bin/false', codexBin: '/usr/bin/false' });
   seedLatest(config);
   app = await startApp(config);
 });

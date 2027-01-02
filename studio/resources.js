@@ -133,6 +133,7 @@ export function lineDiff(was, now) {
 }
 
 // ---------- what a step holds ----------
+// 'touchstone': the app itself. A kept drawing says it by this word (the app's older name), so the word stays
 const EXECUTOR = { input: 'touchstone', file: 'touchstone', code: 'touchstone', tool: 'touchstone', branch: 'touchstone', output: 'touchstone', agent: 'external', capability: 'external', check: 'touchstone', human: 'person' };
 export const EXECUTORS = ['touchstone', 'external', 'runtime-ai', 'person'];
 export const executorOf = (n) => n.executor ?? EXECUTOR[n.type] ?? 'touchstone';

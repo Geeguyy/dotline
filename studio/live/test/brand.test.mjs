@@ -22,6 +22,15 @@ test('what a person installs, types, copies and reads says dotline', () => {
 test('what ties the app to the Lab and to kept data stays', () => {
   assert.match(read('server/capability/engineer.ts'), /dotline-engineering\/1/); assert.match(read('server/appAgents/inbox.ts'), /'touchstone\.agent\/1'/); assert.match(read('server/config.ts'), /'Touchstone'/);
 });
+test('the older name stands only where something made under it is still opened, or where the Lab and the app agreed on it', () => {
+  const MAY = { 'server/config.ts': /touchstone\.db|'Touchstone'/, 'server/env.ts': /TOUCHSTONE_/, 'server/owner/backup.ts': /touchstone\\\.db/, 'server/local/box.ts': /'Touchstone'/, 'server/app.ts': /x-touchstone-/, 'server/made/spec.ts': /touchstone\.tool\/1/, 'server/appAgents/inbox.ts': /touchstone\.agent\/1/, 'server/appAgents/link/import.ts': /touchstone\.team\/1/, 'server/studio/madeUp.ts': /'touchstone'/, 'studio/before.js': /touchstone\./, 'studio/theme.js': /\|touchstone\)/, 'mcp.ts': /TOUCHSTONE_/, 'web/platform-admin/theme.js': /touchstone\./, 'web/platform-admin/app.js': /touchstone\./ };
+  const kept = (f, l) => MAY[f]?.test(l) || (f.startsWith('studio/') && /(?:['.])touchstone(?:Tool)?'/.test(l)); // studio: who does a step, as the drawing of a workflow keeps it
+  const said = [...files('studio'), ...files('web'), ...files('server'), 'mcp.ts'].filter((f) => !f.startsWith('server/architect/')).flatMap((f) => read(f).split('\n').filter((l) => /touchstone/i.test(l) && !kept(f, l)).map((l) => `${f}: ${l.trim().slice(0, 120)}`)); assert.deepEqual(said, []);
+});
+test('what a browser kept under the older name is read until something newer is kept, and is never touched', async () => {
+  const had = { 'touchstone.engineering.view.2': '{"theme":"dark"}' }, all = { ...had }, was = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => all[k] ?? null, setItem: (k, v) => { all[k] = v; } } });
+  try { const { readKept } = await import('../../before.js'); assert.equal(readKept('dotline.engineering.view.2'), '{"theme":"dark"}'); localStorage.setItem('dotline.engineering.view.2', '{}'); assert.equal(readKept('dotline.engineering.view.2'), '{}'); assert.equal(readKept('dotline.none'), null); assert.equal(all['touchstone.engineering.view.2'], had['touchstone.engineering.view.2']); } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: was }); }
+});
 test('the logo has one home, takes the colour of the page, and is the icon of every page', () => {
   for (const f of ['mark', 'mark-wide', 'word', 'lockup']) { const s = read(`studio/ui/brand/${f}.svg`); assert.match(s, /currentColor/); assert.doesNotMatch(s.replace('color: #fff', ''), /#[0-9a-f]{3}/i, `${f} has no colour of its own`); }
   for (const f of ['studio/index.html', 'studio/live/at/index.html', 'web/login/index.html', 'web/platform-admin/index.html', 'web/platform-admin/operator.html']) { const s = read(f); assert.match(s, /rel="icon" href="(\/studio\/)?ui\/brand\/mark\.svg"/, f); assert.match(s, /<title>dotline/, f); }

@@ -1,6 +1,7 @@
 // The live store: it holds what the server last said, and what was pressed here since and is on its way there. The pages are drawn from it.
 // A change on the canvas is the preview's own action, done on a copy of the drawing; what comes out goes back to the server whole (live/back.js), one press after the other (live/saver.js), and only the server's answer makes it kept.
 // What is kept in this browser is only how the person looks at it (theme, folded menu, the view of the canvas, words the server has not confirmed yet).
+import { filesOf } from './start/skillFiles.js';
 import { api, signedIn } from './live/api.js';
 import { say as sayIt } from './live/english.js';
 import { asOf, shape, threadId } from './live/shape.js';
@@ -28,11 +29,12 @@ import { toShown, target } from './brain/links.js';
 import { mapLinks } from './brain/markdown.js';
 import { inScope } from './brain/scope.js';
 import './live/words.js';
+import { readKept } from './before.js';
 
-export const KEY = 'touchstone.engineering.view.2';
+export const KEY = 'dotline.engineering.view.2';
 export const neutral = () => ({ theme: null, menuFolded: false, list: { q: '', state: 'active', sort: 'urgency', focus: null, scroll: 0 }, menuGroups: {}, pg: { panel: true, tab: 'setup', threadsFolded: false, last: {} }, kn: {}, cv: { dir: 'lr', palette: null, views: {} }, th: {} });
 const merged = (x) => { const n = neutral(); return { ...n, ...x, list: { ...n.list, ...x.list }, pg: { ...n.pg, ...x.pg }, cv: { ...n.cv, ...x.cv } }; };
-const kept = () => { try { return merged(JSON.parse(localStorage.getItem(KEY)) ?? {}); } catch { return neutral(); } };
+const kept = () => { try { return merged(JSON.parse(readKept(KEY)) ?? {}); } catch { return neutral(); } };
 // two tabs may be open: what this one did not touch is taken from what the other wrote
 const touched = new Set(), mine = (k) => Object.fromEntries(Object.entries({ ...kept()[k], ...Object.fromEntries([...touched].map((id) => [id, view[k][id]])) }).filter(([id, t]) => t && (k === 'kn') === id.includes('/')));
 const keep = () => { try { view.th = mine('th'); view.kn = mine('kn'); localStorage.setItem(KEY, JSON.stringify(view)); } catch { /* storage is off: it lasts as long as the page */ } };
@@ -149,7 +151,7 @@ async function lookNow() {
   const x = await api('GET', `/api/studio/projects/${encodeURIComponent(p)}/doing`, undefined, p);
   if (x.busy) { steps[p] = x.events; sayDoing(p); if (!isBusy(p)) await quietly(); } else if (!busy[p]) { delete steps[p]; if (d.projects[p]?.live.busy || (x.mark && !saves.busy(p) && x.mark !== d.projects[p]?.live.mark)) await quietly(); } // mark: another program changed it over MCP
 }
-const tabs = 'BroadcastChannel' in globalThis ? new BroadcastChannel('touchstone.studio') : null, others = () => tabs?.postMessage('talk');
+const tabs = 'BroadcastChannel' in globalThis ? new BroadcastChannel('dotline.studio') : null, others = () => tabs?.postMessage('talk');
 if (tabs) tabs.onmessage = () => quietly().then(() => lookOn(300)).catch(() => {});
 
 // ---------- a workflow that is being made ----------
@@ -285,7 +287,7 @@ const DO = {
     // the description is one line of at most 160 characters; the goal is kept whole beside it
     const line = [...String(goal ?? '').replace(/\s+/g, ' ').trim()], about = line.length > 160 ? `${line.slice(0, 159).join('')}…` : line.join(''), made = await api('POST', '/api/projects', { name, about, goal: String(goal ?? ''), kind: mode === 'app' ? 'app' : 'workflow', from: 'draft' });
     // the choice goes with the project before anything is asked in it. Refused after all: nothing is asked, and nobody else answers
-    const words = prompt || (skill ? `Build a workflow from the Skill ${skill.fileName}.` : ''), first = { ...(skill ? { skill: { files: [{ name: 'SKILL.md', text: skill.text }] } } : {}), create: true };
+    const words = prompt || (skill ? `Build a workflow from the Skill ${skill.fileName}.` : ''), first = { ...(skill ? { skill: { files: filesOf(skill) } } : {}), create: true };
     if (via !== 'blank') making.set(made.id, words);
     if (ai) try { await api('POST', `/api/studio/projects/${encodeURIComponent(made.id)}/choice`, ai); } catch (e) { if (via === 'blank') toast(e.message); else refused[made.id] = { what: 'propose', words: e.message, code: e.code, said: words, more: first, at: at() }; await load(); return { id: made.id }; }
     await load();
@@ -359,7 +361,7 @@ const DO = {
   /** Validate workflow: the check of the draft as it stands, by code. It is a look, so it stays in this page */
   wfValidate({ project }) { const p = d.projects[project], result = checkWorkflow(d, p); d.validations = { ...d.validations, [project]: { at: at(), by: d.me, sig: result.sig, result, ids: saves.busy(project) ? null : p.live.lacks.map((r) => r.id) } }; emit({ type: 'wfValidate' }); return { label: '', undo: false }; },
   // ---------- test cases ----------
-  caseSave: (x) => { const row = rowOf(x.project); return keepCases('caseSave', { ...x, from: location.hash }, saveCase(row.draft.cases ?? [], d.projects[x.project].live.fields, x.id, x.form, at())); },
+  caseSave: (x) => { const row = rowOf(x.project); return keepCases('caseSave', { ...x, from: location.hash }, saveCase(row.draft.cases ?? [], d.projects[x.project].live.fields, x.id, x.form, at(), d.projects[x.project].live.files)); },
   // ---------- notes and Skills: what a person writes is kept by the server as a draft, and is a version with the press that approves it ----------
   brNew: (x) => ownWords('brNew', x), skNew: (x) => ownWords('skNew', x),
   brRename: (x) => ownWords('brRename', x),

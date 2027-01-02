@@ -180,8 +180,8 @@ function stepsAsk(context: Ctx, llm: Llm, user: User, project: string): Llm {
 }
 /** the AI as it was before the agents of the active set were laid over it (withOperatorAi) */
 const plain = new WeakMap<object, Llm>();
-/** a test begun by words in the talk (studio/live.ts talkIn): its steps ask as those of a test begun by its own press (STEPS), under the same rules, looked up again at every question */
-export const asSteps = (context: Ctx & { llm: Llm }, user: User, project: string): Llm => { const llm = plain.get(context.llm); return llm && ownerIdOf(context.db, project) === user.id ? stepsAsk(context, llm, user, project) : context.llm; };
+/** a test begun by words in the talk (studio/live.ts talkIn), or over MCP by the key of the engineer (capability/engineer.ts), whose address gave it no AI of its own: its steps ask as those of a test begun by its own press (STEPS), under the same rules, looked up again at every question */
+export const asSteps = (context: Ctx & { llm: Llm }, user: User, project: string): Llm => { const llm = plain.get(context.llm) ?? (context.config.aiOperator && !notThemselves(user) && !whyNotOperator(context, user.id) ? context.llm : undefined); return llm && ownerIdOf(context.db, project) === user.id ? stepsAsk(context, llm, user, project) : context.llm; };
 /** for the engineer who is the operator: the agents of the active set are answered by what AI Connection has for them, or refused with the reason. Everybody else, and every other address, gets the AI they had */
 export function withOperatorAi(context: Ctx, llm: Llm, user: User, address: string, project: string): Llm {
   const steps = STEPS.test(address);

@@ -8,6 +8,7 @@ import type { Draft } from '../architect/change.ts';
 import { bare, decided, FILES, seenOf, TALK_FILE, written } from '../architect/studio.ts';
 import { record } from '../audit.ts';
 import type { User } from '../auth.ts';
+import { caseFilePath } from '../caseFiles.ts';
 import type { Context } from '../context.ts';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -90,11 +91,11 @@ function rowsIn(sent: unknown, was: Draft): Pick<Draft, 'steps' | 'fields' | 'ou
   return { steps, fields, ...(outputs.length ? { outputs } : {}) };
 }
 const wordsIn = (x: unknown, most = 20, long = 300): boolean => Array.isArray(x) && x.length <= most && x.every((y) => typeof y === 'string' && y.trim() !== '' && [...y].length <= long);
-/** the cases as they were sent. What a page writes of a case is checked; the rest of it (its files, where it came from, the answer it judges) stays as it was. An important case is not let go without the reason a second person reads */
+/** the cases as they were sent. What a page writes of a case is checked; the rest of it (where it came from, the answer it judges) stays as it was. An important case is not let go without the reason a second person reads */
 function casesIn(sent: unknown, was: Item[]): Item[] {
   const bad = (words: string, code = 'draft_invalid') => no(code, words, 400), seen = new Set<string>(), old = new Map(was.map((c) => [c.id, c]));
   if (!Array.isArray(sent) || sent.length > 200) throw bad('At most 200 test cases.');
-  const writes: Record<string, (x: any) => boolean> = { id: (x) => typeof x === 'string', name: (x) => typeof x === 'string' && Boolean(x.trim()) && [...x].length <= 80, given: (x) => typeof x === 'string' && [...x].length <= 20_000, input: (x) => plain(x) && Object.values(x).every((y) => typeof y === 'string' && [...y].length <= 20_000), empty: (x) => x === true, expect: (x) => typeof x === 'string' && [...x].length <= 300, must: (x) => wordsIn(x), not: (x) => wordsIn(x), important: (x) => typeof x === 'boolean', markWhy: (x) => typeof x === 'string' && [...x].length <= 300, at: (x) => typeof x === 'string' && x.length <= 40, off: (x) => x === null || (typeof x === 'string' && [...x].length <= 300) };
+  const writes: Record<string, (x: any) => boolean> = { id: (x) => typeof x === 'string', name: (x) => typeof x === 'string' && Boolean(x.trim()) && [...x].length <= 80, given: (x) => typeof x === 'string' && [...x].length <= 20_000, input: (x) => plain(x) && Object.values(x).every((y) => typeof y === 'string' && [...y].length <= 20_000), files: (x) => plain(x) && Object.values(x).every((y: any) => plain(y) && caseFilePath({ dir: '' }, String(y.id)) !== null && typeof y.name === 'string' && [...y.name].length <= 200 && Number.isInteger(y.bytes)), empty: (x) => x === true, expect: (x) => typeof x === 'string' && [...x].length <= 300, must: (x) => wordsIn(x), not: (x) => wordsIn(x), important: (x) => typeof x === 'boolean', markWhy: (x) => typeof x === 'string' && [...x].length <= 300, at: (x) => typeof x === 'string' && x.length <= 40, off: (x) => x === null || (typeof x === 'string' && [...x].length <= 300) };
   for (const c of sent) {
     if (!plain(c)) throw bad('One test case is not written in a way the app can read.');
     const had = old.get(c.id); if (seen.has(c.id)) throw bad(`Two test cases have the number “${String(c.id).slice(0, 60)}”.`); seen.add(c.id); if (had && same(had, c)) continue;

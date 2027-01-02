@@ -121,7 +121,7 @@ export function checkWorkflow(d, p) {
   }
   if (mode.tools) check(design, 'toolspec', spec);
 
-  // the contract: a step the client does says what evidence it owes; a Touchstone check has rules, and evidence to read; a rule of the
+  // the contract: a step the client does says what evidence it owes; a dotline check has rules, and evidence to read; a rule of the
   // Skill that must never be broken has a check
   if (mode.contract) {
     const ev = nodes.filter((n) => isWork(n) && !evidenceOf(n).some((e) => e.required)).map((n) => item('noEvidence', n.id, w('val.noEvidence', { step: n.name })));

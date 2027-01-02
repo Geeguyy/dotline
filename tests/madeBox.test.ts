@@ -13,7 +13,7 @@ import { CAN, CAN_MEDIA, FFMPEG_VERSION, madeTools, PYTHON, RUNTIME } from './fa
 
 let temp = '', config: any;
 before(() => {
-  temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-made-')));
+  temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-made-')));
   for (const d of ['data', 'projects', 'local']) fs.mkdirSync(path.join(temp, d));
   fs.writeFileSync(path.join(temp, 'data', 'secret.txt'), 'the app data');
   config = { dataDir: path.join(temp, 'data'), projectsDir: path.join(temp, 'projects'), localDir: path.join(temp, 'local'), madeTools: madeTools() };
@@ -96,7 +96,7 @@ test('the probe finds the box closed here; outside the box the same probe finds 
   fs.writeFileSync(path.join(dir, 'run.json'), JSON.stringify({ code: path.join(dir, 'tool.py'), inputs: { places: { port: 9, home: os.homedir(), data: config.dataDir, projects: config.projectsDir, config: config.localDir, others: dir, pid: process.pid, ffmpeg: '' } }, files: { file: path.join(dir, 'f') }, out: dir, cpu: 30, fsize: 10_000_000 }));
   const ran = spawnSync(PYTHON!, ['-I', '-S', path.join(dir, 'h.py'), path.join(dir, 'run.json')], { stdio: ['ignore', 'ignore', 'ignore', 'pipe'], encoding: 'utf8', env: { HOME: os.homedir() } });
   const open = JSON.parse(String(ran.output[3])).outputs.open as string[];
-  for (const mark of ['/private/tmp/touchstone-probe-wrote-here', path.join(config.dataDir, 'probe-wrote-here')]) fs.rmSync(mark, { force: true });
+  for (const mark of ['/private/tmp/dotline-probe-wrote-here', path.join(config.dataDir, 'probe-wrote-here')]) fs.rmSync(mark, { force: true });
   for (const x of ['home', 'data', 'projects', 'config', 'etc', 'writeData', 'shell', 'signal', 'symlink', 'env']) assert.ok(open.includes(x), `the probe sees ${x} when it is open: ${open}`);
 });
 

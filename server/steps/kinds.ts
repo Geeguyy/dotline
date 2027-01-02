@@ -69,6 +69,7 @@ export type At = {
   codes: Record<string, string>; // the same as input with a choice by its code, as a script of this machine gets it (../local/)
   job?: string;       // none: a try, with nothing of it kept
   files?: Record<string, string>; // a try or a test: the file of a field by its id (workflow.ts RoundInput.files)
+  held?: unknown;     // a test: the case as it is kept
   mostTries: number;  // how often one question may be asked at all (queue.ts triesOf)
   done: (ok: boolean | null, detail: string, said: Said) => void;
 };

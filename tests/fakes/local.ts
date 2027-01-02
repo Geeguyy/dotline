@@ -38,7 +38,7 @@ export function writeProject(projects: string, steps: StepIn[], scripts: object[
 }
 
 export async function localApp({ steps = STEPS, scripts = [frames(), join()], config = {}, allow = true }: { steps?: StepIn[]; scripts?: object[]; config?: Partial<Config>; allow?: boolean } = {}) {
-  const at = config.projectsDir ?? fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR ?? '/tmp'), 'touchstone-local-'));
+  const at = config.projectsDir ?? fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR ?? '/tmp'), 'dotline-local-'));
   if (!config.projectsDir) writeProject(at, steps, scripts);
   const app = await startTestApp({ latest: true, projectsDir: at, localScripts: true, runners: { node: process.execPath, sh: '/bin/sh', python3: '/usr/bin/python3' }, leastFree: 0, ...config });
   const { db, queue, lane } = app.context, project = () => app.context.projects().find((p) => p.id === PROJECT)!;

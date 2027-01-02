@@ -17,7 +17,7 @@ let staff: Client, builder: Client, admin: Client;
 let realLlm: Llm;
 let letAllGo = () => {}; // opens the gate of the slow AI below, also when a test stopped half way
 before(async () => {
-  place = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-private-'));
+  place = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-private-'));
   app = await startTestApp({ privateProjectsDir: place, claudeBin: '/usr/bin/false', codexBin: '/usr/bin/false' });
   realLlm = app.context.llm;
   [staff, builder, admin] = [(await app.login('staff')).in('customer-reply'), (await app.login('builder')).in('customer-reply'), (await app.login('admin')).in('customer-reply')];

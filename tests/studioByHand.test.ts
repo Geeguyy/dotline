@@ -91,7 +91,7 @@ test('a Skill and a note bound to an AI step stand in its row, by which the AI i
 });
 
 test('a write that names no project is refused and lands nowhere; reading goes on, and so does the page that names it in the address', async () => {
-  const bare = me.in(''), there = [id, other].map((x) => all(dir(x))), try_ = async (at: string, body: object) => { const r = await bare.call('POST', at, body, { 'x-touchstone-project': '' }); assert.deepEqual([r.status, r.data.code], [400, 'project_wanted'], at); };
+  const bare = me.in(''), there = [id, other].map((x) => all(dir(x))), try_ = async (at: string, body: object) => { const r = await bare.call('POST', at, body, { 'x-dotline-project': '' }); assert.deepEqual([r.status, r.data.code], [400, 'project_wanted'], at); };
   await try_('/api/notes', { name: 'Nowhere', text: 'x', seen: null }); await try_('/api/project-skills', { name: 'Nowhere', text: 'x' }); await try_('/api/studio/draft', { base: '', label: 'x' }); await try_('/api/jobs', { inputs: {} });
   assert.deepEqual([id, other].map((x) => all(dir(x))), there); assert.equal((await bare.get('/api/notes')).status, 200); assert.equal((await me.in('no-such').post('/api/notes', { name: 'x', text: 'x', seen: null })).status, 404);
 });

@@ -14,6 +14,8 @@ import { setOf, setLatest, setCase, spanText, parseSpans } from './sets.js';
 import { removeBtn, backBtn } from '../brain/removeView.js';
 import { testFilesOf, refsTo } from '../brain/remove.js';
 import { typed, asSent, onUnsaved } from '../ui/typed.js';
+import { size } from '../ui/format.js';
+import { sendCaseFile } from '../live/api.js';
 import { formOf, partOf, wordIn, wrongIn } from '../live/cases.js';
 import { act, canEditTest, verdictMark, executionText, fold, sub, select, redraw, cutLine } from './parts.js';
 
@@ -69,13 +71,19 @@ function look(ctx, c, v, edit, gone) {
       gone ? null : h('section', { class: 'tst-sec br-away' }, removeBtn(ctx, { kind: 'case', id: c.id }, { id: 'cs-remove', after: () => go(sub(route, p, 'cases')) }))));
 }
 
+/** what the window for a file offers, by the sort the input takes (server/uploads.ts) */
+const FILE_KINDS = { image: '.jpg,.jpeg,.png,.webp', table: '.csv', sound: '.wav,.mp3', video: '.mp4,.mov' }, sendingFile = {};
 /** the form of a case as the server's cases are made: one box for each input of the workflow, and the words a right answer has or must not have */
 function ownForm(ctx, c) {
-  const { p, route } = ctx, key = keyOf(p.id, c?.id), fields = p.live.fields, f = typed(own, key, formOf(c?.own, fields)), err = wrong[key] ?? {}, back = sub(route, p, c ? `cases/${c.id}` : 'cases');
+  const { p, route } = ctx, key = keyOf(p.id, c?.id), fields = p.live.fields, files = p.live.files, f = typed(own, key, formOf(c?.own, fields, files)), err = wrong[key] ?? {}, back = sub(route, p, c ? `cases/${c.id}` : 'cases');
   const box = (id, label, value, on, { rows = 0, help, error, pick } = {}) => { const all = { id, 'aria-invalid': error ? 'true' : null }; const el = pick ? h('select', { ...all, class: 'select', onChange: (e) => on(e.target.value) }, [['', '—'], ...pick].map(([v, t]) => h('option', { value: v, selected: v === value }, t))) : h(rows ? 'textarea' : 'input', { ...all, class: rows ? 'textarea' : 'input', rows: rows || null, value, onInput: (e) => on(e.target.value) }); if (rows) el.value = value; return field({ id, label, help, error, control: el }); };
   const tick = (id, label, on, set) => h('label', { class: 'check' }, h('input', { type: 'checkbox', id, checked: on, onChange: (e) => { set(e.target.checked); redraw(); } }), label);
+  // an input that takes a file: what the case keeps, and the way to choose it. The bytes go to the project at once, the case when it is saved
+  const fileBox = (x) => { const id = `cf-file-${x.id}`, has = f.files[x.id], again = () => { redraw(); document.getElementById(id)?.focus(); }, pick = h('input', { type: 'file', hidden: true, accept: FILE_KINDS[x.accept] ?? null, onChange: async (e) => { const file = e.target.files[0]; if (!file) return; sendingFile[`${key}/${x.id}`] = true; wrong[key] = { ...wrong[key], [`file-${x.id}`]: null }; redraw();
+    try { f.files[x.id] = await sendCaseFile(file, p.id, x.id); } catch (error) { wrong[key] = { ...wrong[key], [`file-${x.id}`]: error.message }; } delete sendingFile[`${key}/${x.id}`]; again(); } }), busy = sendingFile[`${key}/${x.id}`];
+    return field({ id, label: x.name, help: w('cs.f.fileHelp'), error: err[`file-${x.id}`], control: h('div', { class: 'actions' }, h('span', { class: has ? '' : 'muted' }, busy ? w('cs.f.fileSending') : has ? `${has.name} · ${size(has.bytes)}` : w('cs.f.fileNone')), h('button', { type: 'button', class: 'btn sm', id, disabled: busy, onClick: () => pick.click() }, w(has ? 'cs.f.fileOther' : 'cs.f.fileChoose')), has && !busy ? h('button', { type: 'button', class: 'btn sm ghost', id: `${id}-x`, onClick: () => { delete f.files[x.id]; again(); } }, w('cs.f.fileAway')) : null, pick) }); };
   const save = () => {
-    const bad = wrongIn(f, c?.own); wrong[key] = bad; const first = Object.keys(bad)[0];
+    const bad = wrongIn(f, c?.own, files); wrong[key] = bad; const first = Object.keys(bad)[0];
     if (first) { redraw(); document.getElementById(first === 'input' ? `cf-in-${fields[0]?.id ?? ''}` : `cf-${first}`)?.focus(); return; }
     const out = act('caseSave', { project: p.id, id: c?.id, form: asSent(f) }); if (out.error) return;
     delete own[key]; delete wrong[key]; if (out.same) toast(w('cs.sameNow')); go(sub(route, p, `cases/${c?.id ?? out.id}`));
@@ -91,7 +99,8 @@ function ownForm(ctx, c) {
   return h('section', { class: 'tst-side', 'aria-labelledby': 'cs-t' }, h('div', { class: 'tst-h' }, h('h2', { id: 'cs-t', tabindex: '-1' }, c ? w('cs.editing', { id: c.id }) : w('cs.adding')), h('p', { class: 'small muted' }, w('cs.formWhy'))),
     h('form', { class: 'tst-scroll tst-form', 'data-scroll': 'caseform', id: 'cs-form', onSubmit: (e) => { e.preventDefault(); save(); } }, word('name'),
       Object.keys(f.given).map((id, i) => { const x = fields.find((y) => y.id === id); return box(`cf-in-${id}`, x?.name || w('cs.f.input'), f.given[id], (y) => { f.given[id] = y; }, { rows: 2, error: i ? null : err.input, ...(x?.kind === 'choice' ? { pick: x.options ?? [] } : {}) }); }),
-      f.empty || err.input ? tick('cf-empty', w('cs.f.empty'), f.empty, (x) => { f.empty = x; }) : null,
+      files.map(fileBox),
+      f.empty || err.input || files.some((x) => err[`file-${x.id}`]) ? tick('cf-empty', w('cs.f.empty'), f.empty, (x) => { f.empty = x; }) : null,
       many ? [field({ id: 'cf-expect', label: w('cs.f.expect'), help: w('cs.f.expectIn'), error: err.expect, control: wordRow('cf-expect', w('cs.f.expect'), () => f.expect, (x) => { f.expect = x; }) }), wordRows('must'), wordRows('not')]
         : [word('expect', { rows: 2, help: w('cs.f.expectHelp') }), word('must', { rows: 2, help: w('cs.f.lineHelp') }), word('not', { rows: 2, help: w('cs.f.lineHelp') })],
       h('div', { class: 'field' }, h('label', { for: 'cf-tags' }, w('cs.f.tags')), h('input', { class: 'input', id: 'cf-tags' })),

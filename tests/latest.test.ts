@@ -14,7 +14,7 @@ const FILM = { id: 'film', name: 'โปรเจกต์วิดีโอส�
 let temp: string, app: Awaited<ReturnType<typeof startApp>>;
 const as = async (username: string) => { const c = new Client(app.url); assert.equal((await c.post('/api/login/trial', { username })).status, 200); return c; };
 before(async () => {
-  temp = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-latest-'));
+  temp = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-latest-'));
   const place = path.join(temp, 'private');
   fs.mkdirSync(path.join(place, 'film', 'brain'), { recursive: true });
   fs.writeFileSync(path.join(place, 'film', 'project.json'), JSON.stringify({ id: 'film', name: FILM.name, about: 'สมมติ', order: 0, owner: 'builder', members: { builder: 'builder' } }));

@@ -10,7 +10,7 @@ let app: Awaited<ReturnType<typeof startTestApp>>;
 before(async () => { app = await startTestApp({ latest: true }); });
 after(async () => { await app.stop(); });
 const lines = () => fs.readdirSync(logsIn(app.context.config)).flatMap((f) => fs.readFileSync(path.join(logsIn(app.context.config), f), 'utf8').trim().split('\n').map((l) => JSON.parse(l)));
-const raw = (address: string, cookie: string, more: RequestInit = {}) => fetch(app.url + address, { ...more, headers: { cookie, 'content-type': 'application/json', 'x-touchstone-project': 'customer-reply' } });
+const raw = (address: string, cookie: string, more: RequestInit = {}) => fetch(app.url + address, { ...more, headers: { cookie, 'content-type': 'application/json', 'x-dotline-project': 'customer-reply' } });
 
 test('the code of the request stands on the job it made, on its rounds and steps, and in the log; no word of the message is there', async () => {
   const staff = await app.login('staff'), r = await raw('/api/jobs', staff.cookie, { method: 'POST', body: JSON.stringify({ message: 'ของยังไม่ถึงเลย เลขคำสั่งซื้อ 100901 โทร 0812345678' }) }), code = r.headers.get('x-follow'), { id } = await r.json() as { id: string };

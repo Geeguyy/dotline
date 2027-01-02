@@ -12,7 +12,12 @@ export type Find = { name: string; take: 'words' | 'model' | 'number' | 'price' 
 export type Settings = { finds?: Find[]; table?: string; key?: string; how?: Compare; trim?: boolean; least?: number; most?: number; notEnd?: string[] };
 /** how the app counts characters, here and in every limit of a step: one for each character of Unicode, so a Thai vowel above or below and a tone mark count one each */
 export const COUNTED = 'นับทีละตัวอักษรอย่างที่แอปนับทุกที่: สระบน สระล่าง และวรรณยุกต์ของไทยนับเป็นหนึ่งตัวด้วย';
-export type BuiltIn = { id: string; name: string; what: string; in: Param[]; out: string; sets: string; run: (given: Record<string, string>, set: Settings, now?: Date, lang?: 'th' | 'en') => ToolResult };
+export type BuiltIn = { id: string; name: string; what: string; in: Param[]; out: string; sets: string; run: (given: Record<string, string>, set: Settings, now?: Date, lang?: 'th' | 'en', words?: Own) => ToolResult };
+/** the words a tool itself puts where a value stands */
+type Own = { none: string; yes: string; no: string };
+const OWN: Record<'th' | 'en', Own> = { th: { none: 'ไม่พบ', yes: 'เป็นไปตามที่บอก', no: 'ไม่เป็นตามที่บอก' }, en: { none: 'not found', yes: 'as asked', no: 'not as asked' } };
+/** in the language of whoever reads the answer. A workflow or a test case that holds one of the Thai words was written for them (a rule, a word that must be there), so it goes on getting them */
+export const ownWords = (lang: 'th' | 'en', ...kept: unknown[]): Own => OWN[lang === 'en' && !Object.values(OWN.th).some((w) => JSON.stringify(kept).includes(w)) ? 'en' : 'th'];
 
 const arabic = (t: string): string => t.replace(/[๐-๙]/g, (d) => String(d.charCodeAt(0) - 0x0e50)), low = (t: string): string => t.toLowerCase();
 const COMPARE = { '<=': 'ไม่เกิน', '<': 'น้อยกว่า', '>=': 'ไม่น้อยกว่า', '>': 'มากกว่า', '=': 'เท่ากับ' } as const;
@@ -47,9 +52,9 @@ export const BUILT_IN: BuiltIn[] = [
   { id: 'today', name: 'วันนี้', what: 'บอกวันที่และเวลาตอนที่งานทำ ตามเวลาไทย', in: [], out: 'วันที่ · วัน · เวลา', sets: '',
     run: (_given, _set, now = new Date(), lang = 'th') => { const say = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'th-TH', { timeZone: 'Asia/Bangkok', ...o }).format(now); const lines: Line[] = [['วันที่', say({ day: 'numeric', month: 'long', year: 'numeric' })], ['วัน', say({ weekday: 'long' })], ['เวลา', say({ hour: '2-digit', minute: '2-digit', hour12: false })]]; return { ok: true, lines, said: lines.map((l) => l[1]).join(' ') }; } },
   { id: 'extract', name: 'ดึงข้อมูลจากข้อความ', what: 'หาสิ่งที่บอกไว้ในข้อความ เช่น ยี่ห้อ รุ่น หรือความเร่งด่วน ด้วยรายการคำของคุณ', in: [{ id: 'text', name: 'ข้อความ', kind: 'text', must: true }], out: 'หนึ่งบรรทัดต่อหนึ่งสิ่งที่หา', sets: 'finds',
-    run: (given, { finds = [] }) => {
+    run: (given, { finds = [] }, _now, _lang, words = OWN.th) => {
       const found = finds.map((f) => ({ f, value: find(f, given.text ?? '') })), lost = found.filter((x) => x.value === null && x.f.must);
-      return { ok: !lost.length, lines: found.map(({ f, value }): Line => [f.name, value ?? (f.other?.trim() || 'ไม่พบ')]), said: lost.length ? `ไม่พบ${lost.map((x) => x.f.name).join(', ')}ในข้อความ` : `หาพบ ${found.filter((x) => x.value !== null).length} จาก ${found.length} อย่าง` };
+      return { ok: !lost.length, lines: found.map(({ f, value }): Line => [f.name, value ?? (f.other?.trim() || words.none)]), said: lost.length ? `ไม่พบ${lost.map((x) => x.f.name).join(', ')}ในข้อความ` : `หาพบ ${found.filter((x) => x.value !== null).length} จาก ${found.length} อย่าง` };
     } },
   { id: 'table-lookup', name: 'ค้นในตาราง', what: 'หาแถวที่ตรงจากตารางที่วางไว้ในขั้นนี้ ตารางติดไปกับรุ่น จึงไม่เปลี่ยนเอง', in: [{ id: 'value', name: 'ค่าที่ใช้หา', kind: 'text', must: true }], out: 'ทุกคอลัมน์ของแถวที่ตรง', sets: 'table',
     run: (given, { table = '', key = '' }) => {
@@ -60,14 +65,14 @@ export const BUILT_IN: BuiltIn[] = [
       return row ? { ok: true, lines: heads.map((h, i): Line => [h, row[i] ?? '']).filter(([h, v]) => h && v), said: `พบแถว "${row[at]}"` } : { ok: false, empty: true, lines: [], said: 'ไม่มีในตาราง' };
     } },
   { id: 'compare-numbers', name: 'เทียบตัวเลข', what: 'เทียบเลขสองตัว ถ้าไม่เป็นตามที่บอก ขั้นนี้ไม่ผ่าน', in: [{ id: 'left', name: 'เลขที่จะตรวจ', kind: 'number', must: true }, { id: 'right', name: 'เทียบกับ', kind: 'number', must: true }], out: 'ผลเทียบ', sets: 'how',
-    run: (given, { how = '<=' }) => {
+    run: (given, { how = '<=' }, _now, _lang, words = OWN.th) => {
       const [left, right] = [numbersOf(given.left ?? ''), numbersOf(given.right ?? '')], names = [[left, 'เลขที่จะตรวจ'], [right, 'เลขที่เทียบกับ']] as const, none = names.find(([x]) => !x.all.length), odd = names.find(([x]) => x.unsure), many = names.find(([x]) => x.all.length > 1);
       if (none) return { ok: false, lines: [], said: `ไม่พบตัวเลขใน${none[1]}` };
       if (odd) return { ok: false, lines: [], said: `${odd[1]}มีเบอร์โทร วันที่ หรือเลขย่ออย่าง 5k ใส่เป็นตัวเลขเต็มตัวเดียว` };
       if (many) return { ok: false, lines: [], said: `${many[1]}มีหลายตัวเลข (${many[0].all.slice(0, 4).map((x) => x.toLocaleString('en')).join(', ')}) บอกไม่ได้ว่าใช้ตัวไหน` };
       const a = left.all[0], b = right.all[0];
       const yes = { '<=': a <= b, '<': a < b, '>=': a >= b, '>': a > b, '=': a === b }[how], n = (x: number) => x.toLocaleString('en');
-      return { ok: yes, lines: [['ผลเทียบ', yes ? 'เป็นไปตามที่บอก' : 'ไม่เป็นตามที่บอก']], said: `${n(a)} ${yes ? '' : 'ไม่ได้'}${COMPARE[how]} ${n(b)}` };
+      return { ok: yes, lines: [['ผลเทียบ', yes ? words.yes : words.no]], said: `${n(a)} ${yes ? '' : 'ไม่ได้'}${COMPARE[how]} ${n(b)}` };
     } },
   { id: 'text-rule', name: 'ตรวจข้อความตามกฎ', what: `ตัดช่องว่างหัวท้าย นับตัวอักษร แล้วบอก PASS เมื่ออยู่ในช่วงที่ตั้ง FAIL เมื่อว่าง สั้นหรือยาวเกิน หรือลงท้ายด้วยสิ่งที่ห้าม FAIL เป็นคำตอบ ไม่ใช่ขั้นที่พัง ${COUNTED}`, in: [{ id: 'text', name: 'ข้อความ', kind: 'text', must: false }], out: 'Result: PASS หรือ FAIL · Characters: จำนวน · Reason: เหตุผล', sets: 'rule',
     run: (given, { trim = true, least = 1, most = 60, notEnd = [] }) => {

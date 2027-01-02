@@ -12,7 +12,7 @@ let app: Awaited<ReturnType<typeof startTestApp>>;
 let place: string;
 let staff: Client, builder: Client, admin: Client;
 before(async () => {
-  place = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-private-'));
+  place = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-private-'));
   app = await startTestApp({ privateProjectsDir: place, claudeBin: '/usr/bin/false', codexBin: '/usr/bin/false' });
   [staff, builder, admin] = [await app.login('staff'), await app.login('builder'), await app.login('admin')];
 });

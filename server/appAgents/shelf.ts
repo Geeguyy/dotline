@@ -1,4 +1,4 @@
-// The app's own agents, those of Touchstone and not of a company: what each is, and every version of its orders. Version 1 comes with the code as a folder, agents/<id>/v1/ (agent.json, orders.md);
+// The app's own agents, those of dotline and not of a company: what each is, and every version of its orders. Version 1 comes with the code as a folder, agents/<id>/v1/ (agent.json, orders.md);
 // later ones are taken in by the owner of the app and lie in the database (inbox.ts). No agent is named here: a ninth one is a folder, and whoever calls it.
 // What an answer must look like, and what code does with it, stays in the code of the caller. contract, a number, ties the two: orders written for another contract are not taken.
 import fs from 'node:fs';

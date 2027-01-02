@@ -17,5 +17,8 @@ export function spentOf({ db, project }: Pick<Context, 'db' | 'project'>) {
   const real = (rows: Row[]) => rows.filter((r) => !r.sham);
   return { total: sum([...agent, ...tests, ...outside, ...released].filter((r) => !r.sham)), agent: sum(real(agent)), tests: sum(real(tests)), outside: sum(outside), released: sum(released), simulated: sum([...agent, ...tests].filter((r) => r.sham)) };
 }
+/** the same count for the Overview, in two numbers. real: a model answered. simulated: a pretend program did */
+type Used = { calls: number; tokens: number | null };
+export const useOf = ({ total, simulated }: Pick<ReturnType<typeof spentOf>, 'total' | 'simulated'>): { real: Used; simulated: Used } => { const of = (s: Sum): Used => ({ calls: s.calls, tokens: s.reported ? s.in! + s.out! : s.calls ? null : 0 }); return { real: of(total), simulated: of(simulated) }; };
 /** the calls of one run of the agent, for Run info */
 export const spentIn = (db: Db, run: string): Sum & { ms: number } => { const rows = db.prepare(`SELECT run_id AS run, 0 AS sham, tokens_in AS i, tokens_out AS o, ms FROM agent_run_steps WHERE run_id = ? AND ${ASKED}`).all(run) as (Row & { ms: number })[]; return { ...sum(rows), ms: rows.reduce((n, r) => n + r.ms, 0) }; };

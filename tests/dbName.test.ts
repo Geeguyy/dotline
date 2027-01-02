@@ -9,7 +9,7 @@ import { startApp } from '../server/app.ts';
 import { dbFileIn, openDb } from '../server/db.ts';
 import { startTestApp } from './helpers.ts';
 
-const folder = () => fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-name-')), dbs = (dir: string) => fs.readdirSync(dir).filter((f) => /\.db/.test(f)).sort();
+const folder = () => fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-name-')), dbs = (dir: string) => fs.readdirSync(dir).filter((f) => /\.db/.test(f)).sort();
 /** rows of every table */
 function counts(file: string): Record<string, number> {
   const db = new DatabaseSync(file, { readOnly: true }), tables = (db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all() as { name: string }[]).map((t) => t.name);

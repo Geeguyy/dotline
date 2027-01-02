@@ -56,7 +56,7 @@ function oldDatabase(dir: string): string {
 }
 
 test('an old database: a backup is made, every row comes across, the new states work, and nothing points nowhere', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-migrate-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-migrate-'));
   const file = oldDatabase(dir);
   const db = openDb(file);
   assert.equal(jobsNeedRebuild(db), false);
@@ -74,7 +74,7 @@ test('an old database: a backup is made, every row comes across, the new states 
 });
 
 test('if the row count after the copy is not the same, nothing changes', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-migrate-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-migrate-'));
   const db = new DatabaseSync(oldDatabase(dir));
   assert.throws(() => rebuildJobs(db, path.join(dir, 'touchstone.db'), SCHEMA_NOW, () => db.exec(`DELETE FROM jobs WHERE id = 'J-3'`)), /ไม่ครบ/);
   assert.equal(jobsNeedRebuild(db), true, 'the old table is still there');

@@ -21,7 +21,7 @@ const all = (sql: string, ...of: any[]) => app.context.db.prepare(sql).all(...of
 
 /** each company has a project that works, with a job, a request for a second person, a talk with Brain, a key and a part that was put away */
 before(async () => {
-  const projectsDir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-three-')), 'projects');
+  const projectsDir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-three-')), 'projects');
   for (const id of ['customer-reply', 'staff-leave', 'clinic-faq', 'repair-booking']) fs.cpSync(path.join(ROOT, 'samples', id), path.join(projectsDir, id), { recursive: true });
   for (const c of ['clinic', 'repair'] as const) {
     const dir = path.join(projectsDir, FLOW[c]), file = path.join(dir, 'project.json'); fs.cpSync(path.join(ROOT, 'samples', 'customer-reply'), dir, { recursive: true });
@@ -156,7 +156,7 @@ test('a data folder from before opens as it was: its companies and people keep t
 });
 
 test('the private place of this machine brings a company in the same shape, also later; a file that cannot be used is named and the rest opens', async () => {
-  const place = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-own-')), dir = path.join(place, '_company'), one = await startTestApp({ latest: true, trialLogin: true, privateProjectsDir: place }), said: string[] = [], was = console.error;
+  const place = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-own-')), dir = path.join(place, '_company'), one = await startTestApp({ latest: true, trialLogin: true, privateProjectsDir: place }), said: string[] = [], was = console.error;
   await new Promise((r) => one.server.close(r)); one.context.db.close(); fs.mkdirSync(dir);
   const file = { formatVersion: 1, id: 'own', order: 4, name: 'Own Company', about: 'x', accounts: [{ username: 'own-admin', name: 'Company admin', role: 'admin' }, { username: 'own-builder', person: 'p', role: 'builder', does: 'สร้าง' }], rules: { second: 'always' }, depts: [], people: [{ id: 'p', name: 'Maker', dept: '' }] };
   fs.writeFileSync(path.join(dir, 'own.json'), JSON.stringify(file)); fs.writeFileSync(path.join(dir, 'broken.json'), '{'); fs.writeFileSync(path.join(dir, 'thief.json'), JSON.stringify({ ...file, id: 'thief', accounts: [{ username: 'admin', name: 'X', role: 'admin' }] }));

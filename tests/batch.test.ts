@@ -11,7 +11,7 @@ import { REPAIR } from './fakes/repair.ts';
 
 type App = Awaited<ReturnType<typeof startTestApp>>;
 const PROJECT = 'repair-booking', ok = (r: any) => { assert.equal(r.status, 200, JSON.stringify(r.data)); return r.data; };
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-batch-')), places = { dataDir: path.join(temp, 'data'), localDir: path.join(temp, 'local'), projectsDir: path.join(temp, 'projects') };
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-batch-')), places = { dataDir: path.join(temp, 'data'), localDir: path.join(temp, 'local'), projectsDir: path.join(temp, 'projects') };
 let app: App, maker: Client, nida: Client, admin: Client;
 const start = async () => { app = await startTestApp({ latest: true, trialLogin: true, ...places }); };
 const sign = async (user: string) => { const c = new Client(app.url); ok(await c.post('/api/login/trial', { username: user })); return c.in(PROJECT); };

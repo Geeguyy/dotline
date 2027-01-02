@@ -48,7 +48,7 @@ const SERVICE: [RegExp, RegExp, string][] = [
 const OTHER = /\b(?:outlook|notion|jira|trello|asana|dropbox|onedrive|google (?:drive|docs|sheets?|calendar)|salesforce|hubspot|zendesk|stripe|github|gitlab|airtable|zapier|mailchimp|sap|api|webhook|database|server|crm)s?\b/gi;
 /** the names of the languages, in English, as the machine knows them */
 const LANGUAGES = ((): Set<string> => { const of = new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' }), az = [...'abcdefghijklmnopqrstuvwxyz'], out = new Set<string>(); for (const a of az) for (const b of az) { const n = of.of(a + b); if (n && /^\p{L}+$/u.test(n)) out.add(n.toLowerCase()); } return out; })();
-const COMMON = new Set(['i', 'ai', 'ok', 'id', 'ids', 'url', 'urls', 'faq', 'faqs', 'touchstone']), STARTS = /(?:^|[.!?:\n•])[\s“”"'(–-]*$/u;
+const COMMON = new Set(['i', 'ai', 'ok', 'id', 'ids', 'url', 'urls', 'faq', 'faqs', 'dotline', 'touchstone']), STARTS = /(?:^|[.!?:\n•])[\s“”"'(–-]*$/u;
 
 /** the first thing in these words that stands nowhere in the source, as it is written; null: nothing */
 export function strange(words: string, source: string): string | null {

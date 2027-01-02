@@ -12,7 +12,7 @@ import { migrationsIn } from '../server/migrations.ts';
 import { Client } from './helpers.ts';
 
 const FIXTURES = path.join(ROOT, 'tests', 'fixtures'), names = fs.readdirSync(FIXTURES).filter((n) => /^m\d+$/.test(n)).sort();
-const fresh = (name: string): string => { const temp = fs.mkdtempSync(path.join(os.tmpdir(), `touchstone-old-${name}-`)); fs.cpSync(path.join(FIXTURES, name), temp, { recursive: true }); return temp; };
+const fresh = (name: string): string => { const temp = fs.mkdtempSync(path.join(os.tmpdir(), `dotline-old-${name}-`)); fs.cpSync(path.join(FIXTURES, name), temp, { recursive: true }); return temp; };
 const counts = (file: string): Record<string, number> => {
   const db = new DatabaseSync(file, { readOnly: true });
   const all = (db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all() as { name: string }[]).map(({ name }) => [name, (db.prepare(`SELECT COUNT(*) AS n FROM ${name}`).get() as { n: number }).n]);

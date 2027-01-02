@@ -9,7 +9,7 @@ import { addNode, makeNode } from '../../studio/workflow/graph.js';
 const [base, login, local] = process.argv.slice(2), file = fs.readFileSync(login, 'utf8'), of = (k) => new RegExp(`^${k}: *(.+)$`, 'mi').exec(file)[1].trim();
 let cookie = '', person = null;
 async function call(method, path, body, project) {
-  const res = await fetch(base + path, { method, headers: { origin: base, 'content-type': 'application/json', cookie, ...(person ? { 'x-touchstone-user': String(person) } : {}), ...(project ? { 'x-touchstone-project': project } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const res = await fetch(base + path, { method, headers: { origin: base, 'content-type': 'application/json', cookie, ...(person ? { 'x-dotline-user': String(person) } : {}), ...(project ? { 'x-dotline-project': project } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
   const set = res.headers.getSetCookie(); if (set.length) cookie = set.map((x) => x.split(';')[0]).join('; ');
   const data = await res.json().catch(() => ({})); if (!res.ok) throw new Error(`${method} ${path}: ${res.status} ${data.error ?? ''}`); return data;
 }
