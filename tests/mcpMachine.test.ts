@@ -29,10 +29,10 @@ test('the machine works, the person is asked at each gate, and the files come ou
 });
 test('a job its sender stopped says so, and the client cannot make it go on', { skip: NO_BOX }, async () => {
   const at = await begin(); ok(await staff.in(PROJECT).post(`/api/jobs/${at.job}/stop`)); await x.settle();
-  const now = await ai.call('job_status', { job: at.job }); assert.deepEqual([now.state, now.tell_the_person], ['stopped', 'คุณหยุดงานนี้ไว้ กดทำต่อได้ที่หน้าของงาน']);
+  const now = await ai.call('job_status', { job: at.job }); assert.deepEqual([now.state, now.tell_the_person], ['stopped', 'You stopped this job. You can continue it on its page.']);
 });
 test('a script that was changed after it was allowed: the app takes no job, and the person hears why', { skip: NO_BOX }, async () => {
   fs.appendFileSync(path.join(x.at, PROJECT, 'local', 'join.sh'), '# changed\n');
-  const was = (x.db.prepare('SELECT COUNT(*) AS n FROM jobs').get() as any).n, no = await begin(); assert.equal(no.refused, 'app_closed', JSON.stringify(no)); assert.match(no.tell_the_person, /สคริปต์ของแอปยังรันในเครื่องนี้ไม่ได้/);
+  const was = (x.db.prepare('SELECT COUNT(*) AS n FROM jobs').get() as any).n, no = await begin(); assert.equal(no.refused, 'app_closed', JSON.stringify(no)); assert.match(no.tell_the_person, /a script of it cannot run/);
   assert.equal((x.db.prepare('SELECT COUNT(*) AS n FROM jobs').get() as any).n, was);
 });

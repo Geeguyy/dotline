@@ -185,7 +185,7 @@ test('a key for an AI outside opens only what its person may open: every tool, b
   const said: string[] = [];
   for (const mine of PLACES) for (const theirs of PLACES.filter((p) => p !== mine)) for (const project of [theirs.id, `ตอบลูกค้า ${theirs.id}`]) for (const [tool, more] of [['brain_search', { query: 'คืนเงิน' }], ['brain_read', { note: 'คืนเงิน' }], ['brain_map', {}]] as const) {
     const r = await app.anonymous().call('POST', '/api/mcp/call', { tool, client: 'เทส', arguments: { ...more, project } }, { authorization: `Bearer ${things[mine.id].secret}` });
-    if (r.data.isError !== true || !/ไม่พบ/.test(r.data.text) || r.data.notes.length) said.push(`${mine.builder} ${tool} ${project} → ${r.data.text.slice(0, 60)}`);
+    if (r.data.isError !== true || !/no such project/.test(r.data.text) || r.data.notes.length) said.push(`${mine.builder} ${tool} ${project} → ${r.data.text.slice(0, 60)}`);
   }
   assert.deepEqual(said, []);
 });

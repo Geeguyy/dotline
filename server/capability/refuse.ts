@@ -1,5 +1,6 @@
-// Why a call of an AI outside is refused. The client reads a code and one English line, and the reason in Thai to pass on to its person. The code also stands in the row of the call (mcp_calls.rule), so that the pages can count it.
+// Why a call of an AI outside is refused. The client reads a code, one line for itself, and the reason to pass on to its person. The code also stands in the row of the call (mcp_calls.rule), so that the pages can count it.
 import { Refusal } from '../util.ts';
+import { inEnglish } from './english.ts';
 
 export const RULES = {
   key_unknown: 'This key is not known. Ask the person for a new one.',
@@ -32,11 +33,11 @@ export type RuleId = keyof typeof RULES;
 
 export class McpRefusal extends Refusal {
   rule: RuleId; english: string;
-  /** thai: for the person · english: more exact than the line of the rule, when there is more to say */
-  constructor(rule: RuleId, thai: string, english: string = RULES[rule], status = 409) { super(thai, status); this.rule = rule; this.english = english; }
+  /** person: for the person · english: more exact than the line of the rule, when there is more to say */
+  constructor(rule: RuleId, person: string, english: string = RULES[rule], status = 409) { super(inEnglish(person, RULES[rule]), status); this.rule = rule; this.english = english; }
 }
 
-/** what the rest of the app refuses, in a rule of this list. Its words are Thai and go to the person; the names of the fields go to the client */
+/** what the rest of the app refuses, in a rule of this list. Its words go to the person in English; the names of the fields go to the client */
 export function asRule(error: Refusal): McpRefusal {
   if (error instanceof McpRefusal) return error;
   const rule: RuleId = error.status === 404 ? 'not_found' : error.status === 429 ? 'limit_full' : error.status === 413 ? 'too_big' : error.status === 400 ? 'bad_input' : 'not_allowed';

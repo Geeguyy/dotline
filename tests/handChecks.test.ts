@@ -56,6 +56,15 @@ test('what stops the test stands in the one list every page reads, and its words
   const gone = await fresh([{ rule: 'only-listed', note: 'Prices' }], null), g = await see(gone), plan = ok(await me.get(at(gone))).plan; assert.equal(plan.ok, false);
   const row = g.lacks.find((l: any) => l.step === 's2' && l.blocks); assert.ok(row, 'a rule that cannot run was only known to the test'); assert.match(row.text, /Validation/); assert.doesNotMatch(row.text, /[฀-๿]|undefined/);
 });
+// Real run T-J6Z6VRTX, 31 Dec 2026: the check said no, the step gave the work to a person, and after their Approve the case failed without a word of why
+test('a check that said no is not made passed by the person who approves the answer', async () => {
+  judge = (rule) => (rule === BANANA ? { result: 'flagged', reason: 'BANANA is not there.' } : { result: 'pass', reason: 'Fine.' });
+  const p = await fresh([SHORT], null), dir = app.context.projects().find((x) => x.id === p)!.dir; fs.writeFileSync(path.join(dir, 'draft', 'canvas.json'), JSON.stringify({ branches: [], groups: [], lines: [], loose: [], steps: { s2: { checksMore: [{ id: 's2.c2', v: 1, text: BANANA }] } } }));
+  const f = path.join(dir, 'draft', 'flow.json'), flow = JSON.parse(fs.readFileSync(f, 'utf8')); flow.steps[1].onFail = { do: 'person', to: { who: 'sender' } }; flow.steps.push({ id: 's3', name: 'Approve', who: 'person', kind: 'gate', does: 'Read it', to: { who: 'sender' } }); fs.writeFileSync(f, JSON.stringify(flow));
+  let x = await run(p); for (const step of ['s2', 's3']) { assert.deepEqual([x.state, x.waits?.step], ['waiting', step]); ok(await me.post(at(p, `/${x.id}`), { what: 'approve', n: x.waits.n, step })); for (let i = 0; i < 200; i += 1) { x = ok(await me.get(at(p, `/${x.id}`))); if (x.state !== 'running') break; await new Promise((y) => { setTimeout(y, 20); }); } }
+  assert.deepEqual([x.state, x.cases[0].ok, x.cases[0].got, x.cases[0].step, x.verdict], ['done', false, 'reject', 's2', 'fail'], x.cases[0].why); assert.match(x.cases[0].why, /BANANA is not there/);
+  const c = (await rows(p, x)).criteria; assert.deepEqual(c.map((y: any) => [y.name, y.result]), [['How it ends', 'pass'], ['Must contain', 'pass'], ['Validation', 'pass'], ['Validation', 'fail']]);
+});
 test('a rule of code that a person ticked as critical is one in the next round, and goes back to the draft as it was written', async () => {
   judge = () => ({ result: 'pass', reason: 'Fine.' }); const p = await fresh([SHORT], { marks: [{ text: 'At most 900 characters', critical: true }] }), r = await run(p);
   assert.deepEqual((await rows(p, r)).criteria.filter((x: any) => x.name === 'Validation').map((x: any) => [x.expected, x.result]), [['At most 900 characters (critical)', 'pass']]);

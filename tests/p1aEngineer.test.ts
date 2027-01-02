@@ -1,20 +1,11 @@
 // Engineering over MCP, through the real bridge (mcp.ts) and a scripted client: the demo of the plan, and every way that must be refused. No AI is asked.
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import path from 'node:path';
-import readline from 'node:readline';
 import { after, before, test } from 'node:test';
 import { startTestApp, Client } from './helpers.ts';
-import { ownerClient } from './p1aHelp.ts';
+import { bridge, ownerClient } from './p1aHelp.ts';
 
 let app: Awaited<ReturnType<typeof startTestApp>>, me: Client, ai: ReturnType<typeof bridge>, n = 0;
 const ok = (r: { status: number; data: any }) => { assert.equal(r.status, 200, JSON.stringify(r.data).slice(0, 500)); return r.data; }, rid = () => `request-${String(++n).padStart(4, '0')}`;
-export function bridge(url: string, key: string, name = 'claude-code') {
-  const p = spawn(process.execPath, [path.join(import.meta.dirname, '..', 'mcp.ts')], { env: { PATH: process.env.PATH, DOTLINE_URL: url, DOTLINE_MCP_KEY: key }, stdio: ['pipe', 'pipe', 'inherit'] }), waits = new Map<number, (x: any) => void>(); let id = 0;
-  readline.createInterface({ input: p.stdout }).on('line', (l) => { const m = JSON.parse(l); waits.get(m.id)?.(m); });
-  const ask = (method: string, params: object = {}): Promise<any> => new Promise((done) => { waits.set(++id, done); p.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id, method, params })}\n`); });
-  return { hello: () => ask('initialize', { protocolVersion: '2025-06-18', clientInfo: { name, version: '9.9' } }), tools: async () => (await ask('tools/list')).result.tools as any[], call: async (tool: string, args: object = {}) => { const { result } = await ask('tools/call', { name: tool, arguments: args }); let data: any; try { data = JSON.parse(result.content[0].text); } catch { data = { text: result.content[0].text }; } return { bad: result.isError === true, ...data }; }, stop: () => p.kill() };
-}
 const made = async (body: object) => ok(await me.post('/api/my/connections', { client: 'claude', ...body })), rule = async (who: ReturnType<typeof bridge>, tool: string, args: object) => { const r = await who.call(tool, args); assert.equal(r.bad, true, JSON.stringify(r).slice(0, 300)); return r.refused; };
 const graph = (max: number) => ({ summary: 'Checks the length of a caption.', steps: [{ name: 'Short enough', kind: 'check', from: 'field:Caption', rules: [{ rule: 'length', max }], fails: 'stop' }, { name: 'Date', kind: 'tool', tool: 'today', put: 'facts' }], outputs: [{ id: 'caption', name: 'Caption', kind: 'text', from: 'field:Caption' }, { id: 'date', name: 'Date', kind: 'text', from: 'fact:วันที่' }], fields: [{ name: 'Caption', kind: 'long', must: true }], cases: [{ name: '100 is allowed', given: ['x'.repeat(100)], must: ['xxx'], never: [], want: 'pass' }, { name: '101 is stopped', given: ['x'.repeat(101)], must: [], never: [], want: 'reject' }] });
 const world = async (p: string) => ok(await me.get('/api/studio/world')).projects.find((x: any) => x.id === p), apply = async (p: string, run: string, base: string) => { me.project = p; return ok(await me.post('/api/architect/decide', { what: 'apply', run, print: base })); };

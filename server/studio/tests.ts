@@ -27,7 +27,7 @@ import type { Version } from '../versions.ts';
 import { hasUnrun, mustRunWhole, NOT_RUN, readCanvas } from './canvas.ts';
 import { silentIn } from '../capability/fixes.ts';
 import { toolsHere } from '../architect/draft.ts';
-import { heldAt, versionLike } from './versions.ts';
+import { heldAt, lackRow, type LackRow, versionLike } from './versions.ts';
 import { seenAs } from '../clientName.ts';
 
 type Row = { id: string; project: string; by_user: number; at: string; ended_at: string | null; state: 'running' | 'waiting' | 'held' | 'stopped' | 'done'; why: string | null; code: string | null; revision: string; print: string; version: string; most: number; saved: number | null; step: string | null; via: string | null };
@@ -88,12 +88,12 @@ export function roundsSeen(context: Context) {
 /** the cases of one round that did not end as expected, for the Architect */
 export const wrongIn = ({ db }: Context, id: string) => (db.prepare('SELECT * FROM studio_test_cases WHERE run = ? AND ok = 0 ORDER BY n').all(id) as CaseRow[]).map(caseOf);
 /** before the press: what stops it, how many calls it makes at most (each: of one case alone), and how many are left of the one who would answer */
-type Source = { version: Version; lacks: { step: string | null; words: string }[]; cases: MadeCase[]; canvas: Parameters<typeof hasUnrun>[0]; revision: string; print: string; saved: number | null };
+type Source = { version: Version; lacks: LackRow[]; cases: MadeCase[]; canvas: Parameters<typeof hasUnrun>[0]; revision: string; print: string; saved: number | null };
 /** what runs: the draft as it is applied, or a saved version with the cases it was saved with. A proposal that waits is neither */
 function sourceOf(context: Context, saved: unknown, revision: unknown = null): Source {
-  if (saved !== undefined && saved !== null && saved !== '' && saved !== 'draft') { const v = heldAt(context, String(saved).replace(/^v/i, '')); if (revision && !v.revision.startsWith(String(revision))) throw shut('version_other', WORDS.other); return { version: v.held.version, lacks: v.held.lacks, cases: madeCases(v.held.draft.cases, v.held.draft.fields), canvas: v.held.canvas, revision: v.revision, print: v.print, saved: v.n }; }
+  if (saved !== undefined && saved !== null && saved !== '' && saved !== 'draft') { const v = heldAt(context, String(saved).replace(/^v/i, '')); if (revision && !v.revision.startsWith(String(revision))) throw shut('version_other', WORDS.other); return { version: v.held.version, lacks: v.held.lacks.map(lackRow), cases: madeCases(v.held.draft.cases, v.held.draft.fields), canvas: v.held.canvas, revision: v.revision, print: v.print, saved: v.n }; }
   // a name that no step gives when it runs would leave its place empty without a word: the one check of names, the same over MCP (capability/fixes.ts), stops the round before it starts
-  const d = draftOf(context), w = written(context), silent = silentIn(w.draft, toolsHere(context)).filter((b) => !d.lacks.some((l) => l.code === b.code && (l.step ?? null) === b.step)); return { version: d.version, lacks: [...questionsOpen(context).map((words) => ({ step: null, words })), ...d.lacks.map((l) => ({ step: l.step ?? null, words: l.words })), ...silent.map((b) => ({ step: b.step as string | null, words: String(b.words) }))], cases: readMadeCases(context.project), canvas: readCanvas(context).canvas, revision: w.print, print: d.version.print ?? '', saved: null };
+  const d = draftOf(context), w = written(context), silent = silentIn(w.draft, toolsHere(context)).filter((b) => !d.lacks.some((l) => l.code === b.code && (l.step ?? null) === b.step)); return { version: d.version, lacks: [...questionsOpen(context).map((words) => ({ step: null, words })), ...d.lacks.map(lackRow), ...silent.map((b) => ({ step: b.step as string | null, words: String(b.words) }))], cases: readMadeCases(context.project), canvas: readCanvas(context).canvas, revision: w.print, print: d.version.print ?? '', saved: null };
 }
 const ALONE = ['ai', 'check', 'tool', 'sort'];
 /** the workflow of one step: the very step of the version, with nothing before or after it. null: a test here cannot run it alone */
@@ -109,7 +109,7 @@ function stepCase(version: Version, id: string, body: Record<string, unknown>): 
   return { id: 'step', name: `Step “${s.name}”`, message: Object.values(input).join('\n'), input, given, must: many(body.must), not: many(body.not), expect: body.expect === 'reject' ? 'reject' : 'pass' } as unknown as MadeCase & { given: Record<string, string> };
 }
 async function planOf(context: Context, user: User, src: Source | null = null, step: string | null = null) {
-  const no = (code: string, why: string, lacks: { step: string | null; words: string }[] = []) => ({ ok: false, code, why, lacks, cases: 0, most: 0, each: {} as Record<string, number>, left: null, who: null });
+  const no = (code: string, why: string, lacks: LackRow[] = []) => ({ ok: false, code, why, lacks, cases: 0, most: 0, each: {} as Record<string, number>, left: null, who: null });
   if (!step && hasUnrun(src?.canvas ?? readCanvas(context).canvas)) return no('canvas_not_connected', NOT_RUN);
   const d = src ?? sourceOf(context, null), lacks = step ? d.lacks.filter((l) => l.step === step) : d.lacks; if (lacks.length) return no('draft_lacks', WORDS.lacks, lacks);
   const cases = d.cases; if (!cases.length) return no('no_cases', WORDS.cases);
@@ -260,7 +260,9 @@ async function oneCase(context: Context, user: User, version: Version, c: CaseRo
   const rows = db.prepare('SELECT step, ok, failed, kind, output, evidence FROM studio_test_steps WHERE run = ? AND n = ? ORDER BY id').all(c.run, c.n) as { step: string; ok: number | null; failed: number; kind: string; output: string; evidence: string }[];
   // a check that failed before a person looked is of this round too, though it stands in rows and not in what came back now
   const open = rows.find((x) => x.kind === 'check' && x.evidence !== 'simulated' && /^ยังไม่ได้ตัดสิน: /m.test(x.output)); // a check nobody could judge says nothing for the case: it is not passed
-  const by = fault || !end ? { got: 'error', right: false, why: fault } : judgeCase(held, end), judged = open && by.right && by.got === 'pass' ? { got: 'error', right: false, why: /^ยังไม่ได้ตัดสิน: .*$/m.exec(open.output)![0] } : by, bad = judged !== by ? open : rows.findLast((x) => x.failed || x.ok === 0) ?? rows.findLast((x) => ['ai', 'tool'].includes(x.kind)) ?? rows.at(-1);
+  const said = fault || !end ? { got: 'error', right: false, why: fault } : judgeCase(held, end);
+  // a check said no, a person let the answer go on, and the case failed for it: it says which check
+  const no = said.right || said.why ? null : rows.findLast((x) => x.kind === 'check' && x.ok === 0 && x.evidence !== 'person' && /^ไม่ผ่าน: /m.test(x.output)), by = no ? { ...said, why: `ข้อตรวจไม่ผ่าน: ${[...no.output.matchAll(/^ไม่ผ่าน: (.*)$/gm)].map((m) => m[1]).join(' · ')}` } : said, judged = open && by.right && by.got === 'pass' ? { got: 'error', right: false, why: /^ยังไม่ได้ตัดสิน: .*$/m.exec(open.output)![0] } : by, bad = judged !== by ? open : rows.findLast((x) => x.failed || x.ok === 0) ?? rows.findLast((x) => ['ai', 'tool'].includes(x.kind)) ?? rows.at(-1);
   close(db, c, judged, judged.right ? null : bad?.step ?? null, fault || !end || end instanceof Stopped ? '' : end.draft);
   return false;
 }

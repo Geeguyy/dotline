@@ -399,7 +399,7 @@ function serveStatic(context: AppContext, pathname: string, req: http.IncomingMe
   // never outside web/
   if (studio === null || (!studio && !file.startsWith(WEB_DIR + path.sep)) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
-    res.end('ไม่พบหน้านี้');
+    res.end('Page not found');
     return;
   }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache', ...SECURITY_HEADERS });

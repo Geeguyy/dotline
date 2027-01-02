@@ -1,4 +1,4 @@
-// Starts dotline: npm start, or double-click "เปิด dotline.command"  (http://127.0.0.1:8983)
+// Starts dotline: npm start, or double-click "Open dotline.command"  (http://127.0.0.1:8983)
 // The newest page for each topic, and every function that works in the older app on 8982. What it keeps is its own (config.ts loadLatestConfig).
 import path from 'node:path';
 import { startApp } from './app.ts';

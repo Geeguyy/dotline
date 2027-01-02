@@ -3,19 +3,21 @@
 // to the running app with the person's key. The app checks the key, runs the tool and logs it; nothing is decided here.
 //
 //   DOTLINE_MCP_KEY=<key from the app> node mcp.ts                          an MCP server on stdio
-//   DOTLINE_MCP_KEY=<key> node mcp.ts call brain_search '{"query":"ของแตก"}'   one call from the command line
+//   DOTLINE_MCP_KEY=<key> node mcp.ts call brain_search '{"query":"refund"}'   one call from the command line
 //   DOTLINE_URL picks the app (default http://127.0.0.1:8983)
 import readline from 'node:readline';
 
 const setting = (name: string): string | undefined => process.env[`DOTLINE_${name}`] ?? process.env[`TOUCHSTONE_${name}`]; // the second: a client that was set up when the app had its older name
 const BASE = setting('URL') ?? 'http://127.0.0.1:8983';
 const KEY = setting('MCP_KEY') ?? '';
-const FALLBACK_INSTRUCTIONS = 'dotline Brain, read-only. Answer only from the notes the tools return, name the note and project, and say "ไม่มีใน Brain" when they do not answer.';
+const FALLBACK_INSTRUCTIONS = 'dotline Brain, read-only. Answer only from the notes the tools return, name the note and project, and say "Not in Brain" when they do not answer.';
 
 type Rpc = { jsonrpc: '2.0'; id?: number | string | null; method?: string; params?: Record<string, any> };
 
+/** what the web server itself answers before a call reaches the tools */
+const BEFORE: Record<number, string> = { 413: 'That is too long to send at once.', 500: 'dotline had a fault. Try again. If it stays, look in the window where dotline was started.', 503: 'dotline is starting, or its data is being restored. Try again in a moment.' };
 async function app(method: 'GET' | 'POST', path: string, body?: unknown): Promise<any> {
-  if (!KEY) throw new Error('ยังไม่ได้ตั้ง DOTLINE_MCP_KEY: สร้างรหัสของคุณในแอป หน้า "ใช้ใน Claude หรือ Codex"');
+  if (!KEY) throw new Error('DOTLINE_MCP_KEY is not set. Make a key in dotline, Workspace Settings, MCP Connections.');
   let response: Response;
   try {
     response = await fetch(BASE + path, {
@@ -24,10 +26,10 @@ async function app(method: 'GET' | 'POST', path: string, body?: unknown): Promis
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new Error(`ติดต่อแอป dotline ที่ ${BASE} ไม่ได้ แอปอาจยังไม่ได้เปิด`);
+    throw new Error(`dotline could not be reached at ${BASE}. It may not be running: start it, then try again.`);
   }
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.say ?? data.error ?? `แอปตอบ ${response.status}`);
+  if (!response.ok) throw new Error(data.say ?? BEFORE[response.status] ?? data.error ?? `dotline answered ${response.status}`);
   return data;
 }
 
@@ -77,7 +79,7 @@ async function answer(m: Rpc): Promise<void> {
       return send({ id, result: { content: [{ type: 'text', text: (error as Error).message }], isError: true } });
     }
   }
-  send({ id, error: { code: -32601, message: `ไม่มีคำสั่ง ${m.method}` } });
+  send({ id, error: { code: -32601, message: `There is no method ${m.method}` } });
 }
 
 readline.createInterface({ input: process.stdin }).on('line', (line) => {
@@ -86,7 +88,7 @@ readline.createInterface({ input: process.stdin }).on('line', (line) => {
   try {
     message = JSON.parse(line);
   } catch {
-    return send({ id: null, error: { code: -32700, message: 'อ่าน JSON ไม่ออก' } });
+    return send({ id: null, error: { code: -32700, message: 'The JSON could not be read' } });
   }
   answer(message).catch((error) => send({ id: message.id ?? null, error: { code: -32603, message: String(error?.message ?? error) } }));
 });

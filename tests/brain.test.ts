@@ -1,7 +1,7 @@
 // Brain: search, ask, practise, who may read which layer, and notes that try to give the AI orders.
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { listNotes, SYSTEM_DIR } from '../server/brain.ts';
+import { listNotes } from '../server/brain.ts';
 import { searchNotes } from '../server/brainSearch.ts';
 import type { AskRequest } from '../server/llm.ts';
 import { getVersion } from '../server/versions.ts';
@@ -19,7 +19,6 @@ test('search finds the note by its words, even with no spaces in Thai, and follo
   const broken = searchNotes(shopNotes(), 'ของแตกต้องทำยังไง');
   assert.equal(broken.hits[0].name, 'ของแตกระหว่างส่ง');
   assert.ok(broken.hits.some((h) => h.reason === 'linked'), 'linked notes come along');
-  assert.equal(searchNotes(listNotes(SYSTEM_DIR), 'ทำไมต้องมีคิว').hits[0].name, 'คิวและตัวทำงาน');
   assert.deepEqual(searchNotes(shopNotes(), 'ส่งไปต่างประเทศได้ไหม').hits, []);
   assert.deepEqual(searchNotes(shopNotes(), 'วิธีทำพิซซ่า').hits, []);
 });

@@ -45,8 +45,8 @@ export function takeHanded({ db, project }: Context, user: number, version: Vers
   const out = { ...inputs }, rows: { id: string; field: string; x: Handed }[] = [];
   for (const f of version.form?.fields ?? []) {
     const x = inputs[f.id]; if (f.kind !== 'file' || x === undefined || x === null || x === '' || (typeof x === 'string' && !only)) continue; // words: the id of a file that was sent by file_slot
-    if (!only && readHere(version, f)) throw new McpRefusal('bad_input', `ช่อง "${f.name}" ต้องส่งไฟล์จริง`, `Input "${f.id}": dotline works on this file itself, so it needs the file. Call file_slot for this field.`);
-    const why = wrong(f, x); if (why) throw new McpRefusal('bad_input', `ไฟล์ในช่อง "${f.name}" ยังใช้ไม่ได้ ให้ AI ของคุณดูเหตุผลแล้วส่งใหม่`, `Input "${f.id}" (${f.name}) ${why}`);
+    if (!only && readHere(version, f)) throw new McpRefusal('bad_input', `The input “${f.name}” needs the file itself.`, `Input "${f.id}": dotline works on this file itself, so it needs the file. Call file_slot for this field.`);
+    const why = wrong(f, x); if (why) throw new McpRefusal('bad_input', `The file for “${f.name}” cannot be used yet. Your AI can read why and send it again.`, `Input "${f.id}" (${f.name}) ${why}`);
     rows.push({ id: newId('U'), field: f.id, x: x as Handed });
   }
   for (const { id, field, x } of rows) { db.prepare('INSERT INTO uploads (id, project, user_id, field, name, kind, bytes, sha256, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run(id, project.id, user, field, x.name.trim(), ending(x.name), x.bytes, x.sha256.toLowerCase(), nowIso()); out[field] = id; }

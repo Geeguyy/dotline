@@ -28,5 +28,5 @@ test('why a call from an AI outside failed is kept beside it, in the words it wa
   const admin = await app.login('admin'), made = oldKey(app, row("SELECT id FROM users WHERE username = 'builder'").id);
   const call = (tool: string, args: any) => fetch(`${app.url}/api/mcp/call`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${made.key ?? made.token ?? made.secret}` }, body: JSON.stringify({ client: 'Claude', tool, arguments: args }) });
   assert.equal((await call('brain_write', {})).status, 200); assert.equal((await call('brain_search', { query: 'คืนเงิน' })).status, 200);
-  const [ok, bad] = mcpCalls(app); assert.deepEqual([ok.ok, ok.reason, bad.ok], [true, null, false]); assert.match(bad.reason, /ไม่มีเครื่องมือนี้/);
+  const [ok, bad] = mcpCalls(app); assert.deepEqual([ok.ok, ok.reason, bad.ok], [true, null, false]); assert.match(bad.reason, /There is no such tool/);
 });

@@ -1,7 +1,7 @@
-// What a client is refused, each with a code for it, a reason in Thai for its person, and a row in mcp_calls. Also the keys, the doors, the files that go in and out, and the figures of สถานะ MCP.
+// What a client is refused, each with a code for it, a reason for its person, and a row in mcp_calls. Also the keys, the doors, the files that go in and out, and the figures of สถานะ MCP.
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { letIn, isThaiSentence, startTestApp, type Client } from './helpers.ts';
+import { letIn, startTestApp, type Client } from './helpers.ts';
 
 let app: Awaited<ReturnType<typeof startTestApp>>, admin: Client, staff: Client, key = '', keyId = '';
 const ok = (r: { status: number; data: any }) => { assert.equal(r.status, 200, JSON.stringify(r.data).slice(0, 400)); return r.data; };
@@ -14,7 +14,7 @@ async function call(tool: string, args: object = {}, with_ = key) {
   return JSON.parse(d.say ?? d.text ?? '{}');
 }
 const newKey = async (who: Client, body: object = {}) => ok(await who.post('/api/my/mcp-keys', body));
-const refused = (r: any, rule: string) => { assert.equal(r.refused, rule, JSON.stringify(r).slice(0, 300)); assert.doesNotMatch(r.message, /[\u0E00-\u0E7F]/); assert.ok(isThaiSentence(r.tell_the_person), r.tell_the_person); const last = all('SELECT rule, result, reason FROM mcp_calls ORDER BY id DESC LIMIT 1')[0]; assert.deepEqual([last.rule, last.result, last.reason], [rule, 'refused', r.tell_the_person], 'and it has its row'); };
+const refused = (r: any, rule: string) => { assert.equal(r.refused, rule, JSON.stringify(r).slice(0, 300)); assert.doesNotMatch(r.message, /[\u0E00-\u0E7F]/); assert.match(r.tell_the_person, /^[^\u0E00-\u0E7F]*(?:“[^”]*”[^\u0E00-\u0E7F]*)*$/); const last = all('SELECT rule, result, reason FROM mcp_calls ORDER BY id DESC LIMIT 1')[0]; assert.deepEqual([last.rule, last.result, last.reason], [rule, 'refused', r.tell_the_person], 'and it has its row'); };
 const begin = async (message = VASE, k = key) => call('job_start', { app: REPLY, schema_version: 1, inputs: { message } }, k);
 before(async () => {
   app = await startTestApp({ latest: true });
@@ -88,7 +88,7 @@ test('keys: 90 days, made by the person alone, shown once; cancelled by them or 
 });
 
 test('a job that waits for the AI of its sender can be set to rest: it takes no answer then, and goes on from the same step; the page knows when the way was closed', async () => {
-  const at = await begin(), step = await call('step_next', { job: at.job }), mine = staff.in(REPLY); ok(await mine.post(`/api/jobs/${at.job}/stop`)); const now = await call('job_status', { job: at.job }); assert.deepEqual([now.state, now.tell_the_person], ['stopped', 'คุณหยุดงานนี้ไว้ กดทำต่อได้ที่หน้าของงาน']);
+  const at = await begin(), step = await call('step_next', { job: at.job }), mine = staff.in(REPLY); ok(await mine.post(`/api/jobs/${at.job}/stop`)); const now = await call('job_status', { job: at.job }); assert.deepEqual([now.state, now.tell_the_person], ['stopped', 'You stopped this job. You can continue it on its page.']);
   refused(await call('step_submit', { job: at.job, turn: step.turn, answer: { answer: 'x' } }), 'not_waiting'); const seen = ok(await mine.get(`/api/jobs/${at.job}`)); assert.deepEqual([seen.stoppedBy, seen.client.doorOpen, seen.client.waitsSince !== null, seen.client.step], ['sender', true, true, 'AI ร่าง']);
   ok(await mine.post(`/api/jobs/${at.job}/go-on`)); const again = await call('step_next', { job: at.job }); assert.deepEqual([again.state, again.content === step.content], ['step_due', true]); assert.equal((await call('step_submit', { job: at.job, turn: again.turn, answer: { answer: 'ขออภัยค่ะ ส่งรูปมาก่อน ทีมงานจะตรวจสอบค่ะ' } })).refused, undefined);
   assert.equal((await (await app.login('marketing')).in(REPLY).post(`/api/jobs/${at.job}/stop`)).status, 404);

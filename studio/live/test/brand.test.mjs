@@ -14,13 +14,13 @@ test('no page and no answer of the server says the old name', () => {
 });
 test('what a person installs, types, copies and reads says dotline', () => {
   for (const f of ['package.json', 'package-lock.json', 'RELEASE.json']) assert.equal(JSON.parse(read(f)).name, 'dotline', f);
-  assert.deepEqual(fs.readdirSync(ROOT).filter((f) => f.endsWith('.command')), ['เปิด dotline.command']);
-  for (const f of ['.env.example', 'เปิด dotline.command', 'README.md', 'docs/AGENT-SLOTS.md', 'studio/settings/connect.js', 'studio/live/clientTest.js', 'studio/testing/setup.js']) assert.doesNotMatch(read(f), /touchstone/i, f);
+  assert.deepEqual(fs.readdirSync(ROOT).filter((f) => f.endsWith('.command')), ['Open dotline.command']);
+  for (const f of ['.env.example', 'Open dotline.command', 'README.md', 'docs/AGENT-SLOTS.md', 'studio/settings/connect.js', 'studio/live/clientTest.js', 'studio/testing/setup.js']) assert.doesNotMatch(read(f), /touchstone/i, f);
   assert.match(read('mcp.ts'), /name: 'dotline', title: 'dotline'/); assert.match(read('studio/settings/connect.js'), /mcp add dotline .*DOTLINE_URL=.*DOTLINE_MCP_KEY=/);
   const names = [...files('server'), ...files('studio'), 'mcp.ts'].flatMap((f) => read(f).split('\n').filter((l) => /TOUCHSTONE_[A-Z]/.test(l)).map((l) => `${f}: ${l.trim().slice(0, 120)}`)); assert.deepEqual(names, [], 'an older name of a setting is read in one place, and told nowhere');
 });
 test('what ties the app to the Lab and to kept data stays', () => {
-  assert.match(read('server/capability/engineer.ts'), /touchstone-engineering\/1/); assert.match(read('server/appAgents/inbox.ts'), /'touchstone\.agent\/1'/); assert.match(read('server/config.ts'), /'Touchstone'/);
+  assert.match(read('server/capability/engineer.ts'), /dotline-engineering\/1/); assert.match(read('server/appAgents/inbox.ts'), /'touchstone\.agent\/1'/); assert.match(read('server/config.ts'), /'Touchstone'/);
 });
 test('the logo has one home, takes the colour of the page, and is the icon of every page', () => {
   for (const f of ['mark', 'mark-wide', 'word', 'lockup']) { const s = read(`studio/ui/brand/${f}.svg`); assert.match(s, /currentColor/); assert.doesNotMatch(s.replace('color: #fff', ''), /#[0-9a-f]{3}/i, `${f} has no colour of its own`); }

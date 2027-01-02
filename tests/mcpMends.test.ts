@@ -35,16 +35,16 @@ test('whoever is given the page alone has no door for their own AI; given both, 
 
 test('words recorded for another message never leave as the result; a recording of this message and the stand-in leave with their mark; what a person wrote is theirs', async () => {
   const mine = staff.in(REPLY), page = async (at: Client, body: object, edit = '') => { const { id: job } = ok(await at.post('/api/jobs', body)); let d: any; for (let i = 0; i < 200; i++) { d = (await at.get(`/api/jobs/${job}/draft`)).data; if (d.ready) break; await new Promise((r) => { setTimeout(r, 20); }); } assert.ok(d.ready); ok(await at.post(`/api/jobs/${job}/decision`, edit ? { decision: 'edit', text: edit, confirm: true, draftHash: d.draftHash } : { decision: 'approve', draftHash: d.draftHash })); return { job, d, out: await ai.call('job_result', { job }), files: await ai.call('job_files', { job }) }; };
-  const other = await page(mine, { message: 'สินค้าที่ได้รับสีไม่ตรงกับในรูป อยากเปลี่ยนค่ะ เลขคำสั่งซื้อ 100399' }); assert.equal(other.d.forAnother, true, 'the page says so too'); for (const r of [other.out, other.files]) { assert.equal(r.refused, 'not_this_answer'); assert.match(r.tell_the_person, /ข้อความอื่น/); } assert.ok(!JSON.stringify(other.out).includes(other.d.draft.slice(0, 20)));
-  const own = await page(mine, { message: KNOWN }); assert.notEqual(own.d.forAnother, true); assert.match(own.out.result, /^\[คำตอบที่บันทึกไว้/); assert.match(own.out.warning, /recorded earlier/); assert.ok(own.out.result.endsWith(own.d.draft));
+  const other = await page(mine, { message: 'สินค้าที่ได้รับสีไม่ตรงกับในรูป อยากเปลี่ยนค่ะ เลขคำสั่งซื้อ 100399' }); assert.equal(other.d.forAnother, true, 'the page says so too'); for (const r of [other.out, other.files]) { assert.equal(r.refused, 'not_this_answer'); assert.match(r.tell_the_person, /another message/); } assert.ok(!JSON.stringify(other.out).includes(other.d.draft.slice(0, 20)));
+  const own = await page(mine, { message: KNOWN }); assert.notEqual(own.d.forAnother, true); assert.match(own.out.result, /^\[A recorded answer/); assert.match(own.out.warning, /recorded earlier/); assert.ok(own.out.result.endsWith(own.d.draft));
   const wrote = await page(mine, { message: KNOWN }, 'ขออภัยค่ะ รบกวนส่งรูปความเสียหาย ทีมงานจะตรวจสอบให้ค่ะ'); assert.deepEqual([wrote.out.result, wrote.out.warning, wrote.out.edited_by_a_person], ['ขออภัยค่ะ รบกวนส่งรูปความเสียหาย ทีมงานจะตรวจสอบให้ค่ะ', undefined, true]);
-  const made = await page(staff.in(id), { app: 'main', input: { question: 'ลาพักร้อนได้กี่วัน', where: 'o1' } }); assert.match(made.out.result, /^\[คำจากตัวแทนในเครื่อง/);
+  const made = await page(staff.in(id), { app: 'main', input: { question: 'ลาพักร้อนได้กี่วัน', where: 'o1' } }); assert.match(made.out.result, /^\[Words of a stand-in/);
 });
 
 test('other words for a choice, or another set of them, make another form: an AI that read the list before is refused, never understood wrongly', async () => {
   const now = async () => (await ai.call('apps_list')).apps.find((a: any) => a.app === id), was = await now();
   await layFiles(maker, id, { 'draft/form.json': FORM('อินสตาแกรม') }); await live('v2', 'v1'); const next = await now(); assert.deepEqual([was.schema_version, next.schema_version, next.release], [1, 2, 'v2']);
-  const old = await ai.call('job_start', { app: id, schema_version: 1, inputs: { question: 'x', where: 'o1' } }); assert.equal(old.refused, 'schema_old'); assert.match(old.tell_the_person, /อ่านรายการแอปอีกครั้ง/);
+  const old = await ai.call('job_start', { app: id, schema_version: 1, inputs: { question: 'x', where: 'o1' } }); assert.equal(old.refused, 'schema_old'); assert.match(old.tell_the_person, /read the list of apps again/);
 });
 
 test('people who come by their department are people who use the app; the maker reads which departments have the way open', async () => {

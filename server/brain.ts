@@ -1,15 +1,10 @@
-// Brain = knowledge as Markdown files that Obsidian can open too. Two layers:
-//   shop    the made-up shop's policy and how-tos (projects/<project>/brain), for everyone
-//   system  how this app works (docs/brain), for builders and admins only
+// Brain = knowledge as Markdown files that Obsidian can open too, in the folder of its project (projects/<project>/brain).
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT } from './config.ts';
 import { Refusal, sha16 } from './util.ts';
 
 // text = the whole file; body = without the front matter. The hash is of the body, because the body is what the AI reads.
 export type Note = { name: string; text: string; body: string; hash: string; links: string[] };
-
-export const SYSTEM_DIR = path.join(ROOT, 'docs', 'brain');
 
 /** [[name]] inside a note; [[name|label]] counts as name */
 export function linksOf(body: string): string[] {
