@@ -7,6 +7,7 @@ import { after, before, test } from 'node:test';
 import { startApp } from '../server/app.ts';
 import { makeOperator } from '../server/operator.ts';
 import { layFiles, startTestApp, Client } from './helpers.ts';
+import { bridge } from './p1aHelp.ts';
 
 const FAKES = path.join(import.meta.dirname, 'fakes'), PASS = crypto.randomBytes(12).toString('hex'), AI = '/api/owner/ai-connection';
 const OVER = { latest: true, claudeBin: path.join(FAKES, 'claude.mjs'), codexBin: path.join(FAKES, 'codex.mjs'), claudeTokenFile: null, codexHome: null, aiOperator: 'test', realCallShare: 200 };
@@ -48,6 +49,14 @@ test('four steps and three cases run whole; each waits for the person, one fails
   // Overview and Runs read the same round
   const ran = ok(await me.get('/api/studio/world')).projects.find((x: any) => x.id === p); assert.ok(ran.ran.rows.some((x: any) => x.id === id && x.kind === 'test' && x.ok === false && x.passed === 2 && x.of === 3), 'the project says it ran'); assert.deepEqual([ran.tests[0].id, ran.tests[0].old, ran.tests[0].verdict, ran.tests[0].failed], [id, false, 'fail', 'short']);
   assert.equal((await me.post(at(p, `/${id}`), { what: 'stop' })).status, 409);
+});
+test('a test started over MCP asks the same AI as the press of a person, up to the calls that were allowed; without the sign-in it says so', async () => {
+  const p = await fresh([AI1], CASES.slice(0, 1)), ai = bridge(app.url, ok(await me.post('/api/my/connections', { client: 'claude', engineering: true, projects: 'all' })).key), go = (max_calls: number, n: number) => ai.call('test_start', { project: p, request_id: `with-an-ai-${n}`, max_calls });
+  try {
+    const was = asked(), no = await go(0, 1); assert.deepEqual([no.refused, no.details.estimate, asked()], ['OVER_BUDGET', 1, was]);
+    const r = await go(1, 2); assert.equal(r.status, 'started', JSON.stringify(r)); const end = await until(p, r.run, over); assert.deepEqual([end.state, end.verdict, end.done[0].evidence, end.done[0].output, asked()], ['done', 'pass', 'live', 'A blue cup.', was + 1]);
+    app.context.db.exec("UPDATE ai_operators SET ended_at = 'now' WHERE ended_at IS NULL"); const shut = await go(1, 3); assert.ok(shut.refused, JSON.stringify(shut)); assert.equal(asked(), was + 1);
+  } finally { app.context.db.exec("UPDATE ai_operators SET ended_at = NULL WHERE ended_at = 'now'"); ai.stop(); }
 });
 test('the most calls are counted from the cases that will run, also in a project that began from a template and has cases of its own there; one case has its own number', async () => {
   const id = ok(await me.post('/api/projects', { name: 'From a template', about: 'Short captions' })).id as string; assert.ok(fs.existsSync(path.join(app.context.config.projectsDir, id, 'evals', 'draft', 'cases.json')), 'it has the cases of the template');
