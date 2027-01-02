@@ -24,4 +24,10 @@ const question = path.join(home, 'answer-ask.json'); // a question about a draft
 // a change of a draft has a form of its own: its answer, when one was laid, lies beside the first
 const change = path.join(home, 'answer-change.json'), answer = JSON.parse(fs.readFileSync(args.join(' ').includes('read-only answer') && fs.existsSync(question) ? question : args.join(' ').includes('add-step') && fs.existsSync(change) ? change : path.join(home, 'answer.json'), 'utf8'));
 const model = args[args.indexOf('--model') + 1];
-console.log(JSON.stringify({ is_error: false, structured_output: answer, usage: { input_tokens: 200, output_tokens: 30 }, modelUsage: { [model]: {} } }));
+// with pictures it does as the real one was seen to do (2.1.309, asked against a server of our own): a picture that it cannot open becomes a line of words, and one that the AI refuses is left out of a second question. Both end in an answer as any other
+if (args.includes('stream-json')) {
+  console.log(JSON.stringify({ type: 'system', subtype: 'init' })); const opens = (x) => x.type !== 'image' || x.source.media_type !== 'image/png' || Buffer.from(x.source.data, 'base64').toString('latin1', 12, 16) === 'IHDR';
+  const { message } = JSON.parse(said); if (args.includes('--replay-user-messages')) console.log(JSON.stringify({ type: 'user', message: { ...message, content: message.content.map((x) => (opens(x) ? x : { type: 'text', text: '[Image could not be processed: Unable to resize image]' })) } }));
+  if (fs.existsSync(path.join(home, 'refuse-picture'))) console.log(JSON.stringify({ type: 'assistant', message: { model: '<synthetic>', content: [{ type: 'text', text: 'API Error: an image in the conversation could not be processed and was removed.' }] } }));
+}
+console.log(JSON.stringify({ type: 'result', is_error: false, structured_output: answer, usage: { input_tokens: 200, output_tokens: 30 }, modelUsage: { [model]: {} } }));

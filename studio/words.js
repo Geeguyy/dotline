@@ -200,6 +200,8 @@ const en = {
   'start.skill.tooLong': '{file} is too long: it has {n} characters, and one file of a Skill may have at most {most}. Shorten it, or move parts of it into files of their own.',
   'start.skill.tooLongAll': 'The Skill and its files are too long together: {n} characters, and the most is {most}. Leave a file out, or shorten one.',
   'start.skill.tooMany': 'The Skill has {n} files, and the most is {most}. Leave some for later.',
+  'start.skill.badName': '{file} cannot go with the Skill under this name. Use letters, numbers, spaces and . _ - / only, in the Skill too.',
+  'start.skill.sameName': '{file} would have the same name as {other}. Give one of them another name, in the Skill too.',
   'start.skill.notText': '{file} is not a text file. Only text can go to the AI with the Skill.',
   'start.err.name': 'Give the project a name of 3 to 60 characters.',
   'start.err.nameTaken': '{company} already has a project with this name.',

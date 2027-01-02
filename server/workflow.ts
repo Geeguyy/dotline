@@ -141,6 +141,7 @@ export async function executeSteps(base: Context, input: RoundInput): Promise<Ex
         return ended({ step: step.id, wait: 'client' });
       }
       if (error && typeof error === 'object') (error as { atStep?: string }).atStep ??= step.id; // for the log, which holds no words of the error (logs.ts)
+      if (error instanceof Stopped) error.unseen = state.unseen;
       if (error instanceof Stopped && error.said) throw error; // its row says why already
       keep({ ...failedStep(step, error, asked, llm, offsetMs, Date.now() - started), ...(asked && heldUsd ? { heldUsd } : {}) });
       throw error;

@@ -1,13 +1,14 @@
 // The kinds of step of a project made on the pages: ai · check · sort · ask · person · gate. What each does is written in the version itself, so a version of before does what it did.
 // Everything the engine itself says to an AI is English (it is followed more exactly, with fewer tokens). What the maker, a person or a note wrote goes in as it was written, inside marks
 // that say whose words they are, and the orders say in which language the answer must be.
+import fs from 'node:fs';
 import { inJob, ofAgent } from '../appAgents/door.ts';
 import { fence, type CheckResult } from '../checks.ts';
 import { AiClosed, AiTimeout, routeId, wasAsked, type AskRequest, type AskResult } from '../llm.ts';
 import { ClientTurn } from '../capability/turn.ts';
 import { handedShape } from '../capability/handed.ts';
 import { isFileKind, type Kind } from '../made/spec.ts';
-import type { Accept } from '../uploads.ts';
+import { kindOf, uploadPath, uploadsOf, type Accept } from '../uploads.ts';
 import type { Agent } from '../appAgents/shelf.ts';
 import type { FlowStep } from '../project.ts';
 import { noteBody } from '../brain.ts';
@@ -34,6 +35,7 @@ export const LIMITS = { seconds: 120, tries: 1, chars: 40_000 } as const, MOST =
 /** the round stops here for good. message: for whoever builds it · told: the same for the person who sent the job, who hears of no brand or model · said: the step has its row already */
 export class Stopped extends Error {
   told: string; said: boolean; kind: string;
+  unseen?: string[]; // as in the state of the round that it stopped (kinds.ts)
   /** kind: what sort of thing stopped it, in a word of the code; the log keeps this and never the message, which may quote what a person wrote */
   constructor(message: string, { told = message, said = true, kind = 'stopped' } = {}) { super(message); this.told = told; this.said = said; this.kind = kind; }
 }
@@ -84,15 +86,29 @@ function workOf(step: MadeStep, state: RoundState): (string | null)[] {
   return [WORK, fence('work', hideIn([...older, { name: gave.at(-1)!.name, text: state.draft }].map((g) => `[${g.name}]:\n${g.text}`).join('\n\n'), hide))];
 }
 
+/** the pictures that were filled in, each as a file an AI can be shown: of a job its uploads, of a try or a test what was given with it. file null: only the name can go */
+const SHOWN = 3.7 * 1024 * 1024; // the most of one picture that the AI of a sign-in takes
+function picturesOf(at: At): { name: string; file: { path: string; type: string } | null }[] {
+  return (at.version.form?.fields ?? []).filter((f) => f.kind === 'file' && f.accept === 'image' && at.input[f.id]).map((f) => {
+    const up = at.job ? uploadsOf(at.context.db, at.job).findLast((u) => u.field === f.id) : undefined, file = at.job ? (up ? uploadPath(at.context.config, up.id) : null) : at.files?.[f.id] ?? null;
+    if (!file || !fs.existsSync(file) || fs.statSync(file).size > SHOWN) return { name: at.input[f.id], file: null };
+    const head = Buffer.alloc(64), fd = fs.openSync(file, 'r'); try { fs.readSync(fd, head, 0, 64, 0); } finally { fs.closeSync(fd); }
+    const type = ({ jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' } as Record<string, string>)[kindOf(head) ?? '']; return { name: at.input[f.id], file: type ? { path: file, type } : null };
+  });
+}
+const noteUnseen = (state: RoundState, got: AskResult): void => { if (got.missed?.length) state.unseen = [...new Set([...(state.unseen ?? []), ...got.missed])]; };
+export const UNSEEN = 'The AI got only the file name of ';
+export const unseenWords = (names: string[]): string => `${UNSEEN}${names.map((n) => `“${n}”`).join(', ')}, not the picture. Use a picture that opens and is at most 3.7 MB, with a Claude or ChatGPT account connected`;
 /** one question to an AI, inside the limits of the step: how much it is given, how long it may take, how often it is asked again when it does not answer */
 async function ask(at: At, step: MadeStep, purpose: AskRequest['purpose'], parts: (string | null)[], schema: object, agent?: Agent): Promise<AskResult> {
-  const prompt = parts.filter(Boolean).join('\n\n'), own = agent ? ofAgent(agent).timeoutMs : undefined, limits = { ...LIMITS, ...step.limits, ...(own ? { seconds: Math.min({ ...LIMITS, ...step.limits }.seconds, own / 1000) } : {}) }, { config } = at.version;
+  const prompt = parts.filter(Boolean).join('\n\n'), own = agent ? ofAgent(agent).timeoutMs : undefined, limits = { ...LIMITS, ...step.limits, ...(own ? { seconds: Math.min({ ...LIMITS, ...step.limits }.seconds, own / 1000) } : {}) }, { config } = at.version, pictures = picturesOf(at), images = pictures.flatMap((x) => x.file ?? []);
   if ([...prompt].length > limits.chars) throw new Stopped(`ข้อมูลที่ต้องส่งให้ AI ยาว ${[...prompt].length.toLocaleString('en')} ตัวอักษร เกิน ${limits.chars.toLocaleString('en')} ที่ตั้งไว้`);
   for (let n = 1; ; n++) {
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       const late = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new AiTimeout(`AI ไม่ตอบใน ${limits.seconds} วินาที (หมดเวลา)`)), limits.seconds * 1000); });
-      return await Promise.race([at.context.llm.ask({ purpose, ...(agent ? { agent: ofAgent(agent).agent } : {}), system: FRAME(at.lang), prompt, schema, model: step.model ?? config.model, effort: step.effort ?? config.effort, recordKey: at.message, timeoutMs: limits.seconds * 1000 }), late]);
+      const got = await Promise.race([at.context.llm.ask({ purpose, ...(images.length ? { images } : {}), ...(agent ? { agent: ofAgent(agent).agent } : {}), system: FRAME(at.lang), prompt, schema, model: step.model ?? config.model, effort: step.effort ?? config.effort, recordKey: at.message, timeoutMs: limits.seconds * 1000 }), late]);
+      return pictures.length ? { ...got, missed: pictures.filter((x) => !got.saw || !x.file).map((x) => x.name) } : got;
     } catch (error) {
       if (!(error instanceof AiTimeout) || n >= Math.min(limits.tries, at.mostTries)) throw error;
     } finally { clearTimeout(timer); }
@@ -141,7 +157,7 @@ export const MADE: Record<string, KindRun> = {
       if (!step.onFail || step.onFail.do === 'stop') throw new Stopped(`หยุดที่ขั้น "${step.name}": ${why}`, { told: `หยุดที่ขั้น "${step.name}" เพราะ AI ไม่ได้ให้คำตอบ`, said: false, kind: error instanceof AiTimeout ? 'ai-timeout' : 'ai-gave-nothing' });
       return fails(at, step, state, `AI ไม่ได้ให้คำตอบ (${why})`, { input: '', output: '', ...(wasAsked(error) ? { called: true as const } : {}) });
     }
-    state.redone = true;
+    state.redone = true; noteUnseen(state, got);
     const wrote = String(got.answer.answer ?? '').trim(), said = { ...sentAndAnswer(got), ask: got }, named = Array.isArray(got.answer.notes) ? got.answer.notes.map((n) => String(n).replace(/^\[\[(.*)\]\]$/, '$1')) : [];
     if (notes && got.answer.known === false) return fails(at, step, state, 'โน้ตที่ให้อ่านไม่มีเรื่องนี้', { ...said, output: 'known: false' }, { broke: false, kind: 'not-in-the-notes' });
     const gave = (got.answer.outputs ?? {}) as Record<string, unknown>, lost = outs.filter((o) => gave[o.id] === undefined || gave[o.id] === null || gave[o.id] === ''), came = (o: Out): string => (typeof gave[o.id] === 'string' ? gave[o.id] as string : JSON.stringify(gave[o.id]));
@@ -154,7 +170,7 @@ export const MADE: Record<string, KindRun> = {
     if (state.bounced) { state.failed = 0; state.bounced = false; } // these are new words: what a check said of the ones before is not about them
     if (notes) state.named = named;
     const gives = outs.map((o) => `[${o.name}]: ${state.facts.find((f) => f.name === o.id)?.value ?? ''}`).join('\n'); // the typed outputs, kept beside the answer: what the round holds is let go when it ends
-    at.done(null, named.length ? `จากโน้ต ${named.join(', ')}` : got.note, { ...said, output: [wrote, gives, named.length ? `โน้ตที่ใช้: ${named.join(', ')}` : ''].filter(Boolean).join('\n\n') });
+    at.done(null, [named.length ? `จากโน้ต ${named.join(', ')}` : got.note, got.missed?.length ? unseenWords(got.missed) : got.missed ? 'The picture went along' : ''].filter(Boolean).join(' · '), { ...said, output: [wrote, gives, named.length ? `โน้ตที่ใช้: ${named.join(', ')}` : ''].filter(Boolean).join('\n\n') });
     return undefined;
   },
 
@@ -171,7 +187,7 @@ export const MADE: Record<string, KindRun> = {
       if (found.some((f) => f.ok === false)) continue; // code has said no already: nobody pays to hear it again
       const { agent, none } = inJob(at.context, at.version.config, 'judge');
       if (!agent) return fails(at, { ...step, onFail: { do: 'person', ...(step.onFail?.do === 'person' ? { to: step.onFail.to } : {}) } }, state, none, { input: what, output: none }, { kind: 'agent-stopped' });
-      asked = await ask(at, step, 'judge', judgeStepParts(agent, { rule: rule.text, notes: judgeNotes(at, step, state), input: inputBlock(at, step), reply: reads, facts: factsBlock(step, state) }), JUDGE, agent);
+      asked = await ask(at, step, 'judge', judgeStepParts(agent, { rule: rule.text, notes: judgeNotes(at, step, state), input: inputBlock(at, step), reply: reads, facts: factsBlock(step, state) }), JUDGE, agent); noteUnseen(state, asked);
       const verdict = asked.answer.result; // anything but the two words is no verdict, and never a pass
       found.push({ rule: rule.rule, said: String(asked.answer.reason ?? '') || 'AI ไม่ได้บอกเหตุผล', ok: verdict === 'pass' ? true : verdict === 'flagged' ? false : null });
     }
@@ -185,7 +201,7 @@ export const MADE: Record<string, KindRun> = {
     const step = raw as MadeStep, sorts = step.sorts ?? [], text = [at.message, ...Object.values(at.input)].join('\n').toLowerCase();
     let marks: string[], why: string, said: Said = { input: `ข้อความ:\n${at.message}`, output: '' };
     if (step.by === 'ai') {
-      const got = await ask(at, step, 'step-sort', [...say(step), 'Give <input> every mark of the list that fits it, by its exact name. Give none when none fits.', fence('marks', sorts.map((s) => `${s.mark}: ${s.means ?? s.words.join(', ')}`).join('\n')), inputBlock(at, step)], SORT);
+      const got = await ask(at, step, 'step-sort', [...say(step), 'Give <input> every mark of the list that fits it, by its exact name. Give none when none fits.', fence('marks', sorts.map((s) => `${s.mark}: ${s.means ?? s.words.join(', ')}`).join('\n')), inputBlock(at, step)], SORT); noteUnseen(state, got);
       marks = (Array.isArray(got.answer.marks) ? got.answer.marks.map(String) : []).filter((m) => sorts.some((s) => s.mark === m)); why = String(got.answer.reason ?? ''); said = { ...sentAndAnswer(got), ask: got };
     } else {
       const hits = sorts.flatMap((s) => { const word = s.words.find((w) => w.trim() && text.includes(w.trim().toLowerCase())); return word ? [{ mark: s.mark, word }] : []; });
@@ -196,12 +212,12 @@ export const MADE: Record<string, KindRun> = {
     at.done(null, words, { ...said, output: words });
   },
 
-  async ask(at, raw) {
+  async ask(at, raw, state) {
     const step = raw as MadeStep;
     if (at.answers.length) return void at.done(null, 'ตอบคำถามแล้ว', { input: '', output: at.answers.map((a) => `${a.question} ${a.answer}`).join('\n') });
     let questions: string[], said: Said = { input: `ข้อความ:\n${at.message}`, output: '' };
     if (step.by === 'ai') {
-      const got = await ask(at, step, 'step-ask', [...say(step), 'Read <input>. If something that the orders need is missing, ask for it, one short question each, at most three. Ask nothing that is already there.', inputBlock(at, step)], ASK);
+      const got = await ask(at, step, 'step-ask', [...say(step), 'Read <input>. If something that the orders need is missing, ask for it, one short question each, at most three. Ask nothing that is already there.', inputBlock(at, step)], ASK); noteUnseen(state, got);
       questions = (Array.isArray(got.answer.questions) ? got.answer.questions.map((q) => String(q).trim().slice(0, 200)).filter(Boolean) : []).slice(0, 3); said = { ...sentAndAnswer(got), ask: got };
     } else {
       const text = [at.message, ...Object.values(at.input)].join('\n').toLowerCase(), has = (words: string[]) => words.some((w) => text.includes(w.toLowerCase()));

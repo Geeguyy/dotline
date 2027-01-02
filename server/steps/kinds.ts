@@ -38,6 +38,7 @@ export type RoundState = {
   gave?: { step: string; name: string; text: string; outs?: string[]; read?: string[]; used?: string[] }[]; // (outs: its declared outputs; read, used: the notes it was given, and those of them it says it used) what each AI step gave, the newest last: a later one reads them all (made.ts workOf)
   outs?: { id: string; name: string; value: string }[]; // where a workflow gives more than one thing: each as it went into the draft, so a test case can speak of one (evals.ts judgeCase)
   skipped?: string[];                // steps this round did not come to because of their condition
+  unseen?: string[];                 // names of pictures an AI got the name of, and not the picture: a test case does not pass on that (evals.ts judgeCase)
   lost?: string[];                   // names of declared outputs that came out empty: a test case fails on them (evals.ts judgeCase)
   redone: boolean;                   // what a person asked to change was given to the first AI step
   to: To | null;                     // whom it waits for; null: whoever sent the job

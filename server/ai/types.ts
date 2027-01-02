@@ -32,6 +32,7 @@ export type AskRequest = {
   route?: Route;     // which way to ask; when left out, the machine's default (local/config.json llmMode)
   operator?: object; // the owner's own sign-in answers an engineer account joined to them (ai/operator.ts makes it, and nobody else can)
   timeoutMs?: number;
+  images?: { path: string; type: string }[]; // pictures that go with the prompt; a way that cannot take them leaves them out and does not say saw
   recordedDir?: string; // where recorded answers of this request's project are read and saved (llm.ts forRecordings)
   onHold?: (usd: number) => void; // an API way only: told the money held for this call, just before it goes out (llm.ts)
   onWho?: (who: { provider: Brand; model: string; effort: string }) => void; // a step of a workflow that the operator tests: told who is asked, just before (ai/operator.ts)
@@ -49,6 +50,8 @@ export type AskResult = {
   model: string;
   note: string;      // shown in the trace, e.g. which recording was used
   command: string;   // what was really sent besides the text: the CLI flags or the API fields, secrets hidden
+  saw?: true;        // the pictures of the request went along
+  missed?: string[]; // names of pictures of which this AI got the name alone (steps/made.ts)
   sent: { system: string; prompt: string }; // exactly what went to the AI, shown in the trace
 };
 

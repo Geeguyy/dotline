@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { after, before, test } from 'node:test';
-import { formOf, saveCase } from '../studio/live/cases.js';
+import { formOf, saveCase, wrongIn } from '../studio/live/cases.js';
 import { layFiles, startTestApp, Client } from './helpers.ts';
 import { ownerClient } from './p1aHelp.ts';
 
@@ -25,4 +25,10 @@ test('the file chosen on the form of a case is saved with it, and the case runs 
   ok(await save({ id: file, name, bytes })); assert.deepEqual((await seen()).draft.cases.map((c: any) => [c.files.photo.id, c.input.photo]), [[file, 'cup.png']]);
   const at = `/api/studio/projects/${id}/tests`, run = ok(await me.post(at)).id; let r: any; for (let i = 0; i < 200; i += 1) { r = ok(await me.get(`${at}/${run}`)); if (r.state !== 'running') break; await new Promise((x) => { setTimeout(x, 25); }); }
   assert.deepEqual([r.state, r.cases[0].ok], ['done', true], JSON.stringify(r.cases[0]));
+});
+test('a case about the length alone is renamed and saved in a workflow that needs a file, and stays the case it was', async () => {
+  const id = ok(await me.post('/api/projects', { name: 'Lengths', about: '', from: 'draft' })).id as string, files = [{ id: 'photo', name: 'Photo', kind: 'file', accept: 'image', must: true }], edge = { id: 'C-1', name: '21 characters', given: 'x'.repeat(21), input: {}, expect: '', not: [], reply: 'x'.repeat(21), edge: { step: 'short', n: 21 }, want: 'reject', off: null };
+  await layFiles(me, id, { 'draft/flow.json': { outputs: [], steps: [{ id: 'write', name: 'Write', who: 'ai', kind: 'ai', does: 'Write.' }, { id: 'short', name: 'Short', who: 'code', kind: 'check', from: 'answer', check: [{ rule: 'length', max: 20 }], onFail: { do: 'stop' } }] }, 'draft/form.json': { fields: files }, 'draft/cases.json': { cases: [edge] } });
+  const seen = async () => ok(await me.get('/api/studio/world')).projects.find((p: any) => p.id === id), now = await seen(), was = now.draft.cases[0], f = { ...formOf(was, [], files), name: 'One too many' }; assert.deepEqual(wrongIn(f, was, files), {});
+  ok(await me.in(id).post('/api/studio/draft', { base: now.seen, cases: (saveCase(now.draft.cases, [], 'C-1', f, new Date().toISOString(), files) as any).rows, label: 'A case' })); const [kept] = (await seen()).draft.cases; assert.deepEqual([kept.name, kept.given, kept.edge, kept.files], ['One too many', edge.given, edge.edge, undefined]);
 });

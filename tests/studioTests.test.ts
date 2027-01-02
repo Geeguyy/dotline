@@ -6,6 +6,9 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { startApp } from '../server/app.ts';
 import { makeOperator } from '../server/operator.ts';
+import { codexAccount } from '../server/ai/codexAccount.ts';
+import { judgeCase } from '../server/evals.ts';
+import { executeSteps } from '../server/workflow.ts';
 import { layFiles, startTestApp, Client } from './helpers.ts';
 import { bridge } from './p1aHelp.ts';
 
@@ -57,6 +60,53 @@ test('a test started over MCP asks the same AI as the press of a person, up to t
     const r = await go(1, 2); assert.equal(r.status, 'started', JSON.stringify(r)); const end = await until(p, r.run, over); assert.deepEqual([end.state, end.verdict, end.done[0].evidence, end.done[0].output, asked()], ['done', 'pass', 'live', 'A blue cup.', was + 1]);
     app.context.db.exec("UPDATE ai_operators SET ended_at = 'now' WHERE ended_at IS NULL"); const shut = await go(1, 3); assert.ok(shut.refused, JSON.stringify(shut)); assert.equal(asked(), was + 1);
   } finally { app.context.db.exec("UPDATE ai_operators SET ended_at = NULL WHERE ended_at = 'now'"); ai.stop(); }
+});
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGOUCzjBgA0wYRUdtBIA9iIBRuA1iQIAAAAASUVORK5CYII=', 'base64'), HEAD_ONLY = Buffer.concat([PNG.subarray(0, 8), Buffer.from('a made-up cup')]), LOOK = { ...AI1, name: 'Look', does: 'Say what is in the picture.' };
+async function pictured(bytes: Buffer, want: object = { expect: 'cup' }, steps: object[] = [LOOK]) {
+  const p = await fresh(steps, []); await layFiles(me, p, { 'draft/form.json': { fields: [{ id: 'photo', name: 'Photo', kind: 'file', accept: 'image', must: true }] } }); const res = await fetch(`${app.url}/api/uploads?project=${p}&field=photo&name=cup.png&for=case`, { method: 'POST', headers: { cookie: me.cookie, 'content-type': 'application/octet-stream' }, body: new Uint8Array(bytes) }), file = await res.json(); assert.equal(res.status, 200, JSON.stringify(file));
+  await layFiles(me, p, { 'draft/cases.json': { cases: [{ id: 'C-1', name: 'A cup', input: { photo: 'cup.png' }, files: { photo: { id: file.id, name: file.name, bytes: file.bytes } }, ...want }] } });
+  return until(p, await start(p), over);
+}
+const lastAsked = () => JSON.parse(fs.readFileSync(path.join(home(), 'asked.jsonl'), 'utf8').trim().split('\n').at(-1)!);
+test('the AI of a step gets the picture of the case, not only its name', async () => {
+  const r = await pictured(PNG); assert.deepEqual([r.state, r.verdict], ['done', 'pass'], JSON.stringify(r).slice(0, 900)); const { args, said } = lastAsked(), parts = JSON.parse(said).message.content;
+  assert.deepEqual(parts[0], { type: 'image', source: { type: 'base64', media_type: 'image/png', data: PNG.toString('base64') } }); assert.match(parts[1].text, /\[Photo\]: cup\.png/); assert.equal(args[args.indexOf('--input-format') + 1], 'stream-json'); assert.match(JSON.stringify(r.done), /The picture went along/);
+});
+test('a case does not pass when the AI got only the name of the picture, and it says so', async () => {
+  const r = await pictured(Buffer.concat([PNG, Buffer.alloc(4 * 1024 * 1024)])); assert.equal(r.verdict, 'fail', JSON.stringify(r).slice(0, 900)); assert.match(JSON.stringify(r), /got only the file name of “cup\.png”, not the picture/); assert.doesNotMatch(lastAsked().said, /base64/);
+});
+test('an AI that sorts a picture or asks back about it is shown it too, and it is said when it was not', async () => {
+  for (const [kind, more] of [['sort', { by: 'ai', sorts: [{ mark: 'cup', means: 'a cup', words: [] }] }], ['ask', { by: 'ai' }]] as const) for (const sees of [true, false]) {
+    const seen: any[] = [], file = path.join(app.temp, 'sorted.png'); fs.writeFileSync(file, PNG);
+    const ask = async (q: any) => { seen.push(q); return { answer: { marks: ['cup'], reason: 'a cup', questions: [] }, tokensIn: 1, tokensOut: 1, ms: 1, mode: 'claude-local', brand: 'claude', model: 'm', effort: 'low', note: '', command: '', sent: { system: '', prompt: '' }, ...(sees ? { saw: true } : {}) }; };
+    const version: any = { formatVersion: 2, config: { model: 'm', effort: 'low' }, form: { fields: [{ id: 'photo', name: 'Photo', kind: 'file', accept: 'image', must: true }] }, flow: { steps: [{ id: 'look', name: 'Look', kind, orders: 'Look.', ...more }] } };
+    const end = await executeSteps({ ...app.context, project: app.context.projects()[0], llm: { ...app.context.llm, ask } } as any, { message: 'cup.png', input: { photo: 'cup.png' }, files: { photo: file }, version } as any);
+    assert.deepEqual(seen.map((q) => q.images), [[{ path: file, type: 'image/png' }]], kind); assert.deepEqual(end.state.unseen, sees ? undefined : ['cup.png'], kind);
+    if (!sees) for (const [expect, asking] of [['pass', []], ['ask', ['Which cup?']]] as const) { const j = judgeCase({ expect, must: [], not: [] } as any, { ...end, asking: [...asking] } as any); assert.deepEqual([j.right, /got only the file name/.test(j.why)], [false, true], `${kind} ${expect}`); }
+  }
+});
+test('Codex gets a picture as its own flag takes it, and a model that reads text alone gets none', async () => {
+  const dir = fs.mkdtempSync(path.join(app.temp, 'codex-')), file = path.join(dir, 'cup.png'), log = path.join(dir, 'args'), bin = path.join(dir, 'codex.mjs'); fs.writeFileSync(file, PNG);
+  fs.writeFileSync(bin, `#!/usr/bin/env node\nimport fs from 'node:fs'; const a = process.argv.slice(2); if (a[0] === 'debug') console.log(JSON.stringify({ models: [{ slug: 'sees' }, { slug: 'fails' }, { slug: 'reads', input_modalities: ['text'] }] })); else { fs.writeFileSync(${JSON.stringify(log)}, JSON.stringify(a)); fs.writeFileSync(a[a.indexOf('-o') + 1], '{"answer":"A cup"}'); if (a.includes('model="fails"') && /image_preparation=warn/.test(process.env.RUST_LOG)) console.error(' WARN codex_core::image_preparation: failed to prepare message image error=unsupported image'); }\n`, { mode: 0o755 });
+  const { provider } = codexAccount({ ...app.context.config, codexBin: bin, codexHome: dir, localDir: dir } as any), ask = async (model: string) => ({ r: await provider.ask({ purpose: 'step', system: 's', prompt: 'p', schema: {}, model, effort: 'low', recordKey: 'k', images: [{ path: file, type: 'image/png' }] }), args: JSON.parse(fs.readFileSync(log, 'utf8')) as string[] });
+  const a = await ask('sees'), b = await ask('reads'), c = await ask('fails'), flag = a.args.find((x) => x.startsWith('--image='))!; assert.deepEqual([a.r.saw, /\/picture-1\.png$/.test(flag), a.args.at(-1)], [true, true, '-'], 'the path goes to the AI as well, so it is one that tells nothing of this computer'); assert.equal(c.r.saw, undefined, 'it could not open the picture'); assert.deepEqual([b.r.saw, b.args.some((x) => x.startsWith('--image'))], [undefined, false]);
+});
+test('a case that wants the workflow to stop does not pass either when the AI got only the name of the picture', async () => {
+  const steps = [LOOK, { ...CHECK, from: 'answer', check: [{ rule: 'length', max: 3 }] }], want = { want: 'reject', expect: '' }, seen = await pictured(PNG, want, steps), not = await pictured(Buffer.concat([PNG, Buffer.alloc(4 * 1024 * 1024)]), want, steps);
+  assert.equal(seen.verdict, 'pass', JSON.stringify(seen).slice(0, 900)); assert.equal(not.verdict, 'fail', JSON.stringify(not).slice(0, 900)); assert.match(JSON.stringify(not), /got only the file name of “cup\.png”, not the picture/);
+});
+test('a picture that Claude could not open, or that was refused and left out, does not count as seen', async () => {
+  const no = async (bytes: Buffer, why: string) => { const r = await pictured(bytes); assert.equal(r.verdict, 'fail', why); assert.match(JSON.stringify(r), /got only the file name of “cup\.png”, not the picture/); };
+  fs.writeFileSync(path.join(home(), 'refuse-picture'), ''); try { await no(PNG, 'refused'); } finally { fs.rmSync(path.join(home(), 'refuse-picture')); } await no(HEAD_ONLY, 'not opened');
+});
+test('the picture of a job goes to the AI as the one of a test does, and the check an AI makes sees it too', async () => {
+  const project = app.context.projects()[0], dir = path.join(app.context.config.dataDir, 'uploads'), id = 'U-ABCDEFGH', seen: any[] = []; fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, id), PNG); const { db } = app.context; db.exec('PRAGMA foreign_keys = OFF');
+  db.prepare("INSERT INTO uploads (id, project, user_id, field, name, kind, bytes, sha256, created_at, job_id) VALUES (?, ?, 1, 'photo', 'cup.png', 'png', 20, 'x', 'now', 'J-PICTURE')").run(id, project.id);
+  const ask = async (q: any) => { seen.push(q); return { answer: { answer: 'A cup', result: 'pass', reason: 'a cup' }, tokensIn: 1, tokensOut: 1, ms: 1, mode: 'claude-local', brand: 'claude', model: 'm', effort: 'low', note: '', command: '', sent: { system: '', prompt: '' }, ...(q.images ? { saw: true } : {}) }; };
+  const version: any = { formatVersion: 2, config: { model: 'm', effort: 'low' }, form: { fields: [{ id: 'photo', name: 'Photo', kind: 'file', accept: 'image', must: true }] }, flow: { steps: [{ id: 'look', name: 'Look', kind: 'ai', orders: 'Look.' }] } };
+  const go = (job?: string) => executeSteps({ ...app.context, project, llm: { ...app.context.llm, ask } } as any, { message: 'cup.png', input: { photo: 'cup.png' }, version, job });
+  const sent = await go('J-PICTURE'); assert.deepEqual(seen[0].images, [{ path: path.join(dir, id), type: 'image/png' }]); assert.equal(sent.state.unseen, undefined);
+  const none = await go(); assert.equal(seen[1].images, undefined); assert.deepEqual(none.state.unseen, ['cup.png']); db.exec("DELETE FROM uploads WHERE job_id = 'J-PICTURE'; PRAGMA foreign_keys = ON");
 });
 test('the most calls are counted from the cases that will run, also in a project that began from a template and has cases of its own there; one case has its own number', async () => {
   const id = ok(await me.post('/api/projects', { name: 'From a template', about: 'Short captions' })).id as string; assert.ok(fs.existsSync(path.join(app.context.config.projectsDir, id, 'evals', 'draft', 'cases.json')), 'it has the cases of the template');

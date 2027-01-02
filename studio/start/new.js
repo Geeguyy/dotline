@@ -14,7 +14,7 @@ import { renderChoose } from './choose.js';
 import { renderAppInfo } from './appInfo.js';
 import { holdSetup, letSetup } from './leave.js';
 import { readSkill, skillReading, theSample } from './skillRead.js';
-import { filesOf, stateOf, tooLong } from './skillFiles.js';
+import { filesOf, stateOf, tooLong, wrongName } from './skillFiles.js';
 import { blank, hasWords, readDraft, keepDraft, suggestName, untitledName } from './kept.js';
 
 const SUBMIT = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ Enter' : 'Ctrl Enter';
@@ -62,7 +62,7 @@ export function renderNew(ctx) {
     flaws = { at };
     if (name.length < 3 || name.length > 60) flaws.name = w('start.err.name');
     else if (projectsOf(d, company).some((p) => p.name.toLowerCase() === name.toLowerCase())) flaws.name = w('start.err.nameTaken', { company: co.name });
-    const long = via === 'skill' ? tooLong(filesOf(draft.skill)) : null; if (long) flaws.skill = long; // one kept in this browser from before
+    const long = via === 'skill' ? wrongName(draft.skill) ?? tooLong(filesOf(draft.skill)) : null; if (long) flaws.skill = long; // one kept in this browser from before
     if (via === 'prompt' && asksFile) flaws.skill = w('start.err.skill');
     else if (via === 'prompt' && draft.prompt.trim().length < 20) flaws.prompt = w('start.err.prompt');
     if (flaws.name || flaws.prompt || flaws.skill) { redraw(flaws.name ? 'new-name' : flaws.prompt ? 'new-prompt' : long ? 'skill-start' : 'skill-choose'); return; }
