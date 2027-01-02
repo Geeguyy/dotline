@@ -11,7 +11,11 @@ if (import.meta.main) {
   const config = loadLatestConfig();
   console.log(`Your projects are in ${config.projectsDir}`); // said before anything is made there
   seedLatest(config);
-  const { url, context } = await startApp(config);
+  const { url, context } = await startApp(config).catch((error) => {
+    if (error?.code !== 'EADDRINUSE') throw error;
+    console.error(`Port ${config.port} is already in use, so dotline did not start.\nIf dotline is already open, go on at http://127.0.0.1:${config.port}\nIf another program has the port, start dotline on a free one: DOTLINE_PORT=${config.port + 1} npm start`);
+    process.exit(1);
+  });
   console.log(`dotline is open at ${url}`);
   console.log(`Your data is in ${path.resolve(config.dataDir)}`);
   if (setupOpen(context)) console.log(setupWords(url, secretFile(config)));
