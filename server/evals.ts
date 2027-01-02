@@ -11,7 +11,8 @@ import { MADE_WORKFLOW } from './project.ts';
 import { draftOf, versionOf, type MadeCase } from './publish.ts';
 import { askedBy } from './important.ts';
 import { newState } from './steps/kinds.ts';
-import { Stopped, type MadeStep } from './steps/made.ts';
+import { langOf } from './queue.ts';
+import { Stopped, type Lang, type MadeStep } from './steps/made.ts';
 import { builtIn } from './steps/builtIn.ts';
 import { checkRule, type Rule } from './steps/rules.ts';
 import { executeSteps, roundNeed, type Execution, type RoundInput, type StepOutcome } from './workflow.ts';
@@ -132,10 +133,10 @@ const isMade = (version: Version): boolean => version.formatVersion === 2 && ver
  * there, the ones that must not, the mark. With a reply only the checks look at that reply, as if an AI had written it: so a wrong order number is held for good by a case of its own.
  */
 type Judged = { got: string; right: boolean; why: string };
-async function checkMade(context: Context, version: Version, c: MadeCase, went: Went[] = [], onNode?: (s: StepOutcome) => void): Promise<Judged> {
+async function checkMade(context: Context, version: Version, c: MadeCase, lang: Lang, went: Went[] = [], onNode?: (s: StepOutcome) => void): Promise<Judged> {
   const ready = await caseRound(context, version, c); if ('right' in ready) return ready;
   let end: Execution | Stopped;
-  try { end = await executeSteps(context, { ...ready, passWaits: true, onDone: (s) => { went.push(wentOf(s)); onNode?.(s); } }); } catch (error) { if (!(error instanceof Stopped)) throw error; end = error; }
+  try { end = await executeSteps(context, { ...ready, lang, passWaits: true, onDone: (s) => { went.push(wentOf(s)); onNode?.(s); } }); } catch (error) { if (!(error instanceof Stopped)) throw error; end = error; }
   return judgeCase(c, end);
 }
 /** a text of exactly so many characters, held against the length limit of the one step: what that step's own code says, without the rest of the workflow and without an AI */
@@ -157,7 +158,7 @@ export async function caseRound(context: Context, version: Version, c: MadeCase)
   const lacks = c.reply ? [] : version.form!.fields.filter((f) => f.must && f.kind !== 'file' && !c.input[f.id]?.trim()).map((f) => f.name);
   if (lacks.length && c.expect !== 'pass') return { got: c.expect, right: true, why: `The form asks for it before anything runs: ${lacks.join(', ')}` };
   if (c.reply && !checks.length) return { got: 'pass', right: c.expect === 'pass', why: 'workflow นี้ไม่มีขั้นที่ตรวจคำตอบ' };
-  const one: Version = c.reply ? { ...version, flow: { ...version.flow!, steps: checks } } : version, input = { message: c.message, input: c.input, version: one };
+  const one: Version = c.reply ? { ...version, flow: { ...version.flow!, steps: checks } } : version, input = { message: c.message, input: c.input, version: one, held: c };
   // a case goes in through the form as a job does: a field that must be filled is asked for here too, or a test would pass what no employee can send. A judged answer is only looked at by the checks
   if (!c.reply) {
     const there = new Set<string>(); // the fields for a file whose file is really there (caseFiles.ts)
@@ -215,7 +216,7 @@ export async function runEvals(base: Context, versionId: string, userId: number,
     asked = [];
     const ways = () => (latest ? { asked, about: askedBy(testCase), ...(testCase.important ? { important: true as const } : {}) } : {});
     if (isMade(version)) {
-      const went: Went[] = [], { got, right, why } = await checkMade(context, version, testCase as MadeCase, went, onNode && ((s) => onNode(testCase.id, s)));
+      const went: Went[] = [], { got, right, why } = await checkMade(context, version, testCase as MadeCase, langOf(base.db, userId), went, onNode && ((s) => onNode(testCase.id, s)));
       results.push({ id: testCase.id, name: testCase.name, expect: testCase.expect, got, right, why, ...ways(), ...(latest && !right && went.length ? { went } : {}) });
       continue;
     }
