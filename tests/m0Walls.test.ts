@@ -29,7 +29,7 @@ const ok = <T extends Answer>(r: T): T => { assert.equal(r.status, 200, JSON.str
 const idOf = (username: string) => String((app.context.db.prepare('SELECT id FROM users WHERE username = ?').get(username) as { id: number }).id);
 
 before(async () => {
-  const projectsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-walls-'));
+  const projectsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-walls-'));
   for (const p of PLACES) {
     const dir = path.join(projectsDir, p.id);
     fs.cpSync(TEMPLATE, dir, { recursive: true });
@@ -39,7 +39,7 @@ before(async () => {
     fs.mkdirSync(path.join(dir, 'media'), { recursive: true });
     fs.writeFileSync(path.join(dir, 'media', 'picture.png'), 'not a real picture');
   }
-  app = await startTestApp({ projectsDir, privateProjectsDir: fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-walls-new-')), latest: true, codexBin: '/usr/bin/false', claudeBin: '/usr/bin/false' });
+  app = await startTestApp({ projectsDir, privateProjectsDir: fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-walls-new-')), latest: true, codexBin: '/usr/bin/false', claudeBin: '/usr/bin/false' });
   for (const who of ['staff', 'builder', 'builder2', 'admin', 'clinic-staff', 'clinic-builder', 'clinic-admin', 'owner'] as const) as[who] = await app.login(who);
   for (const p of PLACES) things[p.id] = await work(p);
   await settle(app);

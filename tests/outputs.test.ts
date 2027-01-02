@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { listOutputs, outputPath, saveOutput } from '../server/outputs.ts';
 
 test('a file is kept under its job, never written over, and no name leads out of the folder', () => {
-  const place = { dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-out-')) }, job = 'J-2345ABCD', made = saveOutput(place, job, 'ภาพ 1.png', Buffer.from('one'));
+  const place = { dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-out-')) }, job = 'J-2345ABCD', made = saveOutput(place, job, 'ภาพ 1.png', Buffer.from('one'));
   assert.deepEqual(listOutputs(place, job), [made]);
   assert.throws(() => saveOutput(place, job, 'ภาพ 1.png', Buffer.from('two')), /อยู่แล้ว/);
   assert.equal(fs.readFileSync(outputPath(place, job, 'ภาพ 1.png'), 'utf8'), 'one');

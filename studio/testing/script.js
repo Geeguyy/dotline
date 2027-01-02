@@ -1,5 +1,5 @@
 // What the made-up client does, worked out at once when the preview control is pressed and then read by the clock (session.js), so
-// a reload lands in the same place. Each row is one message between client and Touchstone, with what it changes. No call is made.
+// a reload lands in the same place. Each row is one message between client and dotline, with what it changes. No call is made.
 import { clients, mcpTools, PROTOCOL } from './fixtures.js';
 import { sampleHash, wantsClip } from './pins.js';
 
@@ -7,7 +7,7 @@ export const scenariosFor = (pin, all) => all.filter((s) => (s !== 'noClip' || w
 // the capability this preview lets the client lack: the one that makes the clip, or else the last one asked for
 export const cannotOf = (pin) => { const caps = pin.capabilities ?? []; return caps.find((c) => pin.asks.some((a) => a.step === c.step && a.kind === 'clip')) ?? caps.at(-1) ?? null; };
 
-// rows: { at, ms, dir: 'client' (client to Touchstone) | 'server', method, name?, request, response, ok, does?: { … } }
+// rows: { at, ms, dir: 'client' (client to dotline) | 'server', method, name?, request, response, ok, does?: { … } }
 // context: what the client opened of the pinned sources, call by call, already answered (runs/manifest.js)
 export function makeScript({ runId, pin, client, scenario, context = [] }) {
   const c = clients[client];

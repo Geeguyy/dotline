@@ -72,7 +72,7 @@ const NOT_WRITTEN = /(^|_)id$|_at$|_until$|_since$|_hash$|^(agent|people|mode|at
 let app: Awaited<ReturnType<typeof startTestApp>>;
 const clients: { who: string; company: Company | null; client: Client; key: string }[] = [];
 before(async () => {
-  const projectsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-sweep-'));
+  const projectsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-sweep-'));
   for (const c of [HOME, CLINIC]) writeProject(projectsDir, c);
   app = await startTestApp({ projectsDir, codexBin: '/usr/bin/false', claudeBin: '/usr/bin/false' });
   for (const c of [HOME, CLINIC]) await work(c);
@@ -247,7 +247,7 @@ test('no answer to any GET holds the other company\'s word, for any role; the ow
       // a plain address is also asked about each project by name, one's own and the other company's
       const headers = address.path.includes(':') ? [''] : ['', HOME.project, CLINIC.project];
       for (const url of urls) for (const project of headers) {
-        const response = await fetch(app.url + url, { headers: { cookie: client.cookie, ...(project ? { 'x-touchstone-project': project } : {}), ...(url.startsWith('/api/mcp/') ? { authorization: `Bearer ${key}` } : {}) } });
+        const response = await fetch(app.url + url, { headers: { cookie: client.cookie, ...(project ? { 'x-dotline-project': project } : {}), ...(url.startsWith('/api/mcp/') ? { authorization: `Bearer ${key}` } : {}) } });
         const text = await response.text();
         asked += 1;
         if (response.status >= 500) broken.push(`${who} GET ${url} → ${response.status}`);

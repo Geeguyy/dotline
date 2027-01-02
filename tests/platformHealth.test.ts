@@ -77,7 +77,7 @@ const lay = (id: string, agent: string, state: string, at: string, ms: number, e
   steps.forEach(([kind, name, st, error, tokens], i) => app.context.db.prepare('INSERT INTO agent_run_steps (run_id, seq, kind, name, agent, version, evidence, state, at, ms, tokens_in, input, output, error) VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?)').run(id, i + 1, kind, name, kind === 'agent' ? agent : null, kind === 'agent' ? evidence : 'code', st, at, ms, tokens, 'zorblatt brief', 'zorblatt out', error));
 };
 before(async () => {
-  shelf = await fakeLabShelf(); const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-health-')); asked = path.join(dir, 'asked'); token = path.join(dir, 'token');
+  shelf = await fakeLabShelf(); const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-health-')); asked = path.join(dir, 'asked'); token = path.join(dir, 'token');
   const bin = path.join(dir, 'claude'); fs.writeFileSync(bin, `#!/bin/sh\ntouch "${asked}"\n`, { mode: 0o755 }); fs.writeFileSync(token, 'zorblatt-token', { mode: 0o000 }); // nobody may read it: a reading of it would fail the test
   app = await startTestApp({ latest: true, madeMode: 'claude-local', claudeTokenFile: token, claudeBin: bin, realCallShare: 5 }); owner = await app.login('owner');
 });

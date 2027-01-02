@@ -56,7 +56,7 @@ export function liveCompare(ctx, from, to) {
 }
 
 // ---------- one step alone ----------
-/** the step as the draft has it, when Touchstone can run it alone; null: it cannot */
+/** the step as the draft has it, when dotline can run it alone; null: it cannot */
 export const aloneStep = (p, id, steps = p.live?.steps) => { const s = p.live?.versions && steps?.find((x) => x.id === id); return s && stepAlone(s) ? s : null; };
 /** in the panel of a step: the test of it, or the plain word that it has none */
 export function stepTest(ctx, n) { const { p, route } = ctx; if (!p.live?.versions || ['input', 'output'].includes(n.type)) return null; return aloneStep(p, n.id) ? h('a', { class: 'btn sm', id: 'ins-test', href: sub(route, p, `step/${n.id}`) }, icon('flask', 's16'), w('te.step')) : h('p', { class: 'small muted', id: 'ins-test-no' }, w('te.stepNo')); }

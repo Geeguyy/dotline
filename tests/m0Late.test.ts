@@ -10,18 +10,18 @@ after(() => app.stop());
 test('the request of a page of somebody else is refused before it reads or writes; the server says so in a way the page can tell from other refusals', async () => {
   const [staff, builder] = [await app.login('staff'), await app.login('builder')], ids = { staff: (await staff.get('/api/me')).data.id, builder: (await builder.get('/api/me')).data.id };
   const ask = (method: string, path: string, as: number | null, body?: unknown) => fetch(`${app.url}${path}`, { method, body: body === undefined ? undefined : JSON.stringify(body),
-    headers: { cookie: staff.cookie, 'x-touchstone-project': 'customer-reply', ...(as === null ? {} : { 'x-touchstone-user': String(as) }), ...(body === undefined ? {} : { 'content-type': 'application/json' }) } });
+    headers: { cookie: staff.cookie, 'x-dotline-project': 'customer-reply', ...(as === null ? {} : { 'x-dotline-user': String(as) }), ...(body === undefined ? {} : { 'content-type': 'application/json' }) } });
   const jobs = async () => (await (await ask('GET', '/api/jobs?mine=true', null)).json()).length, before = await jobs();
   for (const [method, path, body] of [['GET', '/api/jobs?mine=true', undefined], ['POST', '/api/jobs', { message: 'ของยังไม่ถึงเลย เลขคำสั่งซื้อ 100277', requestId: crypto.randomUUID() }]] as const) {
     const said = await ask(method, path, ids.builder, body);
-    assert.deepEqual([said.status, said.headers.get('x-touchstone-person')], [409, 'other'], path);
+    assert.deepEqual([said.status, said.headers.get('x-dotline-person')], [409, 'other'], path);
   }
   assert.equal(await jobs(), before, 'nothing was sent in the name of the one who is signed in');
   assert.equal((await ask('GET', '/api/jobs?mine=true', ids.staff)).status, 200);
   assert.equal((await ask('GET', '/api/me', ids.builder)).status, 200, 'who is here may always be asked');
 });
 
-test('nor may it take a file, change the password, or sign out the person who is here now', async () => {
+test('nor may a page that was open before an update, with the older name of the header, take a file, change the password, or sign out the person who is here now', async () => {
   const staff = await app.login('staff'), id = (await staff.get('/api/me')).data.id;
   const ask = (method: string, path: string, as: number, body?: unknown) => fetch(`${app.url}${path}`, { method, body: body === undefined ? undefined : JSON.stringify(body), headers: { cookie: staff.cookie, 'x-touchstone-user': String(as), ...(body === undefined ? {} : { 'content-type': 'application/json' }) } });
   for (const [method, path, body] of [['GET', '/api/files/customer-reply/a.png', undefined], ['POST', '/api/me/password', { current: app.passwords.staff, next: 'another-Password-9' }], ['POST', '/api/logout', {}]] as const) {

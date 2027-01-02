@@ -252,7 +252,7 @@ async function handle(context: AppContext, req: Asked, res: http.ServerResponse)
     }
     // check 1: is this person in the project? (not in it → "not found") · check 2: may their role there do this?
     // or, for the addresses of one job: does it wait for their department? Then that job is theirs to read, and nothing else of its project
-    const asked = match.route.inPath ? match.params.project : headerOf(req, 'x-touchstone-project'), ofJob = match.route.ofJob && context.config.latest ? jobToRead(company, user, match.params.id) : null;
+    const asked = match.route.inPath ? match.params.project : (headerOf(req, 'x-dotline-project') ?? headerOf(req, 'x-touchstone-project')), ofJob = match.route.ofJob && context.config.latest ? jobToRead(company, user, match.params.id) : null;
     const project = ofJob ?? pickProject(context.db, user, company.projects(), asked);
     // what is read may be of the first project of that person; what is written goes only where the page said, never into whichever project happens to stand first
     if (!ofJob && !asked && method !== 'GET') throw new Refusal('คำสั่งนี้ไม่ได้บอกว่าเป็นของโปรเจกต์ไหน จึงยังไม่ได้บันทึกอะไร โหลดหน้านี้ใหม่แล้วลองอีกครั้ง', 400, { code: 'project_wanted' });
@@ -281,9 +281,9 @@ function trialOptions({ db, companies }: AppContext) {
 
 /** a page says whose it is (web/platform-admin/api.js). When another tab has signed in as somebody else since, it may neither read nor press as that person */
 function refuseOther(req: http.IncomingMessage, res: http.ServerResponse, user: auth.User): void {
-  const asked = req.headers['x-touchstone-user'];
+  const asked = req.headers['x-dotline-user'] ?? req.headers['x-touchstone-user']; // the older name: a page that was open before an update
   if (asked === undefined || asked === String(user.id)) return;
-  res.setHeader('x-touchstone-person', 'other');
+  for (const name of ['x-dotline-person', 'x-touchstone-person']) res.setHeader(name, 'other');
   throw new Refusal('เบราว์เซอร์นี้เข้าเป็นคนอื่นแล้วในอีกแท็บ แอปจะเปิดหน้าใหม่ให้', 409);
 }
 

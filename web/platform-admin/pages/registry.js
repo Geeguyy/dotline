@@ -129,7 +129,7 @@ function usage(X) {
     card(w('use.byDay'), w('use.byDaySub', { n }), days.length ? table(['day', 'calls', 'share', 'failed'], days.map((x) => h('tr', null, h('td', null, dayOf(x.day)), cell('calls', String(x.calls)), h('td', { class: 'c-bar' }, bar(x.calls, most, 'c-inuse')), cell('failed', String(x.failed))))) : h('p', { class: 'muted pad0' }, w('use.none', { n }))),
     card(w('use.byVersion'), w('use.byVersionSub'), table(['version', 'calls', 'real', 'other', 'failed', 'avg'], a.versions.map((x) => h('tr', { class: x.version === r.version ? 'chosen' : '' }, h('td', null, `v${x.version}`), cell('calls', String(x.sums.calls)), cell('real', String(x.sums.real)), cell('other', String(x.sums.other)), cell('failed', String(x.sums.failed)), cell('avg', avg(x.sums)))))));
 }
-/** the cases of the last measuring in Touchstone, one row each; two versions are told apart by colour and word */
+/** the cases of the last measuring in dotline, one row each; two versions are told apart by colour and word */
 function cases(ctx, r0, pair) {
   const r = pair.find((x) => x === r0 && x.here) ?? pair.find((x) => x.here) ?? r0, name = (x) => verName(ctx.d.rows, x), got = r.role.startsWith('slot:') || !r.here ? null : read(ctx, r.agent, true, `/api/owner/agents-measure?agent=${encodeURIComponent(r.agent)}`), m = got?.data?.agent === r.agent ? got.data : null, title = w('reg.cases'), sub = pair.length > 1 ? w('reg.casesTwo', { a: name(pair[0]), b: name(pair[1]) }) : w('reg.casesOne', { a: name(pair[0]) });
   if (got?.loading && !m) return card(title, sub, h('p', { class: 'muted pad0' }, w('shell.loading')));

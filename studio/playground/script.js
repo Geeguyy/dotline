@@ -228,7 +228,7 @@ export function planRun(d, { p, thread, text, setup, history = [], answering = n
     return finish(plan, setup, history);
   }
 
-  // Build Workflow: nothing is built inside Touchstone. What a step cannot do without is a requirement on the client, proven by evidence
+  // Build Workflow: nothing is built inside dotline. What a step cannot do without is a requirement on the client, proven by evidence
   if (plan.intent === 'capability' || (plan.intent === 'tool' && !modeOf(p).tools)) {
     read('draft', 600);
     const g = graphOf(d, p), caps = modeOf(p).contract ? capabilitiesOf(d, p, g) : [];

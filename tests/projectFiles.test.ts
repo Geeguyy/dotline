@@ -14,7 +14,7 @@ let outside: string;
 
 before(async () => {
   // a made-up project in a second folder, as privateProjectsDir would give: a map, no workflow, one picture
-  outside = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-private-'));
+  outside = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-private-'));
   const dir = path.join(outside, 'look-only');
   fs.mkdirSync(path.join(dir, 'media', 'shots'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'brain'));
@@ -55,7 +55,7 @@ test('a video can be asked for in parts, as browsers do', async () => {
 });
 
 test('no answer with something of a company may be kept by the browser: the next person to sign in there would get it without the server being asked', async () => {
-  const member = await app.login('builder2'), headers = { cookie: member.cookie, 'x-touchstone-project': 'look-only' };
+  const member = await app.login('builder2'), headers = { cookie: member.cookie, 'x-dotline-project': 'look-only' };
   for (const [p, more, status] of [['/api/files/look-only/shots/a.png', {}, 200], ['/api/files/look-only/shots/a.png', { range: 'bytes=0-7' }, 206], ['/api/files/look-only/none.png', {}, 404], ['/api/me', {}, 200]] as const) {
     const said = await fetch(app.url + p, { headers: { ...headers, ...more } });
     assert.deepEqual([said.status, said.headers.get('cache-control')], [status, 'no-store'], p);

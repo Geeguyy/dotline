@@ -17,8 +17,8 @@ import { runs } from './pages/runs.js';
 import { settings } from './pages/settings.js';
 import { signIn } from './pages/signin.js';
 
-const $ = (id) => document.getElementById(id), $app = $('app'), KEY = 'touchstone.platform-admin.';
-const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(KEY + k, typeof v === 'string' ? v : JSON.stringify(v)); } catch { /* storage is off */ } } };
+const $ = (id) => document.getElementById(id), $app = $('app'), KEY = 'dotline.platform-admin.', OLDER = 'touchstone.platform-admin.'; // OLDER: what was kept before the app had its name of now
+const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(KEY + k) ?? localStorage.getItem(OLDER + k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(KEY + k, typeof v === 'string' ? v : JSON.stringify(v)); } catch { /* storage is off */ } } };
 const MENU = [['agents', [['overview', 'overview'], ['map', 'workflow'], ['registry', 'archive']]], ['source', [['lab', 'link'], ['ai', 'brain']]], ['records', [['runs', 'pulse']]], ['platform', [['settings', 'settings']]]];
 const PAGES = { overview, map: mapPage, registry, lab, ai, runs, settings };
 const S = { me: null, options: null, d: null, error: null, busy: false, runs: null, runsError: null, health: null, notOwner: null, ui: {} };

@@ -12,7 +12,7 @@ import { startTestApp } from './helpers.ts';
 
 const FAKES = path.join(import.meta.dirname, 'fakes'), AT = '/api/owner/ai-connection';
 const startedWith = (env: Record<string, string>) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-own-')), was = { ...process.env };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-own-')), was = { ...process.env };
   try { for (const k of ['DOTLINE_AI_OPERATOR', 'DOTLINE_SAMPLES', 'DOTLINE_SETUP', 'DOTLINE_REAL_CALL_SHARE', 'DOTLINE_LOCAL_DIR']) delete process.env[k]; Object.assign(process.env, { DOTLINE_DATA_DIR: dir, DOTLINE_LOCAL_DIR: dir, ...env }); const { aiOperator, setup } = loadLatestConfig(); return { aiOperator, setup }; } finally { process.env = was; fs.rmSync(dir, { recursive: true, force: true }); }
 };
 const own = async () => {
@@ -51,7 +51,7 @@ test('not connected: Engineering says so, and no simulated or recorded answer co
   try {
     const { llm } = app.context;
     for (const way of ['stand-in', 'recorded'] as const) { const s = await llm.status({ brand: 'claude', way }); assert.equal(s.ok, false); await assert.rejects(llm.ask({ purpose: 'bare', system: 'x', prompt: 'x', schema: {}, model: 'x', effort: 'low', recordKey: '', recordedDir: '', route: { brand: 'claude', way } } as never), /AI Connection/); }
-    await me.post('/api/session/role', { role: 'engineer' }); const { data: p } = await me.post('/api/projects', { name: 'First one', about: '', from: 'draft' }), head = { 'x-touchstone-project': p.id ?? p.project ?? p.project?.id };
+    await me.post('/api/session/role', { role: 'engineer' }); const { data: p } = await me.post('/api/projects', { name: 'First one', about: '', from: 'draft' }), head = { 'x-dotline-project': p.id ?? p.project ?? p.project?.id };
     const ask = async () => { const r = await me.call('POST', '/api/architect/ask', { words: 'What is here?' }, head); assert.notEqual(r.status, 200); return r.data; };
     assert.match((await ask()).code, /^provider_(not_connected|checking)$/);
     await me.post('/api/session/role', { role: 'owner' }); assert.equal((await me.post(`${AT}/end`, {})).status, 200); await me.post('/api/session/role', { role: 'engineer' });

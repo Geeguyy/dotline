@@ -12,8 +12,9 @@ import { testActions } from './testing/actions.js';
 import { brainActions } from './brain/actions.js';
 import { attachToSlot } from './skills/files.js';
 import { evaluatorsOf } from './testing/seed.js';
+import { readKept } from './before.js';
 
-export const KEY = `touchstone.studio-preview.v${DATA_VERSION}`;
+export const KEY = `dotline.studio-preview.v${DATA_VERSION}`;
 const UNDO_DEPTH = 20;
 const GRAPH_DEPTH = 60; // edits of a graph keep only the graph before and after, so many more of them fit
 
@@ -27,7 +28,7 @@ export const neutral = (raw) => NAMES.reduce((s, [a, b]) => s.replaceAll(a, b), 
 
 function load() {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = readKept(KEY);
     if (!raw) return null;
     const s = JSON.parse(neutral(raw));
     if (s?.data?.version !== DATA_VERSION) return null;

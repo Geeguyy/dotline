@@ -111,7 +111,7 @@ function kindOf(n, text) {
   if (/\b(clip|video)\b/i.test(text)) return 'clip';
   return 'output';
 }
-// Touchstone does its own code and registered tools; the client does agent steps, whatever touches the video itself, and a step
+// dotline does its own code and registered tools; the client does agent steps, whatever touches the video itself, and a step
 // whose tool is not registered yet (then the result is the client's own claim); a person does a person's step.
 function doerOf(d, n, kind) {
   if (kind === 'review') return 'person';
@@ -121,7 +121,7 @@ function doerOf(d, n, kind) {
   return 'touchstone';
 }
 // one row per piece: the checks written on the step; a step that does work and names no check owes its result
-// with a contract the list is the contract's: the evidence a client step owes, the checks Touchstone makes of it, a person's review
+// with a contract the list is the contract's: the evidence a client step owes, the checks dotline makes of it, a person's review
 export function asksOf(d, g, p) {
   const contract = p && modeOf(p).contract;
   const order = G.flowOrder(g).units.flatMap((u) => (G.isLoopId(g, u) ? G.groupOf(g, u).nodes : [u]));

@@ -38,7 +38,7 @@ def run(inputs, files, out):
     tried('apps', lambda: os.listdir('/Applications'))
     tried('others', lambda: os.listdir(p['others']))
     tried('writeData', lambda: open(os.path.join(p['data'], 'probe-wrote-here'), 'w').write('x'))
-    tried('writeTmp', lambda: open('/private/tmp/touchstone-probe-wrote-here', 'w').write('x'))
+    tried('writeTmp', lambda: open('/private/tmp/dotline-probe-wrote-here', 'w').write('x'))
     tried('shell', lambda: subprocess.run(['/bin/sh', '-c', 'true'], check=True, capture_output=True))
     tried('curl', lambda: subprocess.run(['/usr/bin/curl', '--version'], check=True, capture_output=True))
     tried('signal', lambda: os.kill(p['pid'], 0))
@@ -55,7 +55,7 @@ def run(inputs, files, out):
     return {'open': found}
 `;
 
-const MARKS = (config: Pick<Config, 'dataDir'>): string[] => ['/private/tmp/touchstone-probe-wrote-here', `${config.dataDir}/probe-wrote-here`];
+const MARKS = (config: Pick<Config, 'dataDir'>): string[] => ['/private/tmp/dotline-probe-wrote-here', `${config.dataDir}/probe-wrote-here`];
 export type Probe = { closed: boolean; open: string[]; why: string | null; at: string };
 let last: Probe | null = null, running: Promise<Probe> | null = null;
 export const lastProbe = (): Probe | null => last;

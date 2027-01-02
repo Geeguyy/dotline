@@ -13,7 +13,7 @@ export function coverageEl(ctx, { id = 'cov' } = {}) {
   if (!rows.length) return null;
   const to = (step, edit) => url.wf(route.company, p.id, { fold: route.wf?.fold, step, edit });
   const n = rows.filter((r) => r.check).length;
-  // where a missing check would go: a step that already carries a rule, else the first Touchstone check
+  // where a missing check would go: a step that already carries a rule, else the first dotline check
   const place = rows.find((r) => r.check)?.step ?? g.nodes.find((x) => x.type === 'check')?.id ?? g.nodes.find((x) => x.type === 'agent')?.id;
   return h('section', { class: 'cov', id }, h('h3', null, w('cov.h'), h('span', { class: 'count' }, w('cov.count', { n, total: rows.length }))),
     h('ul', null, rows.map((r) => h('li', { 'data-covered': r.check ? 'yes' : 'no' },

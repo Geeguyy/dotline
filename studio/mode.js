@@ -1,6 +1,6 @@
 // What a project builds, and what follows from it. Every page asks here; none tests a project's name or keeps a rule of its own.
-// workflow: Touchstone writes and checks the specification, the person's client (Claude Code or Codex) does the work, Touchstone judges
-// what comes back. app: Touchstone would run the steps itself, with registered tools (Beta).
+// workflow: dotline writes and checks the specification, the person's client (Claude Code or Codex) does the work, dotline judges
+// what comes back. app: dotline would run the steps itself, with registered tools (Beta).
 export const MODES = {
   workflow: {
     id: 'workflow', beta: false,

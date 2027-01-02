@@ -31,7 +31,7 @@ test('what was filled in reaches a script only as a number or a word of a-z and 
 });
 
 test('one byte of any file, or one word of the entry, is another content; a link makes nothing of the folder run', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-allow-')), local = path.join(dir, 'local'), e = entry().entry!;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-allow-')), local = path.join(dir, 'local'), e = entry().entry!;
   fs.mkdirSync(path.join(local, 'parts'), { recursive: true });
   for (const f of ['render.mjs', 'join.sh', 'parts/more.py']) fs.writeFileSync(path.join(local, f), 'a');
   const print = await printOf(e, local);

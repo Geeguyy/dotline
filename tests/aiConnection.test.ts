@@ -175,7 +175,7 @@ test('set by hand on the machine: it works as before, is named so, is not opened
   try { const p = of(ok(await me.post(`${AT}/refresh`)), 'claude'); assert.deepEqual([p.state, p.hand, p.ready.is], ['by_hand', true, true]); for (const x of ['connect', 'disconnect']) assert.equal((await me.post(`${AT}/${x}`, { provider: 'claude' })).status, 409); assert.equal(ok(await me.get('/api/owner/runtime-health')).ai.providers[0].state, 'by_hand'); } finally { await hand.stop(); }
 });
 test('DOTLINE_AI_DIR: a copy joins the sign-in another copy keeps, writes nothing there, and never begins or ends one', async () => {
-  const there = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-ai-')), fakes = path.join(import.meta.dirname, 'fakes'), at = path.join(there, 'claude', 'config');
+  const there = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-ai-')), fakes = path.join(import.meta.dirname, 'fakes'), at = path.join(there, 'claude', 'config');
   fs.mkdirSync(at, { recursive: true }); fs.mkdirSync(path.join(there, 'claude', 'home'));
   const copy = await startTestApp({ latest: true, claudeBin: path.join(fakes, 'claude.mjs'), codexBin: path.join(fakes, 'codex.mjs'), claudeTokenFile: null, codexHome: null, aiOperator: 'test', realCallShare: 2, aiDir: there });
   try {

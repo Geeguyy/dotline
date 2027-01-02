@@ -49,7 +49,7 @@ export const away = (e, again) => fill(main, h('section', { class: 'door' }, h('
 /** the page of the role: the operator who came for Engineering goes there with the same session. An account without a page (a role from older data, or a temporary password, which no page changes) is signed out again, and the card says why */
 export async function enter(me) {
   const to = new URLSearchParams(location.search).get('to');
-  if (me.operator) { try { localStorage.setItem('touchstone.platform-admin.in', 'true'); } catch { /* storage is off */ } if ((to === 'studio') !== (me.role === 'builder') && to) me = await ask('POST', '/api/session/role', { role: to === 'studio' ? 'engineer' : 'owner' }); }
+  if (me.operator) { try { localStorage.setItem('dotline.platform-admin.in', 'true'); } catch { /* storage is off */ } if ((to === 'studio') !== (me.role === 'builder') && to) me = await ask('POST', '/api/session/role', { role: to === 'studio' ? 'engineer' : 'owner' }); }
   const home = me.mustChangePassword ? null : { owner: '/platform-admin/', builder: '/studio/' }[me.role];
   if (!home) { await ask('POST', '/api/logout', {}); throw new Error('This account has no page in this version of dotline.'); }
   location.replace(home + (to ? location.hash : ''));

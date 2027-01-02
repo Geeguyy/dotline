@@ -29,7 +29,7 @@ function sampleRow(x, run, v) {
   return row;
 }
 
-// a manual test: what Touchstone was asked to do and what the client handed back, message by message
+// a manual test: what dotline was asked to do and what the client handed back, message by message
 function clientRow(x, v) {
   const mine = v.messages.filter((m) => ['run_step', 'submit_evidence', 'get_step'].includes(m.name) && m.request.params?.arguments?.step === x.step);
   const got = x.asks.filter((e) => e.status === 'received').length, refused = x.asks.filter((e) => e.status === 'refused').length;

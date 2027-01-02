@@ -68,7 +68,7 @@ export function coverageOf(d, p, g = d.graphs[p.graph]) {
 // every rule a check of this project may be tied to
 export const rulesFor = (d, p, g = d.graphs[p.graph]) => [...new Set(coverageOf(d, p, g).map((r) => r.text))];
 
-// what a Touchstone check reads of what was handed in, and whether the clip is part of it
+// what a dotline check reads of what was handed in, and whether the clip is part of it
 export function readsOf(g, n) {
   const before = new Set(); const st = [n.id];
   while (st.length) { const id = st.pop(); for (const e of g.edges.filter((x) => x.to === id)) for (const f of G.isLoopId(g, e.from) ? G.groupOf(g, e.from).nodes : [e.from]) if (!before.has(f)) { before.add(f); st.push(f); } }

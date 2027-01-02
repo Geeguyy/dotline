@@ -25,7 +25,7 @@ const app = await startApp(loadLatestConfig({ localScripts: true, runners, least
 const enter = async (username) => {
   const headers = { 'content-type': 'application/json' };
   const call = async (method, address, body, project) => {
-    const r = await fetch(app.url + address, { method, headers: { ...headers, ...(project ? { 'x-touchstone-project': project } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
+    const r = await fetch(app.url + address, { method, headers: { ...headers, ...(project ? { 'x-dotline-project': project } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
     if (r.headers.get('set-cookie')) headers.cookie = r.headers.get('set-cookie').split(';')[0];
     const data = await r.json();
     if (!r.ok) throw new Error(`${username} ${method} ${address}: ${r.status} ${data.error}`);

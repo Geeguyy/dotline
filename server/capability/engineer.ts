@@ -1,4 +1,4 @@
-// Engineering over MCP: a person's own AI reads, builds, tests and versions the workflows of Touchstone. Each tool only checks what the key opens and the shape of what is sent, calls the function the pages call, and answers
+// Engineering over MCP: a person's own AI reads, builds, tests and versions the workflows of dotline. Each tool only checks what the key opens and the shape of what is sent, calls the function the pages call, and answers
 // in short. No AI is asked here to build: the AI outside sends the graph and code checks it. No tool applies a change, approves anything, answers an approval, or accepts a changed expectation: a person does, in the app.
 import { actionsIn, companyActionsIn, notArchived, ownerIdOf, roleIn, visibleProjects } from '../access.ts';
 import { asSteps } from '../ai/operator.ts';

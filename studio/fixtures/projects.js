@@ -1,5 +1,5 @@
 // The projects of both companies. Counts and states shown on screen are worked out from these rows (model.js), never typed here.
-// mode: workflow, or app where the steps call registered tools inside Touchstone (support: Order lookup, invoice: PDF text reader).
+// mode: workflow, or app where the steps call registered tools inside dotline (support: Order lookup, invoice: PDF text reader).
 // files: the file slots a project's graph reads; null = not attached yet.
 // Times like 'd-3', 'h-5', 'm-40' are resolved against the moment the demo data is made.
 

@@ -61,7 +61,7 @@ test('a Condition is refused, only the owner opens one, and no key stands in a f
   for (const [i, k] of keys.entries()) { assert.equal(answers.includes(k), false, `key ${i} is in an answer`); assert.equal(files.some((x) => x.includes(k)), false, `key ${i} is in a file`); }
 });
 test('a step with a note and a form: what is missing in the form is no reason to say that the notes do not know it', async () => {
-  const id = await fresh('With a note', false), { steps } = FLOW; ok(await me.call('POST', '/api/notes', { seen: null, name: 'Rules', text: 'Never guess.', why: '', approve: true }, { 'x-touchstone-project': id }));
+  const id = await fresh('With a note', false), { steps } = FLOW; ok(await me.call('POST', '/api/notes', { seen: null, name: 'Rules', text: 'Never guess.', why: '', approve: true }, { 'x-dotline-project': id }));
   await layFiles(me, id, { 'draft/flow.json': { steps: [{ ...steps[0], notes: ['Rules'] }, ...steps.slice(1)] } }); const s = await begin(id), ai = await client(s.key), { apps } = await ai.call('apps_list');
   const j = await ai.call('job_start', { app: id, schema_version: apps[0].schema_version, inputs: { note: 'A cup, no price' } }), step = await ai.call('step_next', { job: j.job }); assert.match(step.content, /\[\[Rules\]\]/);
   assert.doesNotMatch(step.content, /Take facts only from <notes>/); assert.match(step.content, /what this piece of work is about from <input>/); assert.match(step.content, /missing in <input>[^.]*"known" stays true/); assert.match(step.answer_schema.properties.known.description, /missing in the input is no reason/);

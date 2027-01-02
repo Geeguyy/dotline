@@ -12,7 +12,7 @@ const FAKES = path.join(ROOT, 'tests', 'fakes');
 
 /** a made-up private project that sorts before every sample project, with an empty recorded folder */
 function privateDir(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-private-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-private-'));
   fs.mkdirSync(path.join(dir, 'aa-private', 'brain'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'aa-private', 'recorded'));
   fs.writeFileSync(path.join(dir, 'aa-private', 'project.json'), JSON.stringify({ name: 'ส่วนตัวสมมติ', about: 'ทดสอบลำดับ', order: 0 }));
@@ -56,7 +56,7 @@ test('a job with no recorded answer is set aside with what to do; after the answ
 });
 
 test('a real answer is saved in its own project only, never in the private one first in the list nor anywhere else', async () => {
-  const token = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-token-')), 'token');
+  const token = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-token-')), 'token');
   fs.writeFileSync(token, 'not-a-real-token');
   const recording = await startTestApp({ privateProjectsDir: priv, llmMode: 'claude-local', claudeBin: path.join(FAKES, 'claude.mjs'), claudeTokenFile: token, realCallShare: 100, accountTrial: true, recordAnswers: true });
   // the pretend Claude program answers from its home folder (see tests/fakes/claude.mjs)

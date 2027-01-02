@@ -21,7 +21,7 @@ import { writeLive } from '../server/versions.ts';
 
 /** overrides: any setting, e.g. pretend AI programs (codexBin, claudeBin) or a pretend API server (claudeApiBase) */
 export async function startTestApp(overrides: Partial<Config> = {}, { withFourth = false } = {}) {
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'touchstone-test-'));
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'dotline-test-'));
   const projectsDir = path.join(temp, 'projects');
   // the made-up people (_company) and the banner, which the app on 8982 never had, are for the latest app
   for (const s of listSamples()) if (overrides.latest || !['product-banner', 'vase-clip', 'lesson-cut', 'picture-set', 'card-maker', 'banner-maker', 'clip-maker'].includes(s.id)) fs.cpSync(s.dir, path.join(projectsDir, s.id), { recursive: true });
@@ -62,21 +62,21 @@ function readPasswords(file: string): Record<string, string> {
 export class Client {
   url: string;
   cookie = '';
-  project = ''; // sent as x-touchstone-project, like the page does
+  project = ''; // sent as x-dotline-project, like the page does
   constructor(url: string) {
     this.url = url;
   }
   async call(method: string, pathname: string, body?: unknown, headers: Record<string, string> = {}) {
     const response = await fetch(this.url + pathname, {
       method,
-      headers: { ...(body !== undefined ? { 'content-type': 'application/json' } : {}), ...(this.cookie ? { cookie: this.cookie } : {}), ...(this.project ? { 'x-touchstone-project': this.project } : {}), ...headers },
+      headers: { ...(body !== undefined ? { 'content-type': 'application/json' } : {}), ...(this.cookie ? { cookie: this.cookie } : {}), ...(this.project ? { 'x-dotline-project': this.project } : {}), ...headers },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const setCookie = response.headers.get('set-cookie');
     if (setCookie) this.cookie = setCookie.split(';')[0];
     const data = await response.json() as any;
     // a write names its project. Who chose none here means the first one of that person, and says so
-    if (data?.code === 'project_wanted' && !this.project && !('x-touchstone-project' in headers)) { const first = (await this.call('GET', '/api/me')).data.projects?.[0]?.id; if (first) return this.call(method, pathname, body, { ...headers, 'x-touchstone-project': first }); }
+    if (data?.code === 'project_wanted' && !this.project && !('x-dotline-project' in headers)) { const first = (await this.call('GET', '/api/me')).data.projects?.[0]?.id; if (first) return this.call(method, pathname, body, { ...headers, 'x-dotline-project': first }); }
     return { status: response.status, data };
   }
   get(pathname: string) { return this.call('GET', pathname); }

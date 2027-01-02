@@ -29,11 +29,12 @@ import { toShown, target } from './brain/links.js';
 import { mapLinks } from './brain/markdown.js';
 import { inScope } from './brain/scope.js';
 import './live/words.js';
+import { readKept } from './before.js';
 
-export const KEY = 'touchstone.engineering.view.2';
+export const KEY = 'dotline.engineering.view.2';
 export const neutral = () => ({ theme: null, menuFolded: false, list: { q: '', state: 'active', sort: 'urgency', focus: null, scroll: 0 }, menuGroups: {}, pg: { panel: true, tab: 'setup', threadsFolded: false, last: {} }, kn: {}, cv: { dir: 'lr', palette: null, views: {} }, th: {} });
 const merged = (x) => { const n = neutral(); return { ...n, ...x, list: { ...n.list, ...x.list }, pg: { ...n.pg, ...x.pg }, cv: { ...n.cv, ...x.cv } }; };
-const kept = () => { try { return merged(JSON.parse(localStorage.getItem(KEY)) ?? {}); } catch { return neutral(); } };
+const kept = () => { try { return merged(JSON.parse(readKept(KEY)) ?? {}); } catch { return neutral(); } };
 // two tabs may be open: what this one did not touch is taken from what the other wrote
 const touched = new Set(), mine = (k) => Object.fromEntries(Object.entries({ ...kept()[k], ...Object.fromEntries([...touched].map((id) => [id, view[k][id]])) }).filter(([id, t]) => t && (k === 'kn') === id.includes('/')));
 const keep = () => { try { view.th = mine('th'); view.kn = mine('kn'); localStorage.setItem(KEY, JSON.stringify(view)); } catch { /* storage is off: it lasts as long as the page */ } };
@@ -150,7 +151,7 @@ async function lookNow() {
   const x = await api('GET', `/api/studio/projects/${encodeURIComponent(p)}/doing`, undefined, p);
   if (x.busy) { steps[p] = x.events; sayDoing(p); if (!isBusy(p)) await quietly(); } else if (!busy[p]) { delete steps[p]; if (d.projects[p]?.live.busy || (x.mark && !saves.busy(p) && x.mark !== d.projects[p]?.live.mark)) await quietly(); } // mark: another program changed it over MCP
 }
-const tabs = 'BroadcastChannel' in globalThis ? new BroadcastChannel('touchstone.studio') : null, others = () => tabs?.postMessage('talk');
+const tabs = 'BroadcastChannel' in globalThis ? new BroadcastChannel('dotline.studio') : null, others = () => tabs?.postMessage('talk');
 if (tabs) tabs.onmessage = () => quietly().then(() => lookOn(300)).catch(() => {});
 
 // ---------- a workflow that is being made ----------

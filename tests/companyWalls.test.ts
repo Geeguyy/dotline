@@ -286,7 +286,7 @@ test('16 · queue numbers count the person\'s own company only', async () => {
 
 test('17 · a badly written project header or address is the sender\'s mistake (400), not the server\'s (500)', async () => {
   const admin = await app.login('admin');
-  const header = await admin.call('GET', '/api/jobs', undefined, { 'x-touchstone-project': '%E0%A4%A' });
+  const header = await admin.call('GET', '/api/jobs', undefined, { 'x-dotline-project': '%E0%A4%A' });
   assert.equal(header.status, 400);
   assert.ok(isThaiSentence(header.data.error));
   for (const url of ['/api/jobs/%E0%A4%A', '/api/files/%E0%A4%A/x.png']) assert.equal((await admin.get(url)).status, 400, url);
