@@ -14,6 +14,7 @@ import { renderChoose } from './choose.js';
 import { renderAppInfo } from './appInfo.js';
 import { holdSetup, letSetup } from './leave.js';
 import { readSkill, skillReading, theSample } from './skillRead.js';
+import { filesOf, stateOf, tooLong } from './skillFiles.js';
 import { blank, hasWords, readDraft, keepDraft, suggestName, untitledName } from './kept.js';
 
 const SUBMIT = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ Enter' : 'Ctrl Enter';
@@ -61,9 +62,10 @@ export function renderNew(ctx) {
     flaws = { at };
     if (name.length < 3 || name.length > 60) flaws.name = w('start.err.name');
     else if (projectsOf(d, company).some((p) => p.name.toLowerCase() === name.toLowerCase())) flaws.name = w('start.err.nameTaken', { company: co.name });
+    const long = via === 'skill' ? tooLong(filesOf(draft.skill)) : null; if (long) flaws.skill = long; // one kept in this browser from before
     if (via === 'prompt' && asksFile) flaws.skill = w('start.err.skill');
     else if (via === 'prompt' && draft.prompt.trim().length < 20) flaws.prompt = w('start.err.prompt');
-    if (flaws.name || flaws.prompt || flaws.skill) { redraw(flaws.name ? 'new-name' : flaws.prompt ? 'new-prompt' : 'skill-choose'); return; }
+    if (flaws.name || flaws.prompt || flaws.skill) { redraw(flaws.name ? 'new-name' : flaws.prompt ? 'new-prompt' : long ? 'skill-start' : 'skill-choose'); return; }
 
     const id = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32) || 'project'}-${(data().seq + 1).toString(36)}`;
     let answer = '', goal = '', missing = [], said = '';
@@ -73,7 +75,7 @@ export function renderNew(ctx) {
     } else if (via === 'skill') {
       const s = draft.skill.parsed;
       const files = s.files.filter((f) => !f.output);
-      missing = files.map((f) => ({ name: f.name, why: f.code ? w('start.skill.codeNote') : w('start.skill.mentioned'), state: f.state ?? 'missing', as: f.as, size: f.size }));
+      missing = files.map((f) => ({ name: f.name, why: f.code ? w('start.skill.codeNote') : w('start.skill.mentioned'), state: stateOf(f), as: f.as, size: f.size }));
       const open = missing.filter((m) => m.state !== 'attached');
       goal = s.description || '';
       said = ''; // the store has the words
