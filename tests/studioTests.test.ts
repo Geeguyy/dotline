@@ -7,6 +7,7 @@ import { after, before, test } from 'node:test';
 import { startApp } from '../server/app.ts';
 import { makeOperator } from '../server/operator.ts';
 import { codexAccount } from '../server/ai/codexAccount.ts';
+import { judgeCase } from '../server/evals.ts';
 import { executeSteps } from '../server/workflow.ts';
 import { layFiles, startTestApp, Client } from './helpers.ts';
 import { bridge } from './p1aHelp.ts';
@@ -73,6 +74,16 @@ test('the AI of a step gets the picture of the case, not only its name', async (
 });
 test('a case does not pass when the AI got only the name of the picture, and it says so', async () => {
   const r = await pictured(Buffer.concat([PNG, Buffer.alloc(4 * 1024 * 1024)])); assert.equal(r.verdict, 'fail', JSON.stringify(r).slice(0, 900)); assert.match(JSON.stringify(r), /got only the file name of “cup\.png”, not the picture/); assert.doesNotMatch(lastAsked().said, /base64/);
+});
+test('an AI that sorts a picture or asks back about it is shown it too, and it is said when it was not', async () => {
+  for (const [kind, more] of [['sort', { by: 'ai', sorts: [{ mark: 'cup', means: 'a cup', words: [] }] }], ['ask', { by: 'ai' }]] as const) for (const sees of [true, false]) {
+    const seen: any[] = [], file = path.join(app.temp, 'sorted.png'); fs.writeFileSync(file, PNG);
+    const ask = async (q: any) => { seen.push(q); return { answer: { marks: ['cup'], reason: 'a cup', questions: [] }, tokensIn: 1, tokensOut: 1, ms: 1, mode: 'claude-local', brand: 'claude', model: 'm', effort: 'low', note: '', command: '', sent: { system: '', prompt: '' }, ...(sees ? { saw: true } : {}) }; };
+    const version: any = { formatVersion: 2, config: { model: 'm', effort: 'low' }, form: { fields: [{ id: 'photo', name: 'Photo', kind: 'file', accept: 'image', must: true }] }, flow: { steps: [{ id: 'look', name: 'Look', kind, orders: 'Look.', ...more }] } };
+    const end = await executeSteps({ ...app.context, project: app.context.projects()[0], llm: { ...app.context.llm, ask } } as any, { message: 'cup.png', input: { photo: 'cup.png' }, files: { photo: file }, version } as any);
+    assert.deepEqual(seen.map((q) => q.images), [[{ path: file, type: 'image/png' }]], kind); assert.deepEqual(end.state.unseen, sees ? undefined : ['cup.png'], kind);
+    if (!sees) for (const [expect, asking] of [['pass', []], ['ask', ['Which cup?']]] as const) { const j = judgeCase({ expect, must: [], not: [] } as any, { ...end, asking: [...asking] } as any); assert.deepEqual([j.right, /got only the file name/.test(j.why)], [false, true], `${kind} ${expect}`); }
+  }
 });
 test('Codex gets a picture as its own flag takes it, and a model that reads text alone gets none', async () => {
   const dir = fs.mkdtempSync(path.join(app.temp, 'codex-')), file = path.join(dir, 'cup.png'), log = path.join(dir, 'args'), bin = path.join(dir, 'codex.mjs'); fs.writeFileSync(file, PNG);

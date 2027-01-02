@@ -186,6 +186,7 @@ export function judgeCase(c: MadeCase, end: Pick<Execution, 'draft' | 'state' | 
   if (!(end instanceof Stopped)) {
     const r = end, flagged = r.steps.filter((s) => s.ok === false);
     draft = r.draft; marks = r.state.marks;
+    if (r.asking.length && c.expect === 'ask' && r.state.unseen?.length) return { got: 'ask', right: false, why: unseenWords(r.state.unseen) };
     if (r.asking.length) return { got: 'ask', right: c.expect === 'ask', why: `ถามกลับก่อน: ${r.asking.join(' · ')}` };
     if (r.state.failed) { got = 'reject'; why = flagged.map((s) => s.detail).join(' · '); }
   } else { got = 'reject'; why = end.message; }

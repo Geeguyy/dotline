@@ -100,7 +100,7 @@ export const UNSEEN = 'The AI got only the file name of ';
 export const unseenWords = (names: string[]): string => `${UNSEEN}${names.map((n) => `“${n}”`).join(', ')}, not the picture. A picture goes to a connected Claude or ChatGPT account, up to 3.7 MB`;
 /** one question to an AI, inside the limits of the step: how much it is given, how long it may take, how often it is asked again when it does not answer */
 async function ask(at: At, step: MadeStep, purpose: AskRequest['purpose'], parts: (string | null)[], schema: object, agent?: Agent): Promise<AskResult> {
-  const prompt = parts.filter(Boolean).join('\n\n'), own = agent ? ofAgent(agent).timeoutMs : undefined, limits = { ...LIMITS, ...step.limits, ...(own ? { seconds: Math.min({ ...LIMITS, ...step.limits }.seconds, own / 1000) } : {}) }, { config } = at.version, pictures = ['step', 'judge'].includes(purpose) ? picturesOf(at) : [], images = pictures.flatMap((x) => x.file ?? []);
+  const prompt = parts.filter(Boolean).join('\n\n'), own = agent ? ofAgent(agent).timeoutMs : undefined, limits = { ...LIMITS, ...step.limits, ...(own ? { seconds: Math.min({ ...LIMITS, ...step.limits }.seconds, own / 1000) } : {}) }, { config } = at.version, pictures = picturesOf(at), images = pictures.flatMap((x) => x.file ?? []);
   if ([...prompt].length > limits.chars) throw new Stopped(`ข้อมูลที่ต้องส่งให้ AI ยาว ${[...prompt].length.toLocaleString('en')} ตัวอักษร เกิน ${limits.chars.toLocaleString('en')} ที่ตั้งไว้`);
   for (let n = 1; ; n++) {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -200,7 +200,7 @@ export const MADE: Record<string, KindRun> = {
     const step = raw as MadeStep, sorts = step.sorts ?? [], text = [at.message, ...Object.values(at.input)].join('\n').toLowerCase();
     let marks: string[], why: string, said: Said = { input: `ข้อความ:\n${at.message}`, output: '' };
     if (step.by === 'ai') {
-      const got = await ask(at, step, 'step-sort', [...say(step), 'Give <input> every mark of the list that fits it, by its exact name. Give none when none fits.', fence('marks', sorts.map((s) => `${s.mark}: ${s.means ?? s.words.join(', ')}`).join('\n')), inputBlock(at, step)], SORT);
+      const got = await ask(at, step, 'step-sort', [...say(step), 'Give <input> every mark of the list that fits it, by its exact name. Give none when none fits.', fence('marks', sorts.map((s) => `${s.mark}: ${s.means ?? s.words.join(', ')}`).join('\n')), inputBlock(at, step)], SORT); noteUnseen(state, got);
       marks = (Array.isArray(got.answer.marks) ? got.answer.marks.map(String) : []).filter((m) => sorts.some((s) => s.mark === m)); why = String(got.answer.reason ?? ''); said = { ...sentAndAnswer(got), ask: got };
     } else {
       const hits = sorts.flatMap((s) => { const word = s.words.find((w) => w.trim() && text.includes(w.trim().toLowerCase())); return word ? [{ mark: s.mark, word }] : []; });
@@ -211,12 +211,12 @@ export const MADE: Record<string, KindRun> = {
     at.done(null, words, { ...said, output: words });
   },
 
-  async ask(at, raw) {
+  async ask(at, raw, state) {
     const step = raw as MadeStep;
     if (at.answers.length) return void at.done(null, 'ตอบคำถามแล้ว', { input: '', output: at.answers.map((a) => `${a.question} ${a.answer}`).join('\n') });
     let questions: string[], said: Said = { input: `ข้อความ:\n${at.message}`, output: '' };
     if (step.by === 'ai') {
-      const got = await ask(at, step, 'step-ask', [...say(step), 'Read <input>. If something that the orders need is missing, ask for it, one short question each, at most three. Ask nothing that is already there.', inputBlock(at, step)], ASK);
+      const got = await ask(at, step, 'step-ask', [...say(step), 'Read <input>. If something that the orders need is missing, ask for it, one short question each, at most three. Ask nothing that is already there.', inputBlock(at, step)], ASK); noteUnseen(state, got);
       questions = (Array.isArray(got.answer.questions) ? got.answer.questions.map((q) => String(q).trim().slice(0, 200)).filter(Boolean) : []).slice(0, 3); said = { ...sentAndAnswer(got), ask: got };
     } else {
       const text = [at.message, ...Object.values(at.input)].join('\n').toLowerCase(), has = (words: string[]) => words.some((w) => text.includes(w.toLowerCase()));
