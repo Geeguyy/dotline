@@ -40,9 +40,9 @@ import { applyPack, editsOf, keepBack, takeBack, ownersOf, titleOf, wordsSeen } 
 import { lacksOf, saidAfter } from './lacks.ts';
 import { goesBeyond, readCard, type Card } from './answers.ts';
 import { langIn, settledWords } from './say.ts';
-import { ranOf, useOf } from './numbers.ts';
+import { ranOf } from './numbers.ts';
 import { seenAs } from '../clientName.ts';
-import { spentIn, spentOf } from './spent.ts';
+import { spentIn, spentOf, useOf } from './spent.ts';
 import { withSilent } from '../capability/fixes.ts';
 import { sessionsSeen } from './sessions.ts';
 import { roundsSeen, startTest } from './tests.ts';
@@ -120,7 +120,7 @@ export function world(context: AppContext, user: User) {
 /** a draft that cannot be read closes no list of versions */
 const versionsHere = (context: Context) => { try { return versionsSeen(context); } catch { return { list: [], now: null, from: null }; } };
 function projectOf(app: AppContext, user: User, project: Project & { role: Role }, nameOf: (id: number | null) => string | null) {
-  const context = { ...app, project } as Context, owner = ownerIdOf(app.db, project.id), words = wordsSeen(context), base = { words, ran: ranOf(app.db, project.id), tests: roundsSeen(context), versions: versionsHere(context), mark: markOf(context), sessions: sessionsSeen(context), spent: spentOf(context), use: useOf(app.db, project.id), archived: archivedOf(app.db, project.id), moves: [...movesOf(app, project.id), ...standMoves(app, project.id)], edits: editsOf(app, project.id, user.id), owners: owner === user.id ? ownersOf(app, project.company) : null, // whom the owner may give it to
+  const context = { ...app, project } as Context, spent = spentOf(context), owner = ownerIdOf(app.db, project.id), words = wordsSeen(context), base = { words, ran: ranOf(app.db, project.id), tests: roundsSeen(context), versions: versionsHere(context), mark: markOf(context), sessions: sessionsSeen(context), spent, use: useOf(spent), archived: archivedOf(app.db, project.id), moves: [...movesOf(app, project.id), ...standMoves(app, project.id)], edits: editsOf(app, project.id, user.id), owners: owner === user.id ? ownersOf(app, project.company) : null, // whom the owner may give it to
     id: project.id, name: project.name, about: project.about ?? '', goal: project.goal, kind: project.kind, role: project.role, owner, ownerName: nameOf(owner), createdAt: (app.db.prepare('SELECT created_at AS at FROM projects WHERE id = ?').get(project.id) as { at: string } | undefined)?.at ?? nowIso() };
   const live = project.hasWorkflow ? getLive(app.db, project.workflowDir) : null, version = live?.version ? { id: live.version, at: live.setAt, by: live.setBy, trial: live.trial === true } : null;
   try {

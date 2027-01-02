@@ -11,7 +11,9 @@ const ok = (r: { status: number; data: any }) => { assert.equal(r.status, 200, J
 const see = async (id: string) => ok(await me.get('/api/studio/world')).projects.find((p: any) => p.id === id);
 const fresh = async (name: string) => ok(await me.post('/api/projects', { name, about: '', from: 'draft' })).id as string;
 const put = (sql: string, ...v: any[]) => app.context.db.prepare(sql).run(...v);
-const call = (project: string, evidence: string, i: number, o: number, state = 'done') => put("INSERT INTO agent_runs (id, place, project_id, at, agent, version, evidence, state, tokens_in, tokens_out) VALUES (?, 'studio', ?, '2026-12-29T10:00:00.000Z', 'architect', 1, ?, ?, ?, ?)", crypto.randomUUID(), project, evidence, state, i, o);
+/** one run of the agent, with one step for each question it asked: [tokens in, tokens out] */
+const call = (project: string, evidence: string, asked: [number, number][], state = 'done') => { const id = crypto.randomUUID(); put("INSERT INTO agent_runs (id, place, project_id, at, agent, version, evidence, state, tokens_in, tokens_out) VALUES (?, 'studio', ?, '2026-12-29T10:00:00.000Z', 'architect', 1, ?, ?, ?, ?)", id, project, evidence, state, asked.reduce((n, [i]) => n + i, 0), asked.reduce((n, [, o]) => n + o, 0));
+  asked.forEach(([i, o], n) => put("INSERT INTO agent_run_steps (run_id, seq, kind, name, evidence, state, at, tokens_in, tokens_out) VALUES (?, ?, 'agent', 'Draft', ?, ?, '2026-12-29T10:00:00.000Z', ?, ?)", id, n + 1, evidence, state, i, o)); };
 const round = (project: string, id: string, at: string, rights: boolean[], ms = 1200, mode = 'code') => put("INSERT INTO eval_runs (id, workflow, version, fingerprint, llm_mode, passed, results, run_by, run_at, ms, project) VALUES (?, 'w', 'draft', 'x', ?, ?, ?, ?, ?, ?, ?)", id, mode, rights.every(Boolean) ? 1 : 0, JSON.stringify(rights.map((right, k) => ({ id: `C${k}`, right }))), uid, at, ms, project);
 
 before(async () => {
@@ -23,9 +25,9 @@ after(() => app.stop());
 test('a project where nothing ran has no round and no call, and says nothing that looks like a result', async () => {
   const p = await see(await fresh('Quiet')); assert.deepEqual(p.ran, { rows: [], of: 0 }); assert.deepEqual(p.use, { real: { calls: 0, tokens: 0 }, simulated: { calls: 0, tokens: 0 } });
 });
-test('AI use is the rows of agent_runs of this project; pretend and recorded answers stand apart, and tokens nobody counted are not 0', async () => {
-  const id = await fresh('Used'), other = await fresh('Other'); call(id, 'live', 100, 20); call(id, 'live', 1, 2); call(id, 'simulated', 200, 30); call(id, 'recorded', 5, 5); call(other, 'live', 9, 9); call(other, 'simulated', 0, 0, 'failed');
-  assert.deepEqual((await see(id)).use, { real: { calls: 2, tokens: 123 }, simulated: { calls: 2, tokens: 240 } }); assert.deepEqual((await see(other)).use, { real: { calls: 1, tokens: 18 }, simulated: { calls: 1, tokens: null } });
+test('AI use is every question that was asked in this project, the same number as on Runs; pretend answers stand apart, a recorded one was no call, and tokens nobody counted are not 0', async () => {
+  const id = await fresh('Used'), other = await fresh('Other'); call(id, 'live', [[90, 15], [10, 5]]); call(id, 'live', [[1, 2]]); call(id, 'simulated', [[200, 30]]); call(id, 'recorded', [[5, 5]]); call(other, 'live', [[9, 9]]); call(other, 'simulated', [[0, 0]], 'failed');
+  const p = await see(id); assert.deepEqual(p.use, { real: { calls: 3, tokens: 123 }, simulated: { calls: 1, tokens: 230 } }); assert.deepEqual([p.spent.total.calls, p.spent.simulated.calls], [3, 1]); assert.deepEqual((await see(other)).use, { real: { calls: 1, tokens: 18 }, simulated: { calls: 1, tokens: null } });
 });
 test('every round and every run of this project is one row, oldest first, with how long it took and whether it passed; one still going is not there', async () => {
   const id = await fresh('Ran'), other = await fresh('Else'); round(id, 'E-2', '2026-12-29T11:00:00.000Z', [true, false, true], 900); round(id, 'E-1', '2026-12-29T10:00:00.000Z', [true], 50, 'recorded'); round(other, 'E-9', '2026-12-29T10:00:00.000Z', [true]);

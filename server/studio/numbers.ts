@@ -1,17 +1,8 @@
-// The numbers of a project's Overview, counted from rows: what the app's agents used in it (agent_runs), and every test round (eval_runs) and run (runs) that has ended. No word of a customer goes with them. What nobody counted is null, never 0.
+// The numbers of a project's Overview, counted from rows: every test round (eval_runs) and run (runs) that has ended. No word of a customer goes with them. What nobody counted is null, never 0.
 import type { Db } from '../db.ts';
 
-type Used = { calls: number; tokens: number | null };
 export type Ran = { id: string; kind: 'test' | 'run'; at: string; ms: number; ok: boolean; passed: number | null; of: number | null; version: string; by: 'code' | 'recorded' | 'ai' };
 const MOST = 40; // the newest ones a chart has room for; of says how many there are
-
-/** real: a model answered. simulated: a pretend program or an answer kept from before */
-export function useOf(db: Db, project: string): { real: Used; simulated: Used } {
-  const rows = db.prepare("SELECT evidence = 'live' AS real, COUNT(*) AS calls, SUM(tokens_in + tokens_out) AS tokens FROM agent_runs WHERE project_id = ? GROUP BY 1").all(project) as { real: number; calls: number; tokens: number }[];
-  rows.push(...db.prepare("SELECT evidence = 'live' AS real, COUNT(*) AS calls, SUM(tokens_in + tokens_out) AS tokens FROM studio_test_steps WHERE asked = 1 AND run IN (SELECT id FROM studio_tests WHERE project = ?) GROUP BY 1").all(project) as typeof rows); // the steps of its tests
-  const of = (real: number): Used => { const all = rows.filter((x) => x.real === real), tokens = all.reduce((n, r) => n + r.tokens, 0); return all.length ? { calls: all.reduce((n, r) => n + r.calls, 0), tokens: tokens || null } : { calls: 0, tokens: 0 }; };
-  return { real: of(1), simulated: of(0) };
-}
 
 /** nobody real answered, or not every time: such a round never counts as passed */
 const SHAM = ['recorded', 'stand-in', 'mixed'];
