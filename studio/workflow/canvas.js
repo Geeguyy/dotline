@@ -223,10 +223,10 @@ function headEl(ctx, m) {
       h('span', { class: 'st ok' }), h('span', { class: 'when' }),
       base.same ? h('span', { class: 'n', 'data-same': base.same }, w('vr.same', { v: base.same })) : diff.count ? h('span', { class: 'n' }, base.says ? base.says(diff.count) : diff.count === 1 ? w('wf.changeOne') : w('wf.changes', { n: diff.count })) : diff.lines ? h('span', { class: 'n' }, w(diff.lines === 1 ? 'wf.ch.onlyLineOne' : 'wf.ch.onlyLines', { n: diff.lines })) : null), m.g.saving ?? null, savedWhen ? w('wf.savedWhen', { when: savedWhen }) : w('wf.savedDraft'), base.kind === 'version' ? w('wf.changesTip') : m.live ? w('vr.sinceTip') : undefined),
     aiBtn(h('span', { class: 'lbl' }, w('ov.ask')), { id: 'wf-ask', 'aria-haspopup': 'dialog', 'aria-label': w('ov.ask'), title: w('wf.askTip'), onClick: (e) => askAgent(ctx, m, e.currentTarget) }),
-    m.live ? saveButton(ctx) : null,
+    h('span', { class: 'wf-acts' }, m.live ? saveButton(ctx) : null,
     // the one solid button: check the draft, by code, and open its report beside the canvas
     m.g.nodes.length || m.live ? h('button', { type: 'button', class: 'btn primary', id: 'wf-validate', 'aria-haspopup': 'dialog', 'aria-label': w('wf.vd.run'), title: `${w('wf.vd.run')}. ${w('wf.vd.tip')}`,
-      onClick: (e) => { { const dd = data(); dispatch('wfValidate', { project: p.id, result: checkWorkflow(dd, dd.projects[p.id]) }); } ctx.open({ kind: 'validate' }, e.currentTarget); } }, icon('check', 's16'), w('wf.check')) : null);
+      onClick: (e) => { { const dd = data(); dispatch('wfValidate', { project: p.id, result: checkWorkflow(dd, dd.projects[p.id]) }); } ctx.open({ kind: 'validate' }, e.currentTarget); } }, icon('check', 's16'), w('wf.check')) : null));
 }
 
 function histPop(anchor) {

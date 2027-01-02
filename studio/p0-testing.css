@@ -55,6 +55,15 @@ a.tc-row:hover { background: var(--raised); text-decoration: none; } .tc-row[ari
   .wf-head .wf-find.input { position: absolute; left: 0; top: 0; width: 32px; padding: 4px 0 4px 32px; cursor: pointer; } .wf-head .wf-find.input:focus { width: 230px; padding-right: 10px; z-index: 6; cursor: text; }
 }
 @media (max-width: 1365px) { .wf-head > .vr-pick:not(h1):not(.grow) { flex: 0 1 auto; min-width: 118px; } .vr-pick .t { min-width: 0; } .wf-head { gap: 5px; } .wfp:not(.as-list) .wf-head h1 { flex-shrink: 1000; min-width: 160px; } }
+.wf-acts { display: flex; gap: inherit; margin-left: auto; }
+/* however long the words are, no button leaves the page: each part with words starts at the least it can be read at and grows to its words; what still finds no room goes to a second row */
+@media (max-width: 1499px) {
+  .wf-head { flex-wrap: wrap; }
+  .wfp:not(.as-list) .wf-head > h1 { flex: 1000 1 150px; min-width: 0; max-width: max-content; }
+  .wf-head > .vr-pick:not(h1):not(.grow) { flex: 3000 1 118px; max-width: max-content; } .wf-head > .wf-probs:not(h1):not(.grow) { flex: 3000 1 100px; max-width: max-content; } .wf-head > .wf-saved:not(h1):not(.grow) { flex: 2000 1 96px; min-width: 0; max-width: max-content; }
+  .wf-saved > .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wf-saved > .st { flex: none; }
+}
+@media (min-width: 1440px) and (max-width: 1499px) { .wf-head > .wf-findbox:not(h1):not(.grow) { flex: 1000 1 84px; max-width: 190px; } }
 .mk { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border: 1px solid var(--line); border-radius: var(--r-ctl); background: none; color: var(--ink-2); font: inherit; font-size: 12.5px; white-space: nowrap; cursor: pointer; flex: none; transition: opacity .15s; } .mk:hover { background: var(--hover); } .mk-l { font-weight: 600; } .mk-t { font-variant-numeric: tabular-nums; }
 .mk-d { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3, var(--ink-2)); opacity: .55; } .mk-d.good { background: var(--good); opacity: 1; } .mk-d.accent { background: var(--accent); opacity: 1; } .mk-d.wait { background: var(--wait); opacity: 1; }
 .mk-pop { display: grid; gap: 12px; padding: 14px 16px; width: 340px; max-width: 100%; box-sizing: border-box; justify-items: start; } .mk-pop h3, .mk-pop p { margin: 0; } .mk-pop section { width: 100%; border-top: 1px solid var(--line); padding-top: 10px; } .mk-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; } .mk-pop .cs-kv { margin: 0; }
