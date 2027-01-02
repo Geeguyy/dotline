@@ -17,7 +17,10 @@ import type { Canvas } from './canvas.ts';
 import { seenAs } from '../clientName.ts';
 
 type Item = Record<string, any>;
-type Held = { draft: Draft; canvas: Canvas; requirements: Item | null; version: Version; lacks: { step: string | null; words: string }[]; pieces: { ref: string; name: string; print: string }[]; choice: string | null };
+/** one thing a draft lacks. A version kept before the codes came along has none */
+export type LackRow = { step: string | null; words: string; code?: string; field?: string };
+export const lackRow = (l: { step?: string | null; words: string; code?: string; field?: string }): LackRow => ({ step: l.step ?? null, words: l.words, code: l.code ?? 'cannot-run', ...(l.field ? { field: l.field } : {}) });
+type Held = { draft: Draft; canvas: Canvas; requirements: Item | null; version: Version; lacks: LackRow[]; pieces: { ref: string; name: string; print: string }[]; choice: string | null };
 type Row = { project: string; n: number; at: string; by_user: number; via: string | null; note: string; revision: string; print: string; held: string };
 export type Side = number | 'draft';
 const list = (x: unknown): any[] => (Array.isArray(x) ? x : []), same = (a: unknown, b: unknown): boolean => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
@@ -49,7 +52,7 @@ export function saveVersion(context: Context, user: User, body: Item, via: strin
   if (!note) throw no('no_words', WORDS.note, 400); if (!now.draft.steps.length) throw no('no_draft', WORDS.empty);
   if (body.base !== now.print && body.base !== now.seen) throw no('draft_stale', WORDS.stale, 409, { stale: true });
   const { wrong } = faultsOf(context, now.draft, now.talk); if (wrong.length) throw no('draft_wrong', WORDS.graph, 409, { wrong: wrong.map((b) => ({ step: b.step, field: b.field, code: b.code, words: b.words })) });
-  const d = draftOf(context), print = d.version.print ?? '', newest = rowsOf(context)[0], lacks = d.lacks.map((l) => ({ step: l.step ?? null, words: l.words }));
+  const d = draftOf(context), print = d.version.print ?? '', newest = rowsOf(context)[0], lacks = d.lacks.map(lackRow);
   if (newest && newest.revision === now.print && newest.print === print) return { ...lean(context, newest), same: true, lacks };
   const held: Held = { draft: now.draft, canvas: now.canvas, requirements: now.talk.requirements ?? null, version: d.version, lacks, pieces: d.pieces, choice: choiceOf(context.db, context.project.id, user.id) as string | null }, n = (newest?.n ?? 0) + 1;
   context.db.prepare('INSERT INTO studio_versions (project, n, at, by_user, via, note, revision, print, held) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run(context.project.id, n, nowIso(), user.id, via, note, now.print, print, JSON.stringify(held));

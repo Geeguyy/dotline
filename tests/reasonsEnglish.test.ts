@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import './helpers.ts'; // the app first: its files know each other in a circle
 import { BUILT_IN, builtIn } from '../server/steps/builtIn.ts';
 import { checkRule, type Rule, type Seen } from '../server/steps/rules.ts';
-import { givenWords, testWords } from '../studio/live/english.js';
+import { givenWords, lackWords, testWords } from '../studio/live/english.js';
 
 const THAI = /[\u0E00-\u0E7F]/, english = (all: string[]) => assert.deepEqual(all.map((t) => [t, testWords(t)]).filter(([, e]) => THAI.test(e)), []);
 const seen = (answer: string, more: Partial<Seen> = {}): Seen => ({ answer, input: {}, message: '', notes: {}, named: [], names: { f1: 'Cuts', f2: 'Keep' }, ...more }), PRICES = { Prices: { text: 'Lamp 500 baht, desk 1200 baht' } };
@@ -51,3 +51,17 @@ test('what stands around a reason does not keep it from being read: the step it 
 });
 test('what a person or an AI wrote stands as it is', () => { for (const t of ['ขอบคุณค่ะ เลข 50 ไม่ได้ผิด', 'ลูกค้าพูดถึงข้อเสนอที่หมดเวลาแล้ว', 'รุ่น: ไม่พบ']) assert.equal(testWords(t), t); assert.equal(testWords('ข้อตรวจไม่ผ่าน: คำตอบไม่สุภาพ'), 'A check did not pass: คำตอบไม่สุภาพ'); assert.equal(testWords('ไม่มีคำที่ต้องมี: “ขอบคุณ”'), 'It lacks words it must have: “ขอบคุณ”');
   assert.equal(givenWords('ไม่มีในตาราง\nกรอกครบ'), 'ไม่มีในตาราง\nกรอกครบ', 'an answer in Thai is no reason of the app'); assert.equal(givenWords('ผ่าน: กรอกครบ', true), 'Passed: All filled in'); });
+test('an AI that gives no answer says so in English, whichever account or route was chosen', () => {
+  // every text of these files; left out are notes about an answer that did come, and what goes to the AI or to a log
+  const LEFT = /^(?:คำตอบที่อัดไว้|ไม่ได้ร่างจาก|เล่นซ้ำ|ทางเข้ม|บัญชี (?:Claude|Codex \(ChatGPT\)) ในเครื่อง$|ตอบไม่ได้|ไม่ตอบ: หมดเวลา$|หมดเวลา|ไม่บอกเหตุผล|7 ไม่มี model 7|7 ไม่มี effort|ไม่มีบัญชีเงิน API|ตัวแทนในเครื่อง$|บัญชีในเครื่อง$|(?:Claude|OpenAI) API \(จ่ายตามใช้\)$|ทางที่เลือกใช้ไม่ได้ตอนนี้: 7)/;
+  const all = ['claudeApi', 'openaiApi', 'claudeAccount', 'codexAccount', 'recorded', 'realCalls', 'types'].map((f) => `server/ai/${f}.ts`).concat('server/llm.ts').flatMap((f) => textsOf(f, /new \w+\(|super\(|reason: |\? |: |= /)).filter((t) => !LEFT.test(t) && !/^<|7 <|=<|^codex exec/.test(t)); assert.ok(all.length > 20, String(all.length));
+  const plain = [...fs.readFileSync(new URL('../server/ai/connection.ts', import.meta.url), 'utf8').match(/PLAIN: [^{]*\{([^}]*)\}/)![1].matchAll(/'([^']+)'/g)].flatMap(([, t]) => [`Claude ${t}`, `Codex ${t}`]); assert.equal(plain.length, 6);
+  const why = [...all, ...plain, 'Claude ไม่ตอบ: ', 'ทางที่เลือกใช้ไม่ได้ตอนนี้: เรียก Claude จริงครบ 5 ครั้งที่ให้ไว้แล้ว · เลือกยี่ห้อหรือทางอื่นแล้วถามใหม่ ระบบไม่สลับไปทางอื่นให้เอง'];
+  english(why.flatMap((t) => [t, `ไม่ได้คำตอบ: ${t}`, `หยุดที่ขั้นนี้: ${t}`, `หยุดที่ขั้น "Write": ${t}`, `AI ไม่ได้ให้คำตอบ (${t})`]));
+  assert.equal(testWords('ไม่ได้คำตอบ: Claude ตอบไม่ได้'), 'No answer: Claude could not answer'); assert.equal(testWords('หยุดที่ขั้นนี้: หยุดที่ขั้น "Check": ร่างว่าง'), 'It stopped here: It stopped at “Check”: The answer is empty');
+});
+test('what a draft lacks is said in English, also in a version that was kept without the codes of its faults', () => {
+  const draft = { steps: [{ id: 's1', name: 'Look' }], fields: [] }, all = textsOf('server/publish.ts', /\bno\(|\bbad\(|say\(|\? |: /).filter((t) => !/^(?:คน|แผนก|ร่าง$|รุ่น|ที่ 7|ยังไม่ได้เก็บ|ข้อความที่ส่งมา|workflow นี้ไม่มีฟอร์ม|7โดย)/.test(t)); assert.ok(all.length > 45, String(all.length));
+  for (const step of ['s1', null]) for (const words of all) { const said = lackWords({ step, words }, draft); assert.ok(!THAI.test(said) && !/undefined/.test(said), `${words} → ${said}`); }
+  assert.equal(lackWords({ step: 's1', words: 'ขั้น "Look" ยังไม่ได้เลือก tool' }, draft), 'Step “Look”: its tool is not here.');
+});

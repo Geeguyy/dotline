@@ -7,6 +7,7 @@ const CANNOT = [
   [/เลือกโน้ตที่มีราคาหรือตัวเลขไว้เทียบ/, 'one of its checks compares with a note that is not in this project'], [/ใส่คำที่|บอกความยาว|เลือกช่องของฟอร์ม|เลือกช่องที่มีเวลา|เขียนว่าให้ AI ดูอะไร|ไม่รู้จักข้อตรวจ/, 'one of its checks is not written in a way the app can use'], [/ยังไม่ได้เลือกว่าตรวจอะไร/, 'it checks nothing yet'],
   [/^agent ของ|^skill /, 'an agent or a Skill it uses is not in this project any more'], [/ให้อ่านโน้ต แต่/, 'it is to read notes, and this project has none yet'], [/ยังไม่ได้บอกว่าให้ AI ทำอะไร|ให้คนทำอะไร/, 'it does not say what to do'], [/ยาวเกิน/, 'its instructions are too long'], [/โมเดล/, 'it names a model this app does not have'],
   [/คำตอบที่ใช้เมื่อทำไม่ได้|เมื่อทำไม่ได้|ข้ามไปขั้น/, 'what happens when it fails is not set yet'], [/แผนก|ไม่อยู่ในบริษัท|ยังไม่อยู่ในโปรเจกต์/, 'the person or department it goes to is not here'], [/tool หรือระบบ|เลือก tool|ปิดระบบ/, 'its tool is not here'], [/ต้องบอกป้าย|ต้องบอกว่าต้องมีอะไร/, 'its rules are not written yet'],
+  [/^ยังไม่มีขั้นใน/, 'it has no steps yet'], [/มาจากไหน/, 'one of its inputs comes from nowhere yet'], [/เครื่องมือ/, 'its tool cannot be used here'], [/ช่อง/, 'an input of the form is not complete yet'],
 ];
 const LACK = {
   unbound: ({ step, port }) => `${step}: nothing before it gives ${port ? `“${port}”` : 'what it reads'}.`,
@@ -34,7 +35,7 @@ const LACK = {
 export function lackWords(x, draft) {
   if (!thai(bare(x.words))) return x.words;
   const at = draft?.steps?.findIndex((s, i) => (s.id ?? `s${i + 1}`) === x.step) ?? -1, step = at >= 0 ? `Step “${draft.steps[at].name || at + 1}”` : 'A step', said = names(x.words), field = draft?.fields?.find((f) => f.id === x.field)?.name?.replace(/^ช่องที่ (\d+)$/, 'Input $1'), tool = x.code === 'tool-wanted' ? said[1] : said[0];
-  return LACK[x.code]?.({ step, words: String(x.words ?? ''), port: x.field, tool, out: draft?.outputs?.find((o) => o.id === x.field)?.name ?? x.field, field }) ?? `${x.step ? step : 'The draft'}: something does not fit yet (${x.code}).`;
+  return LACK[x.code ?? 'cannot-run']?.({ step: x.code || x.step ? step : 'The draft', words: String(x.words ?? ''), port: x.field, tool, out: draft?.outputs?.find((o) => o.id === x.field)?.name ?? x.field, field }) ?? `${x.step ? step : 'The draft'}: something does not fit yet (${x.code}).`;
 }
 
 const OP = { 'add-step': 'Add the step', 'change-step': 'Change the step', 'remove-step': 'Take away the step', 'move-step': 'Move the step', 'add-field': 'Add the input', 'change-field': 'Change the input', 'remove-field': 'Take away the input', 'add-case': 'Add the test case', 'change-case': 'Change the test case', 'remove-case': 'Take away the test case', outputs: 'Set what comes out', requirements: 'Change the requirements' };
@@ -127,6 +128,10 @@ const REASON = [
   [/^ไม่พบเครื่องมือนี้$/, 'There is no such tool'], [/^เครื่องมือ (\S+) ยังไม่ได้ลงทะเบียน .*$/, 'The tool $1 is not registered, so a step cannot use it'], [/^เครื่องมือ (\S+) ถูกปิดใช้แล้ว .*$/, 'The tool $1 is switched off. The step has to use another version'], [/^ขั้นนี้ต้องให้ AI ของผู้ใช้เองทำผ่าน MCP .*$/, 'This step is done by the person’s own AI over MCP, so a job sent from the page cannot begin'], [/^ไม่พบ (\S+) ในที่ที่เครื่องนี้บอกไว้ .*$/, '$1 is not where this computer said it is'], [/^(\S+) ของเครื่องนี้ไม่ตอบว่าเป็นรุ่นไหน$/, '$1 of this computer does not say its version'],
   // an AI that could not answer (server/steps/made.ts, server/ai, server/appAgents/door.ts)
   [/^หยุดที่ขั้น "([^"]*)" เพราะ AI ไม่ได้ให้คำตอบ$/, 'It stopped at “$1”: The AI gave no answer'], [/^AI ไม่ได้ให้คำตอบ \((.*)\)$/, (_, why) => `The AI gave no answer (${testWords(why)})`], [/^โน้ตที่ให้อ่านไม่มีเรื่องนี้$/, 'The notes it was given say nothing about this'], [/^ข้าม เพราะใช้คำตอบที่ตั้งไว้แล้ว$/, 'Left out: the set answer is used'], [/^ยังไม่ได้ตัดสิน: /, 'Not decided: '],
+  [/^หยุดที่ขั้นนี้: /, 'It stopped here: '], [/^ไม่ได้คำตอบ: /, 'No answer: '], [/^(Claude|Codex) (?:ไม่ตอบ|ตอบไม่ได้)(?:: ?)?$/, '$1 could not answer'], [/^ทางที่เลือกใช้ไม่ได้ตอนนี้ และไม่สลับเอง: /, 'The chosen AI cannot be used now, and dotline never switches to another by itself: '],
+  [/^เรียก (.*) จริงครบ (\S+) ครั้งที่ให้ไว้แล้ว$/, 'All $2 calls to $1 that were allowed are used'], [/^บัญชี (.*) ของเครื่องนี้ปิดอยู่ .*$/, 'No calls to $1 were allowed when dotline was started'], [/^อ่านจำนวนครั้งที่เรียก AI จริงไปแล้วไม่ออก.*$/, 'The number of calls made so far could not be read, so no more are made'], [/^บริษัทนี้ยังไม่เปิดให้ใช้ (.*?) \(.*$/, 'The company has not opened $1'],
+  [/^บัญชี AI ของเครื่องนี้เป็นของเจ้าของแอป .*$/, 'The AI account of this computer is the app owner’s, and work of a company may not use it'], [/^บัญชี Codex ยังไม่ได้เข้าสู่ระบบ.*$/, 'The Codex account is not signed in, or its sign-in has run out'], [/^ไม่พบไฟล์ token ของ Claude.*$|^ยังไม่ได้ตั้งที่อยู่ไฟล์ token ของ Claude.*$/, 'No Claude account is set up on this computer'], [/^ไม่พบโฟลเดอร์บัญชี Codex.*$|^ยังไม่ได้ตั้งที่อยู่บัญชี Codex.*$/, 'No Codex account is set up on this computer'],
+  [/^ยังไม่ได้ตั้ง (\S+_API_KEY) .*$/, '$1 is not set on this computer'], [/^API ปิดอยู่: .*$/, 'Paid API calls are off: the daily limit is 0'], [/^ใช้เงิน API วันนี้ครบเพดาน (\S+) แล้ว$/, 'The daily limit of $1 for paid API calls is used up'], [/^ไม่ทราบราคาของ model (\S+) .*$/, 'The API price of the model $1 is not known, so it was not called'], [/^ไม่รู้ว่าจะหาคำตอบที่อัดไว้.*$/, 'The request did not say which project its recorded answer belongs to'],
   [/^AI ไม่ตอบใน (\S+) วินาที \(หมดเวลา\)$/, 'The AI did not answer in $1 seconds'], [/^(Claude|Codex) ไม่ตอบ: หมดเวลา$/, '$1 did not answer in time'], [/^(Claude|Codex) ไม่ตอบ: ไม่บอกเหตุผล$/, '$1 did not answer and gave no reason'], [/^(Claude|Codex) (?:ไม่ตอบ|ตอบไม่ได้): /, '$1 could not answer: '], [/^(Claude|OpenAI) API ตอบ (\d+): /, '$1 API answered $2: '], [/^(Claude|OpenAI) API หยุดก่อนตอบครบ \((.*)\)$/, '$1 API stopped before the answer was complete ($2)'], [/^OpenAI API ปฏิเสธที่จะตอบ$/, 'OpenAI API refused to answer'], [/^(Claude|OpenAI) API ไม่ได้ตอบในรูปที่ขอ$/, '$1 API did not answer in the form asked for'],
   [/^codex debug models ไม่ได้: /, 'The list of Codex models could not be read: '], [/^Codex ไม่มี model (.*)$/, 'Codex does not have the model $1'], [/^Codex พยายามใช้เครื่องมือ \((.*)\) ซึ่งปิดไว้ คำตอบนี้ถูกทิ้ง$/, 'Codex tried to use a tool ($1) that is off here, so its answer was thrown away'], [/^ข้อมูลที่ต้องส่งให้ AI ยาว (\S+) ตัวอักษร เกิน (\S+) ที่ตั้งไว้$/, 'What this step sends to the AI is $1 characters long, more than the $2 allowed'], [/^ไม่มีคำตอบที่อัดไว้สำหรับ.*$/, 'There is no recorded answer for this'],
   [/^(?:เจ้าของแอปปิด|ผู้ดูแลปิด) agent "(.*)" ไว้.*$/, 'The agent “$1” is switched off, so a person has to read it'], [/^เจ้าของแอปหยุด agent "(.*)" รุ่น (\S+) ไว้.*$/, 'Version $2 of the agent “$1” is stopped, so a person has to read it'], [/^ไม่ติดป้ายไหน$/, 'It got no label'], [/^ไม่ติดป้ายไหน \((.*)\)$/, 'It got no label ($1)'], [/^([^:]+): มีคำว่า "(.*)"$/, '$1: it has “$2”'],
@@ -134,15 +139,17 @@ const REASON = [
 /** how the workflow went on after a step that did not pass (server/steps/made.ts fails) */
 const WENT = { ใช้คำตอบที่ตั้งไว้: 'The set answer is used', ส่งให้คนอ่าน: 'A person reads it', ข้ามไปขั้นอื่น: 'It goes on at another step' };
 /** what stands before a reason: what comes after it is read as a reason of its own */
-const BEFORE = /^(A check did not pass: |It did not ask first\. |It stopped at “[^”]*”: |The case does not fill the form: |Not passed: |Passed: |Not decided: |The tool “[^”]*” \([^)]*\): )([\s\S]*)$/;
+const BEFORE = /^(A check did not pass: |It did not ask first\. |It stopped at “[^”]*”: |The case does not fill the form: |Not passed: |Passed: |Not decided: |It stopped here: |No answer: |The chosen AI cannot be used now, and dotline never switches to another by itself: |The tool “[^”]*” \([^)]*\): )([\s\S]*)$/;
 function reason(x) {
   const went = / จึง(ใช้คำตอบที่ตั้งไว้|ส่งให้คนอ่าน|ข้ามไปขั้นอื่น)$/.exec(x); if (went) return `${reason(x.slice(0, went.index))}. ${WENT[went[1]]}`;
   for (const [re, to] of [...TEST, ...REASON]) if (re.test(x)) { const said = x.replace(re, to), m = BEFORE.exec(said); return m ? m[1] + testWords(m[2]) : said; }
   return x;
 }
+/** a closed route is one reason in two sentences (server/ai/types.ts RouteUnavailable) */
+const ROUTE = /ทางที่เลือกใช้ไม่ได้ตอนนี้: | · เลือกยี่ห้อหรือทางอื่นแล้วถามใหม่ ระบบไม่สลับไปทางอื่นให้เอง/g;
 /** what a check, a tool of the app or a verdict said. A sentence that is not the app's own stands as it is */
 export function testWords(text) {
-  return String(text ?? '').split('\n').map((line) => dateWords(line).split(' · ').map(reason).join(' · ')).join('\n');
+  return String(text ?? '').split('\n').map((line) => dateWords(line).replace(ROUTE, (x) => (x.startsWith(' ') ? '' : 'ทางที่เลือกใช้ไม่ได้ตอนนี้ และไม่สลับเอง: ')).split(' · ').map(reason).join(' · ')).join('\n');
 }
 /** the answer of a workflow: what a person or an AI wrote, where only the lines of the tool “Today” are the app's own. last: it is what the last step said, which may be a check */
 export const givenWords = (text, last = false) => (last ? testWords(text) : String(text ?? '').split('\n').map(dateWords).join('\n'));

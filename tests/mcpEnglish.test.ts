@@ -1,5 +1,7 @@
 // What dotline itself says over MCP is English. The words of a person, and the names a workflow reads a fact by, stay as they are.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { startTestApp, Client } from './helpers.ts';
 import { bridge, ownerClient } from './p1aHelp.ts';
@@ -36,6 +38,15 @@ test('a tool of the app that could not do its part says why in English', async (
   assert.match(await made('Table', { tool: 'table-lookup', settings: { table: 'Code,Price\nA1,500', key: 'Code' }, with: [{ input: 'value', from: 'field:Text' }] }, 'B2'), /Not in the table/);
   const no = await ai.call('workflow_create', { name: 'Gone', goal: 'x', request_id: rid(), workflow: { summary: 'x', steps: [{ name: 'Look', kind: 'tool', tool: 'extract', with: [{ input: 'text', from: 'field:Text' }] }], fields: [{ name: 'Text', kind: 'long' }], outputs: [{ id: 'text', name: 'Text', kind: 'text', from: 'field:Text' }], cases: [] } });
   assert.equal(no.bad, true); assert.deepEqual(thaiIn(no), []); assert.match(JSON.stringify(no), /names a tool that is not here/);
+});
+test('what a draft still lacks is told in English where a test or a version asks for it', async () => {
+  const made = await ai.call('workflow_create', { name: 'Lacks', goal: 'x', request_id: rid(), workflow: { summary: 'x', steps: [{ name: 'Measure', kind: 'tool', tool: 'wanted:measure', with: [{ input: 'text', from: 'field:Text' }], put: 'facts', fails: 'stop' }], fields: [{ name: 'Text', kind: 'long', must: true }], outputs: [{ id: 'text', name: 'Text', kind: 'text', from: 'field:Text' }], cases: [{ name: 'One', given: ['x'], must: ['x'], want: 'pass' }],
+    wanted: [{ id: 'measure', name: 'Measure a text', what: 'Counts the words', inputs: [{ id: 'text', name: 'Text', kind: 'text', must: true }], outputs: [{ id: 'words', name: 'Words', kind: 'number' }] }] } }); assert.ok(made.project, JSON.stringify(made).slice(0, 900));
+  const project = made.project, base_revision = (await ai.call('project_read', { project })).revision, no = await ai.call('test_start', { project, request_id: rid(), max_calls: 0 }), kept = await ai.call('version_save', { project, base_revision, request_id: rid(), note: 'First' }), read = await ai.call('version_read', { project, version: 1 }), again = await ai.call('test_start', { project, version: 1, request_id: rid(), max_calls: 0 });
+  assert.equal(no.refused, 'MISSING_CAPABILITY', JSON.stringify(no)); for (const [name, x, rows] of [['test_start', no, no.details?.lacks], ['version_save', kept, kept.missing], ['version_read', read, read.missing], ['test_start V1', again, again.details?.lacks]] as const) { assert.ok(rows?.length, `${name}: ${JSON.stringify(x).slice(0, 500)}`); assert.deepEqual(thaiIn(x), [], name); assert.match(rows[0].words, /^Step “Measure”: /, name); }
+  // a draft that was broken by hand
+  const flow = path.join(app.context.projects().find((p: any) => p.id === project)!.dir, 'draft', 'flow.json'), now = JSON.parse(fs.readFileSync(flow, 'utf8')); fs.writeFileSync(flow, JSON.stringify({ ...now, steps: [{ id: 'c', name: 'Look', kind: 'check', who: 'code', from: 'answer:gone', check: [{ rule: 'length', max: 9 }], onFail: { do: 'stop' } }] }));
+  const broken = await ai.call('version_save', { project, base_revision: (await ai.call('project_read', { project })).revision, request_id: rid(), note: 'Broken' }); assert.equal(broken.refused, 'INVALID_GRAPH', JSON.stringify(broken)); assert.ok(broken.details?.wrong?.length, JSON.stringify(broken)); assert.deepEqual(thaiIn(broken), []);
 });
 test('a refusal keeps the name a person gave, in any language; a Thai refusal of the app is said in English', () => {
   assert.equal(new McpRefusal('app_closed', '“ตอบลูกค้า” takes no new jobs now.').message, '“ตอบลูกค้า” takes no new jobs now.'); assert.equal(new McpRefusal('not_found', 'ไม่พบโปรเจกต์นี้').message, 'There is no such project here.'); assert.equal(new McpRefusal('app_closed', 'คำที่ไม่มีใครรู้จัก').message.match(THAI), null);
