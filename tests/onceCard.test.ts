@@ -8,6 +8,9 @@ import { after, before, test } from 'node:test';
 import { makeOperator } from '../server/operator.ts';
 import { cardOf, isWhole } from '../server/studio/missing.ts';
 import { personWrote } from '../server/studio/say.ts';
+import { standOf } from '../studio/workflow/stand.js';
+import { backOf } from '../studio/live/back.js';
+import { toGraph } from '../studio/live/map.js';
 import { AGAIN, ASKS } from './fakes/onceAnswers.ts';
 import { startTestApp, type Client } from './helpers.ts';
 
@@ -81,4 +84,12 @@ test('a question that nobody answered holds back every test of the draft, and sa
   const one = { ...ASKS, decide: ASKS.decide.slice(0, 1) }, id = await make('Summarise a contract', one, [{ ...EMPTY, unknown: [{ row: 'noPurpose:f1', question: 'What is the contract for?' }] }]), p = await see(id), q = one.decide[0]!.what;
   const session = () => me.in(id).post(`/api/studio/projects/${id}/sessions`, {}), told = await session(); assert.equal(told.status, 409); assert.ok(JSON.stringify(told.data).includes(q), JSON.stringify(told.data));
   ok(await answer(id, p.print, (cardOf(p.lacks) as any[]).map((x) => ({ id: x.id, value: x.advice ?? VALUE(x) })))); const now = await session(); assert.equal(JSON.stringify(now.data).includes(q), false, JSON.stringify(now.data).slice(0, 300));
+});
+test('a capability that a person took off a step stays off: on Overview, and after the Architect changes the same step', async () => {
+  const id = await make('Shorten a recording', AGAIN), p = await see(id), was = toGraph(p.draft, p.canvas, {}) as any, now = structuredClone(was), able = (g: any) => standOf([], g).run.filter((i: any) => i.way === 'able').map((i: any) => i.step);
+  assert.deepEqual(able(was), ['s2']); delete now.nodes.find((n: any) => n.id === 's2').capability; const { cases: _, ...draft } = backOf({ draft: p.draft, canvas: p.canvas }, was, now, {}).draft as any, { canvas } = backOf({ draft: p.draft, canvas: p.canvas }, was, now, {}) as any;
+  ok(await me.in(id).post('/api/studio/draft', { base: p.seen, draft, canvas, label: 'x' })); const off = await see(id); assert.equal(off.canvas.steps.s2.capability, undefined); assert.deepEqual(able(toGraph(off.draft, off.canvas, {})), [], 'Overview asks for it no more');
+  says(AGAIN, [EMPTY], { result: 'change', say: 'The name is clearer.', questions: [], cannot: [], wanted: [], ops: [{ op: 'change-step', target: 's1', after: '', step: { ...AGAIN.steps[0], name: 'Plan every cut' }, field: {}, case: {}, requirements: {}, outputs: [] }] });
+  ok(await me.in(id).post('/api/architect/propose', { words: 'Make the name of the first step clearer.' })); const talk = await see(id), item = talk.thread.findLast((x: any) => x.type === 'proposal'); ok(await me.in(id).post('/api/architect/decide', { run: item.run, what: 'apply', print: item.base }));
+  const end = await see(id); assert.equal(end.draft.steps[0].name, 'Plan every cut'); assert.equal(end.canvas.steps.s2.capability, undefined, 'it did not come back');
 });
