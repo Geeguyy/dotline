@@ -75,11 +75,13 @@ export function codexAccount(config: Config, signIn: () => SignIn | null = () =>
       const schemaFile = path.join(tmp, 'schema.json');
       const last = path.join(tmp, 'last.json');
       fs.writeFileSync(schemaFile, JSON.stringify(request.schema));
+      // the program tells the AI where a picture lies: a copy, so that nothing of this computer's folders goes along
+      const pictures = images.map((x, i) => { const to = path.join(tmp, `picture-${i + 1}.${x.type.split('/')[1]}`); fs.copyFileSync(x.path, to); return to; });
       const args = ['exec', '--json', '--ephemeral', '--skip-git-repo-check', '-s', 'read-only', '--ignore-user-config', '--ignore-rules', '-c', FILE_STORE,
         '-c', `model="${request.model}"`, '-c', `model_catalog_json="${catalog}"`, '-c', `model_reasoning_effort=${request.effort}`,
         '-c', 'include_permissions_instructions=false', '-c', 'include_environment_context=false', '-c', 'web_search="disabled"',
-        ...OFF.flatMap((f) => ['--disable', f]), ...images.map((x) => `--image=${x.path}`), '--output-schema', schemaFile, '-o', last, '-'];
-      const run = await runCli(config.codexBin, args, { env: env(), cwd: tmp, input: request.prompt, timeoutMs: request.timeoutMs ?? 180_000 });
+        ...OFF.flatMap((f) => ['--disable', f]), ...pictures.map((x) => `--image=${x}`), '--output-schema', schemaFile, '-o', last, '-'];
+      const run = await runCli(config.codexBin, args, { env: images.length ? { ...env(), RUST_LOG: 'codex_core::image_preparation=warn' } : env(), cwd: tmp, input: request.prompt, timeoutMs: request.timeoutMs ?? 180_000 });
       const command = showCommand(config.codexBin, args, { [`model_catalog_json="${catalog}"`]: 'model_catalog_json=<model ไม่มีเครื่องมือ + คำสั่งระบบ>', [schemaFile]: '<รูปคำตอบ>', [last]: '<ไฟล์คำตอบ>' });
       let answer: Record<string, unknown> | null = null;
       try { answer = JSON.parse(fs.readFileSync(last, 'utf8')); } catch { /* no answer: told below */ }
@@ -92,7 +94,7 @@ export function codexAccount(config: Config, signIn: () => SignIn | null = () =>
         throw new Error(`Codex ไม่ตอบ: ${run.timedOut ? 'หมดเวลา' : (said || run.err.trim().split('\n').pop() || 'ไม่บอกเหตุผล').slice(0, 200)}`);
       }
       const usage = events.findLast((e) => e.type === 'turn.completed')?.usage ?? {};
-      return { answer, tokensIn: usage.input_tokens ?? 0, tokensOut: usage.output_tokens ?? 0, ms: run.ms, mode: 'codex-local', brand: 'codex', model: request.model, effort: request.effort, note: 'บัญชี Codex (ChatGPT) ในเครื่อง', ...(images.length ? { saw: true as const } : {}), command };
+      return { answer, tokensIn: usage.input_tokens ?? 0, tokensOut: usage.output_tokens ?? 0, ms: run.ms, mode: 'codex-local', brand: 'codex', model: request.model, effort: request.effort, note: 'บัญชี Codex (ChatGPT) ในเครื่อง', ...(images.length && !/failed to prepare message image/.test(run.err) ? { saw: true as const } : {}), command };
     },
   };
   return { provider, listModels, status };

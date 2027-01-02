@@ -35,6 +35,7 @@ export const LIMITS = { seconds: 120, tries: 1, chars: 40_000 } as const, MOST =
 /** the round stops here for good. message: for whoever builds it · told: the same for the person who sent the job, who hears of no brand or model · said: the step has its row already */
 export class Stopped extends Error {
   told: string; said: boolean; kind: string;
+  unseen?: string[]; // as in the state of the round that it stopped (kinds.ts)
   /** kind: what sort of thing stopped it, in a word of the code; the log keeps this and never the message, which may quote what a person wrote */
   constructor(message: string, { told = message, said = true, kind = 'stopped' } = {}) { super(message); this.told = told; this.said = said; this.kind = kind; }
 }
@@ -97,7 +98,7 @@ function picturesOf(at: At): { name: string; file: { path: string; type: string 
 }
 const noteUnseen = (state: RoundState, got: AskResult): void => { if (got.missed?.length) state.unseen = [...new Set([...(state.unseen ?? []), ...got.missed])]; };
 export const UNSEEN = 'The AI got only the file name of ';
-export const unseenWords = (names: string[]): string => `${UNSEEN}${names.map((n) => `“${n}”`).join(', ')}, not the picture. A picture goes to a connected Claude or ChatGPT account, up to 3.7 MB`;
+export const unseenWords = (names: string[]): string => `${UNSEEN}${names.map((n) => `“${n}”`).join(', ')}, not the picture. Use a picture that opens and is at most 3.7 MB, with a Claude or ChatGPT account connected`;
 /** one question to an AI, inside the limits of the step: how much it is given, how long it may take, how often it is asked again when it does not answer */
 async function ask(at: At, step: MadeStep, purpose: AskRequest['purpose'], parts: (string | null)[], schema: object, agent?: Agent): Promise<AskResult> {
   const prompt = parts.filter(Boolean).join('\n\n'), own = agent ? ofAgent(agent).timeoutMs : undefined, limits = { ...LIMITS, ...step.limits, ...(own ? { seconds: Math.min({ ...LIMITS, ...step.limits }.seconds, own / 1000) } : {}) }, { config } = at.version, pictures = picturesOf(at), images = pictures.flatMap((x) => x.file ?? []);
