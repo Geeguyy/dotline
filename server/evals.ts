@@ -10,9 +10,9 @@ import { NoRecording, routeId, type Llm } from './llm.ts';
 import { MADE_WORKFLOW } from './project.ts';
 import { draftOf, versionOf, type MadeCase } from './publish.ts';
 import { askedBy } from './important.ts';
-import { newState } from './steps/kinds.ts';
+import { newState, type RoundState } from './steps/kinds.ts';
 import { langOf } from './queue.ts';
-import { Stopped, type Lang, type MadeStep } from './steps/made.ts';
+import { Stopped, unseenWords, type Lang, type MadeStep } from './steps/made.ts';
 import { builtIn } from './steps/builtIn.ts';
 import { checkRule, type Rule } from './steps/rules.ts';
 import { executeSteps, roundNeed, type Execution, type RoundInput, type StepOutcome } from './workflow.ts';
@@ -189,7 +189,9 @@ export function judgeCase(c: MadeCase, end: Pick<Execution, 'draft' | 'state' | 
     if (r.asking.length) return { got: 'ask', right: c.expect === 'ask', why: `ถามกลับก่อน: ${r.asking.join(' · ')}` };
     if (r.state.failed) { got = 'reject'; why = flagged.map((s) => s.detail).join(' · '); }
   } else { got = 'reject'; why = end.message; }
+  const state = (end as { state?: RoundState }).state;
   if (c.expect === 'ask') return { got, right: false, why: `ไม่ได้ถามกลับ ${got === 'pass' ? `ตอบไปเลย: ${draft.slice(0, 300)}` : why}` };
+  if (got === c.expect && state?.unseen?.length) return { got, right: false, why: unseenWords(state.unseen) }; // nobody looked at the picture this case is about
   if (got !== c.expect || c.expect === 'reject' || c.reply) return { got, right: got === c.expect, why: why || (got === 'pass' && c.expect === 'reject' ? 'ไม่มีข้อตรวจไหนจับได้' : '') };
   const { lost, had } = wordsIn(c, draft, (end as { state?: { outs?: Out[] } }).state?.outs), mark = c.mark && !marks.includes(c.mark);
   const none = (end as { state?: { lost?: string[] } }).state?.lost ?? [], wrong = [none.length ? `${NONE}${none.map((n) => `“${n}”`).join(', ')}` : '', lost.length ? `ไม่มีคำว่า ${lost.join(', ')}` : '', had.length ? `มีคำว่า ${had.join(', ')}` : '', mark ? `ไม่ได้ติดป้าย ${c.mark}` : ''].filter(Boolean);

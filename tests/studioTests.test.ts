@@ -6,6 +6,8 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { startApp } from '../server/app.ts';
 import { makeOperator } from '../server/operator.ts';
+import { codexAccount } from '../server/ai/codexAccount.ts';
+import { executeSteps } from '../server/workflow.ts';
 import { layFiles, startTestApp, Client } from './helpers.ts';
 import { bridge } from './p1aHelp.ts';
 
@@ -57,6 +59,35 @@ test('a test started over MCP asks the same AI as the press of a person, up to t
     const r = await go(1, 2); assert.equal(r.status, 'started', JSON.stringify(r)); const end = await until(p, r.run, over); assert.deepEqual([end.state, end.verdict, end.done[0].evidence, end.done[0].output, asked()], ['done', 'pass', 'live', 'A blue cup.', was + 1]);
     app.context.db.exec("UPDATE ai_operators SET ended_at = 'now' WHERE ended_at IS NULL"); const shut = await go(1, 3); assert.ok(shut.refused, JSON.stringify(shut)); assert.equal(asked(), was + 1);
   } finally { app.context.db.exec("UPDATE ai_operators SET ended_at = NULL WHERE ended_at = 'now'"); ai.stop(); }
+});
+const PNG = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.from('a made-up cup')]), LOOK = { ...AI1, name: 'Look', does: 'Say what is in the picture.' };
+async function pictured(bytes: Buffer, want: object = { expect: 'cup' }) {
+  const p = await fresh([LOOK], []); await layFiles(me, p, { 'draft/form.json': { fields: [{ id: 'photo', name: 'Photo', kind: 'file', accept: 'image', must: true }] } }); const res = await fetch(`${app.url}/api/uploads?project=${p}&field=photo&name=cup.png&for=case`, { method: 'POST', headers: { cookie: me.cookie, 'content-type': 'application/octet-stream' }, body: new Uint8Array(bytes) }), file = await res.json(); assert.equal(res.status, 200, JSON.stringify(file));
+  await layFiles(me, p, { 'draft/cases.json': { cases: [{ id: 'C-1', name: 'A cup', input: { photo: 'cup.png' }, files: { photo: { id: file.id, name: file.name, bytes: file.bytes } }, ...want }] } });
+  return until(p, await start(p), over);
+}
+const lastAsked = () => JSON.parse(fs.readFileSync(path.join(home(), 'asked.jsonl'), 'utf8').trim().split('\n').at(-1)!);
+test('the AI of a step gets the picture of the case, not only its name', async () => {
+  const r = await pictured(PNG); assert.deepEqual([r.state, r.verdict], ['done', 'pass'], JSON.stringify(r).slice(0, 900)); const { args, said } = lastAsked(), parts = JSON.parse(said).message.content;
+  assert.deepEqual(parts[0], { type: 'image', source: { type: 'base64', media_type: 'image/png', data: PNG.toString('base64') } }); assert.match(parts[1].text, /\[Photo\]: cup\.png/); assert.equal(args[args.indexOf('--input-format') + 1], 'stream-json'); assert.match(JSON.stringify(r.done), /The picture went along/);
+});
+test('a case does not pass when the AI got only the name of the picture, and it says so', async () => {
+  const r = await pictured(Buffer.concat([PNG, Buffer.alloc(4 * 1024 * 1024)])); assert.equal(r.verdict, 'fail', JSON.stringify(r).slice(0, 900)); assert.match(JSON.stringify(r), /got only the file name of “cup\.png”, not the picture/); assert.doesNotMatch(lastAsked().said, /base64/);
+});
+test('Codex gets a picture as its own flag takes it, and a model that reads text alone gets none', async () => {
+  const dir = fs.mkdtempSync(path.join(app.temp, 'codex-')), file = path.join(dir, 'cup.png'), log = path.join(dir, 'args'), bin = path.join(dir, 'codex.mjs'); fs.writeFileSync(file, PNG);
+  fs.writeFileSync(bin, `#!/usr/bin/env node\nimport fs from 'node:fs'; const a = process.argv.slice(2); if (a[0] === 'debug') console.log(JSON.stringify({ models: [{ slug: 'sees' }, { slug: 'reads', input_modalities: ['text'] }] })); else { fs.writeFileSync(${JSON.stringify(log)}, JSON.stringify(a)); fs.writeFileSync(a[a.indexOf('-o') + 1], '{"answer":"A cup"}'); }\n`, { mode: 0o755 });
+  const { provider } = codexAccount({ ...app.context.config, codexBin: bin, codexHome: dir, localDir: dir } as any), ask = async (model: string) => ({ r: await provider.ask({ purpose: 'step', system: 's', prompt: 'p', schema: {}, model, effort: 'low', recordKey: 'k', images: [{ path: file, type: 'image/png' }] }), args: JSON.parse(fs.readFileSync(log, 'utf8')) as string[] });
+  const a = await ask('sees'), b = await ask('reads'); assert.deepEqual([a.r.saw, a.args.includes(`--image=${file}`), a.args.at(-1)], [true, true, '-']); assert.deepEqual([b.r.saw, b.args.some((x) => x.startsWith('--image'))], [undefined, false]);
+});
+test('the picture of a job goes to the AI as the one of a test does, and the check an AI makes sees it too', async () => {
+  const project = app.context.projects()[0], dir = path.join(app.context.config.dataDir, 'uploads'), id = 'U-ABCDEFGH', seen: any[] = []; fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, id), PNG); const { db } = app.context; db.exec('PRAGMA foreign_keys = OFF');
+  db.prepare("INSERT INTO uploads (id, project, user_id, field, name, kind, bytes, sha256, created_at, job_id) VALUES (?, ?, 1, 'photo', 'cup.png', 'png', 20, 'x', 'now', 'J-PICTURE')").run(id, project.id);
+  const ask = async (q: any) => { seen.push(q); return { answer: { answer: 'A cup', result: 'pass', reason: 'a cup' }, tokensIn: 1, tokensOut: 1, ms: 1, mode: 'claude-local', brand: 'claude', model: 'm', effort: 'low', note: '', command: '', sent: { system: '', prompt: '' }, ...(q.images ? { saw: true } : {}) }; };
+  const version: any = { formatVersion: 2, config: { model: 'm', effort: 'low' }, form: { fields: [{ id: 'photo', name: 'Photo', kind: 'file', accept: 'image', must: true }] }, flow: { steps: [{ id: 'look', name: 'Look', kind: 'ai', orders: 'Look.' }] } };
+  const go = (job?: string) => executeSteps({ ...app.context, project, llm: { ...app.context.llm, ask } } as any, { message: 'cup.png', input: { photo: 'cup.png' }, version, job });
+  const sent = await go('J-PICTURE'); assert.deepEqual(seen[0].images, [{ path: path.join(dir, id), type: 'image/png' }]); assert.equal(sent.state.unseen, undefined);
+  const none = await go(); assert.equal(seen[1].images, undefined); assert.deepEqual(none.state.unseen, ['cup.png']); db.exec("DELETE FROM uploads WHERE job_id = 'J-PICTURE'; PRAGMA foreign_keys = ON");
 });
 test('the most calls are counted from the cases that will run, also in a project that began from a template and has cases of its own there; one case has its own number', async () => {
   const id = ok(await me.post('/api/projects', { name: 'From a template', about: 'Short captions' })).id as string; assert.ok(fs.existsSync(path.join(app.context.config.projectsDir, id, 'evals', 'draft', 'cases.json')), 'it has the cases of the template');
